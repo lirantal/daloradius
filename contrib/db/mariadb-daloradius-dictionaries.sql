@@ -244,28 +244,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('AAT-Client-Assign-DNS','DNS-Assign-No','Alcatel'),
                          ('AAT-Client-Assign-DNS','DNS-Assign-Yes','Alcatel');
 
-/* Alteon :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','Alteon-Group-Mapping','Alteon',NULL,NULL,NULL,NULL),
-                         ('integer','Alteon-VPN-Id','Alteon',NULL,NULL,NULL,NULL),
-                         ('string','Alteon-Client-IP-Address','Alteon',NULL,NULL,NULL,NULL),
-                         ('string','Alteon-Client-Netmask','Alteon',NULL,NULL,NULL,NULL),
-                         ('string','Alteon-Primary-NBNS-Server','Alteon',NULL,NULL,NULL,NULL),
-                         ('string','Alteon-Secondary-NBNS-Server','Alteon',NULL,NULL,NULL,NULL),
-                         ('string','Alteon-Primary-DNS-Server','Alteon',NULL,NULL,NULL,NULL),
-                         ('string','Alteon-Secondary-DNS-Server','Alteon',NULL,NULL,NULL,NULL),
-                         ('string','Alteon-Domain-Name','Alteon',NULL,NULL,NULL,NULL),
-                         ('integer','Alteon-Service-Type','Alteon',NULL,NULL,NULL,NULL);
-
-/* Alteon :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('Alteon-Service-Type','Alteon-L4admin','Alteon'),
-                         ('Alteon-Service-Type','Alteon-Slbadmin','Alteon'),
-                         ('Alteon-Service-Type','Alteon-Oper','Alteon'),
-                         ('Alteon-Service-Type','Alteon-L4oper','Alteon'),
-                         ('Alteon-Service-Type','Alteon-Slboper','Alteon'),
-                         ('Alteon-Service-Type','Alteon-User','Alteon');
-
 /* Aruba :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('string','Aruba-User-Role','Aruba',NULL,NULL,NULL,NULL),
@@ -274,42 +252,6 @@ INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`Recommend
                          ('string','Aruba-Admin-Role','Aruba',NULL,NULL,NULL,NULL),
                          ('string','Aruba-Essid-Name','Aruba',NULL,NULL,NULL,NULL),
                          ('string','Aruba-Location-Id','Aruba',NULL,NULL,NULL,NULL);
-
-/* ASN :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','ASN-IP-Pool-Name','ASN',NULL,NULL,NULL,NULL),
-                         ('integer','ASN-Kbps-Down','ASN',NULL,NULL,NULL,NULL),
-                         ('integer','ASN-Kbps-Down-Localmedia','ASN',NULL,NULL,NULL,NULL),
-                         ('integer','ASN-Kbps-Up','ASN',NULL,NULL,NULL,NULL),
-                         ('integer','ASN-Pps-Down','ASN',NULL,NULL,NULL,NULL),
-                         ('integer','ASN-Pps-Up','ASN',NULL,NULL,NULL,NULL),
-                         ('integer','ASN-TCP-Connlimit','ASN',NULL,NULL,NULL,NULL),
-                         ('integer','ASN-Firewall-Available','ASN',NULL,NULL,NULL,NULL),
-                         ('integer','ASN-Firewall-State','ASN',NULL,NULL,NULL,NULL),
-                         ('integer','ASN-Firewall-Block-Ping','ASN',NULL,NULL,NULL,NULL),
-                         ('string','ASN-Firewall-Open','ASN',NULL,NULL,NULL,NULL),
-                         ('integer','ASN-QoS-Available','ASN',NULL,NULL,NULL,NULL),
-                         ('integer','ASN-QoS-State','ASN',NULL,NULL,NULL,NULL),
-                         ('string','ASN-IP-Redirect','ASN',NULL,NULL,NULL,NULL),
-                         ('integer','ASN-Webfilter-Mode','ASN',NULL,NULL,NULL,NULL),
-                         ('string','ASN-Webfilter-Redirect','ASN',NULL,NULL,NULL,NULL),
-                         ('string','ASN-Webfilter-Destination','ASN',NULL,NULL,NULL,NULL),
-                         ('string','ASN-Webfilter-Domain','ASN',NULL,NULL,NULL,NULL);
-
-/* ASN :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('ASN-Firewall-Available','Yes','ASN'),
-                         ('ASN-Firewall-Available','No','ASN'),
-                         ('ASN-Firewall-State','Enabled','ASN'),
-                         ('ASN-Firewall-State','Disabled','ASN'),
-                         ('ASN-Firewall-Block-Ping','Enabled','ASN'),
-                         ('ASN-Firewall-Block-Ping','Disabled','ASN'),
-                         ('ASN-QoS-Available','Yes','ASN'),
-                         ('ASN-QoS-Available','No','ASN'),
-                         ('ASN-QoS-State','Enabled','ASN'),
-                         ('ASN-QoS-State','Disabled','ASN'),
-                         ('ASN-Webfilter-Mode','Deny','ASN'),
-                         ('ASN-Webfilter-Mode','Allow','ASN');
 
 /* CableLabs :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
@@ -475,26 +417,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('CableLabs-Policy-Decision-Status','Policy-Approved','CableLabs'),
                          ('CableLabs-Policy-Decision-Status','Policy-Denied','CableLabs');
 
-/* Cajun_p330 :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','Cajun-Service-Type','Cajun_p330',NULL,NULL,NULL,NULL),
-                         ('string','Avaya-StaticVlan-Type','Cajun_p330',NULL,NULL,NULL,NULL),
-                         ('integer','Avaya-PortPriority-Type','Cajun_p330',NULL,NULL,NULL,NULL);
-
-/* Cajun_p330 :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('Cajun-Service-Type','Cajun-Read-Only-User','Cajun_p330'),
-                         ('Cajun-Service-Type','Cajun-Read-Write-User','Cajun_p330'),
-                         ('Cajun-Service-Type','Cajun-Admin-User','Cajun_p330'),
-                         ('Avaya-PortPriority-Type','Type-0','Cajun_p330'),
-                         ('Avaya-PortPriority-Type','Type-1','Cajun_p330'),
-                         ('Avaya-PortPriority-Type','Type-2','Cajun_p330'),
-                         ('Avaya-PortPriority-Type','Type-3','Cajun_p330'),
-                         ('Avaya-PortPriority-Type','Type-4','Cajun_p330'),
-                         ('Avaya-PortPriority-Type','Type-5','Cajun_p330'),
-                         ('Avaya-PortPriority-Type','Type-6','Cajun_p330'),
-                         ('Avaya-PortPriority-Type','Type-7','Cajun_p330');
-
 /* Cisco :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('string','Cisco-AVPair','Cisco',NULL,NULL,NULL,NULL),
@@ -612,26 +534,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('Cisco-Disconnect-Cause','Session-Failed-Security','Cisco'),
                          ('Cisco-Disconnect-Cause','Session-End-Callback','Cisco'),
                          ('Cisco-Disconnect-Cause','Invalid-Protocol','Cisco');
-
-/* Colubris :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','Colubris-AVPair','Colubris',NULL,NULL,NULL,NULL),
-                         ('integer','Colubris-Intercept','Colubris',NULL,NULL,NULL,NULL);
-
-/* Columbia-University :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','Sip-Method','Columbia-University',NULL,NULL,NULL,NULL),
-                         ('string','Sip-From','Columbia-University',NULL,NULL,NULL,NULL),
-                         ('string','Sip-To','Columbia-University',NULL,NULL,NULL,NULL),
-                         ('string','Sip-Translated-Request-URI','Columbia-University',NULL,NULL,NULL,NULL);
-
-/* Columbia-University :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('Service-Type','Sip-session','Columbia-University'),
-                         ('Sip-Method','INVITE','Columbia-University'),
-                         ('Sip-Method','BYE','Columbia-University'),
-                         ('Sip-Method','REGISTER','Columbia-University'),
-                         ('Sip-Method','OTHER','Columbia-University');
 
 /* CoovaChilli :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
@@ -1311,30 +1213,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('Ingress-Filters','Enabled','dictionary.rfc4675'),
                          ('Ingress-Filters','Disabled','dictionary.rfc4675');
 
-/* dictionary.schulzrinne-sipping :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','Sip-Method','dictionary.schulzrinne-sipping',NULL,NULL,NULL,NULL),
-                         ('integer','Sip-Response-Code','dictionary.schulzrinne-sipping',NULL,NULL,NULL,NULL),
-                         ('string','Sip-Cseq','dictionary.schulzrinne-sipping',NULL,NULL,NULL,NULL),
-                         ('string','Sip-To-Tag','dictionary.schulzrinne-sipping',NULL,NULL,NULL,NULL),
-                         ('string','Sip-From-Tag','dictionary.schulzrinne-sipping',NULL,NULL,NULL,NULL),
-                         ('string','Sip-Branch-ID','dictionary.schulzrinne-sipping',NULL,NULL,NULL,NULL),
-                         ('string','Sip-Translated-Request-ID','dictionary.schulzrinne-sipping',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Sip-Source-IP-Address','dictionary.schulzrinne-sipping',NULL,NULL,NULL,NULL),
-                         ('integer','Sip-Source-Port','dictionary.schulzrinne-sipping',NULL,NULL,NULL,NULL);
-
-/* dictionary.schulzrinne-sipping :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('Service-Type','Sip-Session','dictionary.schulzrinne-sipping'),
-                         ('Sip-Method','INVITE','dictionary.schulzrinne-sipping'),
-                         ('Sip-Method','BYE','dictionary.schulzrinne-sipping'),
-                         ('Sip-Method','REGISTER','dictionary.schulzrinne-sipping'),
-                         ('Sip-Method','CANCEL','dictionary.schulzrinne-sipping'),
-                         ('Sip-Method','OPTIONS','dictionary.schulzrinne-sipping'),
-                         ('Sip-Method','ACK','dictionary.schulzrinne-sipping'),
-                         ('Sip-Method','SUBSCRIBE','dictionary.schulzrinne-sipping'),
-                         ('Sip-Method','NOTIFY','dictionary.schulzrinne-sipping');
-
 /* Digium :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('string','Asterisk-Acc-Code','Digium',NULL,NULL,NULL,NULL),
@@ -1731,48 +1609,6 @@ INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`Recommend
                          ('ipaddr','Fortinet-Client-IP-Address','Fortinet',NULL,NULL,NULL,NULL),
                          ('string','Fortinet-Vdom-Name','Fortinet',NULL,NULL,NULL,NULL);
 
-/* Foundry :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','Foundry-Privilege-Level','Foundry',NULL,NULL,NULL,NULL),
-                         ('string','Foundry-Command-String','Foundry',NULL,NULL,NULL,NULL),
-                         ('integer','Foundry-Command-Exception-Flag','Foundry',NULL,NULL,NULL,NULL),
-                         ('integer','Foundry-INM-Privilege','Foundry',NULL,NULL,NULL,NULL);
-
-/* Foundry :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('Foundry-INM-Privilege','AAA_pri_0','Foundry'),
-                         ('Foundry-INM-Privilege','AAA_pri_1','Foundry'),
-                         ('Foundry-INM-Privilege','AAA_pri_2','Foundry'),
-                         ('Foundry-INM-Privilege','AAA_pri_3','Foundry'),
-                         ('Foundry-INM-Privilege','AAA_pri_4','Foundry'),
-                         ('Foundry-INM-Privilege','AAA_pri_5','Foundry'),
-                         ('Foundry-INM-Privilege','AAA_pri_6','Foundry'),
-                         ('Foundry-INM-Privilege','AAA_pri_7','Foundry'),
-                         ('Foundry-INM-Privilege','AAA_pri_8','Foundry'),
-                         ('Foundry-INM-Privilege','AAA_pri_9','Foundry'),
-                         ('Foundry-INM-Privilege','AAA_pri_10','Foundry'),
-                         ('Foundry-INM-Privilege','AAA_pri_11','Foundry'),
-                         ('Foundry-INM-Privilege','AAA_pri_12','Foundry'),
-                         ('Foundry-INM-Privilege','AAA_pri_13','Foundry'),
-                         ('Foundry-INM-Privilege','AAA_pri_14','Foundry'),
-                         ('Foundry-INM-Privilege','AAA_pri_15','Foundry');
-
-/* Garderos :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','Garderos-Location-Name','Garderos',NULL,NULL,NULL,NULL),
-                         ('string','Garderos-Service-Name','Garderos',NULL,NULL,NULL,NULL),
-                         ('string','Garderos-MSISDN','Garderos',NULL,NULL,NULL,NULL),
-                         ('string','Garderos-Proxy','Garderos',NULL,NULL,NULL,NULL);
-
-/* Gemtek :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','Acct-Session-Input-Octets','Gemtek',NULL,NULL,NULL,NULL),
-                         ('integer','Acct-Session-Input-Gigawords','Gemtek',NULL,NULL,NULL,NULL),
-                         ('integer','Acct-Session-Output-Octets','Gemtek',NULL,NULL,NULL,NULL),
-                         ('integer','Acct-Session-Output-Gigawords','Gemtek',NULL,NULL,NULL,NULL),
-                         ('integer','Acct-Session-Octets','Gemtek',NULL,NULL,NULL,NULL),
-                         ('integer','Acct-Session-Gigawords','Gemtek',NULL,NULL,NULL,NULL);
-
 /* Huawei :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('integer','HW-Input-Committed-Burst-Size','Huawei',NULL,NULL,NULL,NULL),
@@ -1891,47 +1727,6 @@ INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`Recommend
                          ('integer','HP-Bandwidth-Max-Ingress','HP',NULL,NULL,NULL,NULL),
                          ('string','HP-Nas-Filter-Rule','HP',NULL,NULL,NULL,NULL);
 
-/* ipUnplugged :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','IPU-MIP-Spi','ipUnplugged',NULL,NULL,NULL,NULL),
-                         ('string','IPU-MIP-Key','ipUnplugged',NULL,NULL,NULL,NULL),
-                         ('integer','IPU-MIP-Alg-Type','ipUnplugged',NULL,NULL,NULL,NULL),
-                         ('integer','IPU-MIP-Alg-Mode','ipUnplugged',NULL,NULL,NULL,NULL),
-                         ('integer','IPU-MIP-Replay-Prot','ipUnplugged',NULL,NULL,NULL,NULL),
-                         ('ipaddr','IPU-IKE-Remote-Addr','ipUnplugged',NULL,NULL,NULL,NULL),
-                         ('ipaddr','IPU-IKE-Local-Addr','ipUnplugged',NULL,NULL,NULL,NULL),
-                         ('string','IPU-IKE-Auth','ipUnplugged',NULL,NULL,NULL,NULL),
-                         ('string','IPU-IKE-Conf-Name','ipUnplugged',NULL,NULL,NULL,NULL),
-                         ('string','IPU-IKE-Cmd','ipUnplugged',NULL,NULL,NULL,NULL);
-
-/* Issanni :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','Issanni-SoftFlow-Template','Issanni',NULL,NULL,NULL,NULL),
-                         ('string','Issanni-NAT-Support','Issanni',NULL,NULL,NULL,NULL),
-                         ('string','Issanni-Routing-Context','Issanni',NULL,NULL,NULL,NULL),
-                         ('string','Issanni-Tunnel-Name','Issanni',NULL,NULL,NULL,NULL),
-                         ('string','Issanni-IP-Pool-Name','Issanni',NULL,NULL,NULL,NULL),
-                         ('string','Issanni-PPPoE-URL','Issanni',NULL,NULL,NULL,NULL),
-                         ('string','Issanni-PPPoE-MOTM','Issanni',NULL,NULL,NULL,NULL),
-                         ('string','Issanni-Service','Issanni',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Issanni-Pri-DNS','Issanni',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Issanni-Sec-DNS','Issanni',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Issanni-Pri-NBNS','Issanni',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Issanni-Sec-NBNS','Issanni',NULL,NULL,NULL,NULL),
-                         ('string','Issanni-Traffic-Class','Issanni',NULL,NULL,NULL,NULL),
-                         ('integer','Issanni-Tunnel-Type','Issanni',NULL,NULL,NULL,NULL),
-                         ('integer','Issanni-NAT-Type','Issanni',NULL,NULL,NULL,NULL),
-                         ('string','Issanni-QOS-Class','Issanni',NULL,NULL,NULL,NULL),
-                         ('string','Issanni-Interface-Name','Issanni',NULL,NULL,NULL,NULL);
-
-/* Issanni :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('Issanni-Tunnel-Type','IP-IP','Issanni'),
-                         ('Issanni-Tunnel-Type','ESP','Issanni'),
-                         ('Issanni-Tunnel-Type','L2TP','Issanni'),
-                         ('Issanni-NAT-Type','NAT','Issanni'),
-                         ('Issanni-NAT-Type','NAPT','Issanni');
-
 /* Juniper :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('string','Juniper-Local-User-Name','Juniper',NULL,NULL,NULL,NULL),
@@ -1939,24 +1734,6 @@ INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`Recommend
                          ('string','Juniper-Deny-Commands','Juniper',NULL,NULL,NULL,NULL),
                          ('string','Juniper-Allow-Configuration','Juniper',NULL,NULL,NULL,NULL),
                          ('string','Juniper-Deny-Configuration','Juniper',NULL,NULL,NULL,NULL);
-
-/* Local-Web :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','Local-Web-Client-Ip','Local-Web',NULL,NULL,NULL,NULL),
-                         ('string','Local-Web-Border-Router','Local-Web',NULL,NULL,NULL,NULL),
-                         ('integer','Local-Web-Tx-Limit','Local-Web',NULL,NULL,NULL,NULL),
-                         ('integer','Local-Web-Rx-Limit','Local-Web',NULL,NULL,NULL,NULL),
-                         ('integer','Local-Web-Acct-Time','Local-Web',NULL,NULL,NULL,NULL),
-                         ('integer','Local-Web-Acct-Duration','Local-Web',NULL,NULL,NULL,NULL),
-                         ('integer','Local-Web-Acct-Interim-Tx-Bytes','Local-Web',NULL,NULL,NULL,NULL),
-                         ('integer','Local-Web-Acct-Interim-Rx-Bytes','Local-Web',NULL,NULL,NULL,NULL),
-                         ('integer','Local-Web-Acct-Interim-Tx-Gigawords','Local-Web',NULL,NULL,NULL,NULL),
-                         ('integer','Local-Web-Acct-Interim-Rx-Gigawords','Local-Web',NULL,NULL,NULL,NULL),
-                         ('integer','Local-Web-Acct-Interim-Tx-Mgmt','Local-Web',NULL,NULL,NULL,NULL),
-                         ('integer','Local-Web-Acct-Interim-Rx-Mgmt','Local-Web',NULL,NULL,NULL,NULL),
-                         ('integer','Local-Web-Acct-Tx-Mgmt','Local-Web',NULL,NULL,NULL,NULL),
-                         ('integer','Local-Web-Acct-Rx-Mgmt','Local-Web',NULL,NULL,NULL,NULL),
-                         ('integer','Local-Web-Reauth-Counter','Local-Web',NULL,NULL,NULL,NULL);
 
 /* Meraki :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
@@ -2065,24 +1842,6 @@ INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`Recommend
                          ('string','Motorola-Canopy-HIGHERBW','Motorola',NULL,NULL,NULL,NULL),
                          ('string','Motorola-Canopy-CIRENABLE','Motorola',NULL,NULL,NULL,NULL);
 
-/* Netscreen :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','NS-Admin-Privilege','Netscreen',NULL,NULL,NULL,NULL),
-                         ('string','NS-VSYS-Name','Netscreen',NULL,NULL,NULL,NULL),
-                         ('string','NS-User-Group','Netscreen',NULL,NULL,NULL,NULL),
-                         ('ipaddr','NS-Primary-DNS','Netscreen',NULL,NULL,NULL,NULL),
-                         ('ipaddr','NS-Secondary-DNS','Netscreen',NULL,NULL,NULL,NULL),
-                         ('ipaddr','NS-Primary-WINS','Netscreen',NULL,NULL,NULL,NULL),
-                         ('ipaddr','NS-Secondary-WINS','Netscreen',NULL,NULL,NULL,NULL);
-
-/* Netscreen :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('NS-Admin-Privilege','Root-Admin','Netscreen'),
-                         ('NS-Admin-Privilege','All-VSYS-Root-Admin','Netscreen'),
-                         ('NS-Admin-Privilege','VSYS-Admin','Netscreen'),
-                         ('NS-Admin-Privilege','Read-Only-Admin','Netscreen'),
-                         ('NS-Admin-Privilege','Read-Only-VSYS-Admin','Netscreen');
-
 /* Nokia :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('string','Nokia-User-Profile','Nokia',NULL,NULL,NULL,NULL),
@@ -2123,55 +1882,6 @@ INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`Recommend
 INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('Nomadix-IP-Upsell','PrivatePool','Nomadix'),
                          ('Nomadix-IP-Upsell','PublicPool','Nomadix');
-
-/* Nortel :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','Passport-Command-Scope','Nortel',NULL,NULL,NULL,NULL),
-                         ('integer','Passport-Command-Impact','Nortel',NULL,NULL,NULL,NULL),
-                         ('integer','Passport-Customer-Identifier','Nortel',NULL,NULL,NULL,NULL),
-                         ('integer','Passport-Allowed-Access','Nortel',NULL,NULL,NULL,NULL),
-                         ('integer','Passport-AllowedOut-Access','Nortel',NULL,NULL,NULL,NULL),
-                         ('string','Passport-Login-Directory','Nortel',NULL,NULL,NULL,NULL),
-                         ('integer','Passport-Timeout-Protocol','Nortel',NULL,NULL,NULL,NULL),
-                         ('string','Passport-Role','Nortel',NULL,NULL,NULL,NULL);
-
-/* NTUA :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','UserLogon-Uid','NTUA',NULL,NULL,NULL,NULL),
-                         ('integer','UserLogon-Gid','NTUA',NULL,NULL,NULL,NULL),
-                         ('string','UserLogon-HomeDir','NTUA',NULL,NULL,NULL,NULL),
-                         ('integer','UserLogon-Type','NTUA',NULL,NULL,NULL,NULL),
-                         ('integer','UserLogon-QuotaBytes','NTUA',NULL,NULL,NULL,NULL),
-                         ('integer','UserLogon-QuotaFiles','NTUA',NULL,NULL,NULL,NULL),
-                         ('string','UserLogon-Shell','NTUA',NULL,NULL,NULL,NULL),
-                         ('integer','UserLogon-Restriction','NTUA',NULL,NULL,NULL,NULL),
-                         ('string','UserLogon-GroupNames','NTUA',NULL,NULL,NULL,NULL),
-                         ('string','UserLogon-DriveNames','NTUA',NULL,NULL,NULL,NULL),
-                         ('string','UserLogon-UserDescription','NTUA',NULL,NULL,NULL,NULL),
-                         ('string','UserLogon-UserFullName','NTUA',NULL,NULL,NULL,NULL),
-                         ('string','UserLogon-UserDomain','NTUA',NULL,NULL,NULL,NULL),
-                         ('string','UserLogon-LogonTask','NTUA',NULL,NULL,NULL,NULL),
-                         ('string','UserLogon-LogoffTask','NTUA',NULL,NULL,NULL,NULL),
-                         ('string','UserLogon-Expiration','NTUA',NULL,NULL,NULL,NULL),
-                         ('string','UserLogon-UserProfile','NTUA',NULL,NULL,NULL,NULL),
-                         ('string','UserLogon-Acct-TerminateCause','NTUA',NULL,NULL,NULL,NULL);
-
-/* NTUA :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('UserLogon-Type','FTP','NTUA'),
-                         ('UserLogon-Type','WEB','NTUA'),
-                         ('UserLogon-Type','POP','NTUA'),
-                         ('UserLogon-Type','IMAP','NTUA'),
-                         ('UserLogon-Type','Windows-Logon','NTUA'),
-                         ('UserLogon-Type','Unix-Logon','NTUA'),
-                         ('UserLogon-Type','SMTP-Auth','NTUA'),
-                         ('UserLogon-Type','Other','NTUA'),
-                         ('UserLogon-Restriction','Anonymous-User','NTUA'),
-                         ('UserLogon-Restriction','Admin-User','NTUA');
-
-/* Packeteer :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','Packeteer-AVPair','Packeteer',NULL,NULL,NULL,NULL);
 
 /* Patton :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
@@ -2277,34 +1987,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('Patton-Disconnect-Cause','Protocol-error-unspecified','Patton'),
                          ('Patton-Disconnect-Cause','Internetworking-unspecified','Patton');
 
-/* Quintum :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','Quintum-AVPair','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-NAS-Port','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-remote-address','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-conf-id','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-setup-time','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-call-origin','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-call-type','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-connect-time','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-disconnect-time','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-disconnect-cause','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-voice-quality','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-gw-id','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-incoming-conf-id','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-credit-amount','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-credit-time','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-return-code','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-prompt-id','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-time-and-day','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-redirect-number','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-preferred-lang','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-redirect-ip-address','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-billing-model','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-h323-currency-type','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-Trunkid-In','Quintum',NULL,NULL,NULL,NULL),
-                         ('string','Quintum-Trunkid-Out','Quintum',NULL,NULL,NULL,NULL);
-
 /* Roaring-Penguin :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('integer','RP-Upstream-Speed-Limit','Roaring-Penguin',NULL,NULL,NULL,NULL),
@@ -2398,13 +2080,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('RtBrick-IGMP-Version','V1','RtBrick'),
                          ('RtBrick-IGMP-Version','V2','RtBrick'),
                          ('RtBrick-IGMP-Version','V3','RtBrick');
-
-/* SofaWare :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','SofaWare-Admin','SofaWare',NULL,NULL,NULL,NULL),
-                         ('string','SofaWare-VPN','SofaWare',NULL,NULL,NULL,NULL),
-                         ('string','SofaWare-Hotspot','SofaWare',NULL,NULL,NULL,NULL),
-                         ('string','SofaWare-UFP','SofaWare',NULL,NULL,NULL,NULL);
 
 /* SonicWall :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
@@ -2579,107 +2254,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('SN-Simultaneous-SIP-MIP','Enabled','Starent'),
                          ('SN-PPP-Data-Compression-Mode','Normal','Starent'),
                          ('SN-PPP-Data-Compression-Mode','Stateless','Starent');
-
-/* T-Systems-Nova :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','T-Systems-Nova-Location-ID','T-Systems-Nova',NULL,NULL,NULL,NULL),
-                         ('string','T-Systems-Nova-Location-Name','T-Systems-Nova',NULL,NULL,NULL,NULL),
-                         ('string','T-Systems-Nova-Logoff-URL','T-Systems-Nova',NULL,NULL,NULL,NULL),
-                         ('string','T-Systems-Nova-Redirection-URL','T-Systems-Nova',NULL,NULL,NULL,NULL),
-                         ('integer','T-Systems-Nova-Bandwidth-Min-Up','T-Systems-Nova',NULL,NULL,NULL,NULL),
-                         ('integer','T-Systems-Nova-Bandwidth-Min-Down','T-Systems-Nova',NULL,NULL,NULL,NULL),
-                         ('integer','T-Systems-Nova-Bandwidth-Max-Up','T-Systems-Nova',NULL,NULL,NULL,NULL),
-                         ('integer','T-Systems-Nova-Bandwidth-Max-Down','T-Systems-Nova',NULL,NULL,NULL,NULL),
-                         ('integer','T-Systems-Nova-Session-Terminate-Time','T-Systems-Nova',NULL,NULL,NULL,NULL),
-                         ('integer','T-Systems-Nova-Session-Terminate-EoD','T-Systems-Nova',NULL,NULL,NULL,NULL),
-                         ('string','T-Systems-Nova-Billing-Class-Of-Service','T-Systems-Nova',NULL,NULL,NULL,NULL),
-                         ('string','T-Systems-Nova-Service-Name','T-Systems-Nova',NULL,NULL,NULL,NULL),
-                         ('integer','T-Systems-Nova-Price-Of-Service','T-Systems-Nova',NULL,NULL,NULL,NULL),
-                         ('string','T-Systems-Nova-Visiting-Provider-Code','T-Systems-Nova',NULL,NULL,NULL,NULL),
-                         ('string','T-Systems-Nova-UnknownAVP','T-Systems-Nova',NULL,NULL,NULL,NULL);
-
-/* Trapeze :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','Trapeze-VLAN-Name','Trapeze',NULL,NULL,NULL,NULL),
-                         ('string','Trapeze-Mobility-Profile','Trapeze',NULL,NULL,NULL,NULL),
-                         ('string','Trapeze-Encryption-Type','Trapeze',NULL,NULL,NULL,NULL),
-                         ('string','Trapeze-Time-Of-Day','Trapeze',NULL,NULL,NULL,NULL),
-                         ('string','Trapeze-SSID','Trapeze',NULL,NULL,NULL,NULL),
-                         ('string','Trapeze-End-Date','Trapeze',NULL,NULL,NULL,NULL),
-                         ('string','Trapeze-Start-Date','Trapeze',NULL,NULL,NULL,NULL),
-                         ('string','Trapeze-URL','Trapeze',NULL,NULL,NULL,NULL);
-
-/* Tropos :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','Tropos-Unicast-Cipher','Tropos',NULL,NULL,NULL,NULL),
-                         ('integer','Tropos-Layer2-Input-Octets','Tropos',NULL,NULL,NULL,NULL),
-                         ('integer','Tropos-Layer2-Output-Octets','Tropos',NULL,NULL,NULL,NULL),
-                         ('integer','Tropos-Layer2-Input-Frames','Tropos',NULL,NULL,NULL,NULL),
-                         ('integer','Tropos-Layer2-Output-Frames','Tropos',NULL,NULL,NULL,NULL),
-                         ('integer','Tropos-Layer2-Input-Drops','Tropos',NULL,NULL,NULL,NULL),
-                         ('ifid','Tropos-Noise-Floor','Tropos',NULL,NULL,NULL,NULL),
-                         ('ifid','Tropos-Noise-Upper-Bound','Tropos',NULL,NULL,NULL,NULL),
-                         ('string','Tropos-Release','Tropos',NULL,NULL,NULL,NULL),
-                         ('octets','Tropos-Secondary-IP','Tropos',NULL,NULL,NULL,NULL),
-                         ('integer','Tropos-Terminate-Cause','Tropos',NULL,NULL,NULL,NULL),
-                         ('integer','Tropos-Average-RSSI','Tropos',NULL,NULL,NULL,NULL),
-                         ('ifid','Tropos-Channel','Tropos',NULL,NULL,NULL,NULL),
-                         ('integer','Tropos-Retries-Sent','Tropos',NULL,NULL,NULL,NULL),
-                         ('integer','Tropos-Retry-Bits','Tropos',NULL,NULL,NULL,NULL),
-                         ('octets','Tropos-Rates-Sent','Tropos',NULL,NULL,NULL,NULL),
-                         ('octets','Tropos-Rates-Received','Tropos',NULL,NULL,NULL,NULL),
-                         ('integer','Tropos-Routed-Time','Tropos',NULL,NULL,NULL,NULL),
-                         ('integer','Tropos-Routless-Since','Tropos',NULL,NULL,NULL,NULL),
-                         ('octets','Tropos-Capability-Info','Tropos',NULL,NULL,NULL,NULL),
-                         ('integer','Tropos-Input-Cap','Tropos',NULL,NULL,NULL,NULL),
-                         ('integer','Tropos-Output-Cap','Tropos',NULL,NULL,NULL,NULL),
-                         ('integer','Tropos-Class-Mult','Tropos',NULL,NULL,NULL,NULL),
-                         ('string','Tropos-Cell-Name','Tropos',NULL,NULL,NULL,NULL),
-                         ('string','Tropos-Cell-Location','Tropos',NULL,NULL,NULL,NULL),
-                         ('string','Tropos-Serial-Number','Tropos',NULL,NULL,NULL,NULL),
-                         ('string','Tropos-Latitude','Tropos',NULL,NULL,NULL,NULL),
-                         ('string','Tropos-Longitude','Tropos',NULL,NULL,NULL,NULL);
-
-/* Unix :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','Unix-FTP-UID','Unix',NULL,NULL,NULL,NULL),
-                         ('integer','Unix-FTP-GID','Unix',NULL,NULL,NULL,NULL),
-                         ('string','Unix-FTP-Home','Unix',NULL,NULL,NULL,NULL),
-                         ('string','Unix-FTP-Shell','Unix',NULL,NULL,NULL,NULL),
-                         ('string','Unix-FTP-Group-Names','Unix',NULL,NULL,NULL,NULL),
-                         ('string','Unix-FTP-Group-Ids','Unix',NULL,NULL,NULL,NULL);
-
-/* ValemountNetworks :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','VNC-PPPoE-CBQ-RX','ValemountNetworks',NULL,NULL,NULL,NULL),
-                         ('integer','VNC-PPPoE-CBQ-TX','ValemountNetworks',NULL,NULL,NULL,NULL),
-                         ('integer','VNC-PPPoE-CBQ-RX-Fallback','ValemountNetworks',NULL,NULL,NULL,NULL),
-                         ('integer','VNC-PPPoE-CBQ-TX-Fallback','ValemountNetworks',NULL,NULL,NULL,NULL),
-                         ('integer','VNC-Splash','ValemountNetworks',NULL,NULL,NULL,NULL);
-
-/* ValemountNetworks :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('VNC-Splash','Show','ValemountNetworks'),
-                         ('VNC-Splash','No-Show','ValemountNetworks');
-
-/* Walabi :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','WB-AUTH-Time-Left','Walabi',NULL,NULL,NULL,NULL),
-                         ('integer','WB-Auth-Accum-BW','Walabi',NULL,NULL,NULL,NULL),
-                         ('integer','WB-Auth-BW-Quota','Walabi',NULL,NULL,NULL,NULL),
-                         ('integer','WB-Auth-BW-Count','Walabi',NULL,NULL,NULL,NULL),
-                         ('integer','WB-Auth-Upload-Limit','Walabi',NULL,NULL,NULL,NULL),
-                         ('integer','WB-Auth-Download-Limit','Walabi',NULL,NULL,NULL,NULL),
-                         ('integer','WB-Auth-Login-Time','Walabi',NULL,NULL,NULL,NULL),
-                         ('integer','WB-Auth-Logout-Time','Walabi',NULL,NULL,NULL,NULL),
-                         ('integer','WB-Auth-Time-Diff','Walabi',NULL,NULL,NULL,NULL),
-                         ('integer','WB-Auth-BW-Usage','Walabi',NULL,NULL,NULL,NULL);
-
-/* Walabi :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('Acct-Status-Type','WB-Login','Walabi'),
-                         ('Acct-Status-Type','WB-Logout','Walabi'),
-                         ('Acct-Status-Type','WB-WRitelog','Walabi');
 
 /* WiFi-Alliance :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
