@@ -8676,6 +8676,19 @@ INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`Recommend
                          ('integer','Lucent-Modem-Disconnect-Reason','Lucent',NULL,NULL,NULL,NULL),
                          ('integer','Lucent-Retrain-Reason','Lucent',NULL,NULL,NULL,NULL);
 
+/* Meraki :: single-valued attributes */
+INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
+                         ('string','Meraki-Device-Name','Meraki',NULL,NULL,NULL,NULL),
+                         ('string','Meraki-Network-Name','Meraki',NULL,NULL,NULL,NULL),
+                         ('string','Meraki-Ap-Name','Meraki',NULL,NULL,NULL,NULL),
+                         ('string','Meraki-Ap-Tags','Meraki',NULL,NULL,NULL,NULL),
+                         ('tlv','Meraki-IPSK','Meraki',NULL,NULL,NULL,NULL),
+                         ('octets','Meraki-IPSK-Anonce','Meraki',NULL,NULL,NULL,NULL),
+                         ('octets','Meraki-IPSK-EAPOL','Meraki',NULL,NULL,NULL,NULL),
+                         ('octets','Meraki-IPSK-BSSID','Meraki',NULL,NULL,NULL,NULL),
+                         ('octets','Meraki-IPSK-AP-MAC','Meraki',NULL,NULL,NULL,NULL),
+                         ('string','Meraki-IPSK-SSID','Meraki',NULL,NULL,NULL,NULL);
+
 /* Merit :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('string','Merit-Proxy-Action','Merit',NULL,NULL,NULL,NULL),
@@ -9489,6 +9502,92 @@ INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`Recommend
                          ('string','RP-MOTM','Roaring-Penguin',NULL,NULL,NULL,NULL),
                          ('integer','RP-Max-Sessions-Per-User','Roaring-Penguin',NULL,NULL,NULL,NULL);
 
+/* RtBrick :: single-valued attributes */
+INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
+                         ('string','RtBrick-Access-Hostname','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-Access-Port','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-Access-Stack','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-Access-MAC-Address','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Subscriber-Id','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-Subscriber-Ifl','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer','RtBrick-Terminate-Code','RtBrick',NULL,NULL,NULL,NULL),
+                         ('octets','RtBrick-DHCPv4-Client-Options','RtBrick',NULL,NULL,NULL,NULL),
+                         ('octets','RtBrick-DHCPv4-Server-Options','RtBrick',NULL,NULL,NULL,NULL),
+                         ('octets','RtBrick-DHCPv6-Client-Options','RtBrick',NULL,NULL,NULL,NULL),
+                         ('octets','RtBrick-DHCPv6-Server-Options','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-L2TP-Pool','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-L2TP-Profile','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer','RtBrick-L2TP-Tx-Connect-Speed','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer','RtBrick-L2TP-Rx-Connect-Speed','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-QoS-Profile','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-QoS-Shaper','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-QoS-Parent-Scheduler','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-QoS-Policer','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-QoS-MFC','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-QoS-Queues','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-AAA-Profile','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-Service-Profile','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer','RtBrick-IGMP-Status','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-IGMP-Profile','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer','RtBrick-IGMP-Version','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer','RtBrick-IGMP-Max-Members','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-HTTP-Redirect-URL','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-IPv4-ACL-In','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-IPv4-ACL-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-IPv6-ACL-In','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-IPv6-ACL-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-0-Packets-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-0-Bytes-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-1-Packets-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-1-Bytes-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-2-Packets-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-2-Bytes-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-3-Packets-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-3-Bytes-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-4-Packets-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-4-Bytes-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-5-Packets-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-5-Bytes-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-6-Packets-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-6-Bytes-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-7-Packets-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Class-7-Bytes-Out','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Policer-L1-Packets-In','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Policer-L1-Bytes-In','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Policer-L2-Packets-In','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Policer-L2-Bytes-In','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Policer-L3-Packets-In','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Policer-L3-Bytes-In','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Policer-L4-Packets-In','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer64','RtBrick-Policer-L4-Bytes-In','RtBrick',NULL,NULL,NULL,NULL),
+                         ('ipaddr','RtBrick-DNS-Primary','RtBrick',NULL,NULL,NULL,NULL),
+                         ('ipaddr','RtBrick-DNS-Secondary','RtBrick',NULL,NULL,NULL,NULL),
+                         ('ipv6addr','RtBrick-DNS-Primary-IPv6','RtBrick',NULL,NULL,NULL,NULL),
+                         ('ipv6addr','RtBrick-DNS-Secondary-IPv6','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-Instance','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-Gateway-Ifl','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-Connection-Status-Message','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer','RtBrick-LI-Action','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer','RtBrick-LI-Identifier','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer','RtBrick-LI-Direction','RtBrick',NULL,NULL,NULL,NULL),
+                         ('string','RtBrick-LI-MED-Instance','RtBrick',NULL,NULL,NULL,NULL),
+                         ('ipaddr','RtBrick-LI-MED-IP','RtBrick',NULL,NULL,NULL,NULL),
+                         ('integer','RtBrick-LI-MED-Port','RtBrick',NULL,NULL,NULL,NULL);
+
+/* RtBrick :: multi-valued attributes */
+INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
+                         ('RtBrick-LI-Action','NOOP','RtBrick'),
+                         ('RtBrick-LI-Action','ON','RtBrick'),
+                         ('RtBrick-LI-Action','OFF','RtBrick'),
+                         ('RtBrick-LI-Direction','INGRESS','RtBrick'),
+                         ('RtBrick-LI-Direction','EGRESS','RtBrick'),
+                         ('RtBrick-LI-Direction','BOTH','RtBrick'),
+                         ('RtBrick-IGMP-Status','DISABLED','RtBrick'),
+                         ('RtBrick-IGMP-Status','ENABLED','RtBrick'),
+                         ('RtBrick-IGMP-Version','V1','RtBrick'),
+                         ('RtBrick-IGMP-Version','V2','RtBrick'),
+                         ('RtBrick-IGMP-Version','V3','RtBrick');
+
 /* Shasta :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('integer','Shasta-User-Privilege','Shasta',NULL,NULL,NULL,NULL),
@@ -9968,6 +10067,19 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('Waverider-Rf-Power','p_24','Waverider'),
                          ('Waverider-Rf-Power','p_25','Waverider'),
                          ('Waverider-Rf-Power','p_26','Waverider');
+
+/* WiFi-Alliance :: single-valued attributes */
+INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
+                         ('octets','HS20-Subscription-Remediation-Needed','WiFi-Alliance',NULL,NULL,NULL,NULL),
+                         ('byte','HS20-AP-Version','WiFi-Alliance',NULL,NULL,NULL,NULL),
+                         ('octets','HS20-Mobile-Device-Version','WiFi-Alliance',NULL,NULL,NULL,NULL),
+                         ('octets','HS20-Deauthentication-Request','WiFi-Alliance',NULL,NULL,NULL,NULL),
+                         ('octets','HS20-Session-Information-URL','WiFi-Alliance',NULL,NULL,NULL,NULL),
+                         ('octets','HS20-Roaming-Consortium','WiFi-Alliance',NULL,NULL,NULL,NULL),
+                         ('octets','HS20-Terms-and-Conditions-Filename','WiFi-Alliance',NULL,NULL,NULL,NULL),
+                         ('octets','HS20-Timestamp','WiFi-Alliance',NULL,NULL,NULL,NULL),
+                         ('octets','HS20-Terms-and-Conditions-Filtering','WiFi-Alliance',NULL,NULL,NULL,NULL),
+                         ('octets','HS20-Terms-and-Conditions-URL','WiFi-Alliance',NULL,NULL,NULL,NULL);
 
 /* WISPr :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
