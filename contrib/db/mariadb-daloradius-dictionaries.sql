@@ -27,21 +27,6 @@ SET character_set_client = @saved_cs_client;
 LOCK TABLES `dictionary` WRITE;
 /*!40000 ALTER TABLE `dictionary` DISABLE KEYS */;
 
-/* 3com :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','3Com-User-Access-Level','3com',NULL,NULL,NULL,NULL),
-                         ('integer','3Com-Connect_Id','3com',NULL,NULL,NULL,NULL),
-                         ('integer','3Com-NAS-Startup-Timestamp','3com',NULL,NULL,NULL,NULL),
-                         ('string','3Com-Ip-Host-Addr','3com',NULL,NULL,NULL,NULL),
-                         ('string','3Com-Product-ID','3com',NULL,NULL,NULL,NULL);
-
-/* 3com :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('3Com-User-Access-Level','3Com-Visitor','3com'),
-                         ('3Com-User-Access-Level','3Com-Monitor','3com'),
-                         ('3Com-User-Access-Level','3Com-Manager','3com'),
-                         ('3Com-User-Access-Level','3Com-Administrator','3com');
-
 /* 3GPP :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('string','3GPP-IMSI','3GPP',NULL,NULL,NULL,NULL),
@@ -281,161 +266,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('Alteon-Service-Type','Alteon-Slboper','Alteon'),
                          ('Alteon-Service-Type','Alteon-User','Alteon');
 
-/* Altiga :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','Altiga-Access-Hours-G/U','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-Simultaneous-Logins-G/U','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-Min-Password-Length-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-Allow-Alpha-Only-Passwords-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Altiga-Primary-DNS-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Altiga-Secondary-DNS-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Altiga-Primary-WINS-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Altiga-Secondary-WINS-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-SEP-Card-Assignment-G/U','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-Priority-on-SEP-G/U','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-Tunneling-Protocols-G/U','Altiga',NULL,NULL,NULL,NULL),
-                         ('string','Altiga-IPSec-Sec-Association-G/U','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-IPSec-Authentication-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('string','Altiga-IPSec-Banner-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-IPSec-Allow-Passwd-Store-G/U','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-Use-Client-Address-G/U','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-PPTP-Min-Authentication-G/U','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-L2TP-Min-Authentication-G/U','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-PPTP-Encryption-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-L2TP-Encryption-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-IPSec-L2L-Keepalives-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('string','Altiga-IPSec-Split-Tunnel-List-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('string','Altiga-IPSec-Default-Domain-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('string','Altiga-IPSec-Secondary-Domains-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-IPSec-Tunnel-Type-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-IPSec-Mode-Config-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-IPSec-User-Group-Lock-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-IPSec-Over-NAT-G','Altiga',NULL,NULL,NULL,NULL),
-                         ('integer','Altiga-IPSec-Over-NAT-Port-Num-G','Altiga',NULL,NULL,NULL,NULL);
-
-/* Altiga :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('Altiga-Allow-Alpha-Only-Passwords-G','Allow','Altiga'),
-                         ('Altiga-Allow-Alpha-Only-Passwords-G','Disallow','Altiga'),
-                         ('Altiga-SEP-Card-Assignment-G/U','SEP1','Altiga'),
-                         ('Altiga-SEP-Card-Assignment-G/U','SEP2','Altiga'),
-                         ('Altiga-SEP-Card-Assignment-G/U','SEP3','Altiga'),
-                         ('Altiga-SEP-Card-Assignment-G/U','SEP4','Altiga'),
-                         ('Altiga-SEP-Card-Assignment-G/U','Any-SEP','Altiga'),
-                         ('Altiga-Priority-on-SEP-G/U','High','Altiga'),
-                         ('Altiga-Priority-on-SEP-G/U','Med-High','Altiga'),
-                         ('Altiga-Priority-on-SEP-G/U','Medium','Altiga'),
-                         ('Altiga-Priority-on-SEP-G/U','Med-Low','Altiga'),
-                         ('Altiga-Priority-on-SEP-G/U','Low','Altiga'),
-                         ('Altiga-Tunneling-Protocols-G/U','PPTP','Altiga'),
-                         ('Altiga-Tunneling-Protocols-G/U','L2TP','Altiga'),
-                         ('Altiga-Tunneling-Protocols-G/U','IPSec','Altiga'),
-                         ('Altiga-Tunneling-Protocols-G/U','L2TP/IPSec','Altiga'),
-                         ('Altiga-Tunneling-Protocols-G/U','PPTP-and-IPSec','Altiga'),
-                         ('Altiga-Tunneling-Protocols-G/U','All','Altiga'),
-                         ('Altiga-IPSec-Authentication-G','None','Altiga'),
-                         ('Altiga-IPSec-Authentication-G','RADIUS','Altiga'),
-                         ('Altiga-IPSec-Authentication-G','LDAP','Altiga'),
-                         ('Altiga-IPSec-Authentication-G','NTDomain','Altiga'),
-                         ('Altiga-IPSec-Authentication-G','SDI','Altiga'),
-                         ('Altiga-IPSec-Authentication-G','Internal','Altiga'),
-                         ('Altiga-IPSec-Allow-Passwd-Store-G/U','Allow','Altiga'),
-                         ('Altiga-IPSec-Allow-Passwd-Store-G/U','Disallow','Altiga'),
-                         ('Altiga-Use-Client-Address-G/U','Allow','Altiga'),
-                         ('Altiga-Use-Client-Address-G/U','Disallow','Altiga'),
-                         ('Altiga-PPTP-Min-Authentication-G/U','PAP','Altiga'),
-                         ('Altiga-PPTP-Min-Authentication-G/U','CHAP','Altiga'),
-                         ('Altiga-PPTP-Min-Authentication-G/U','EAP-MD5','Altiga'),
-                         ('Altiga-PPTP-Min-Authentication-G/U','EAP-GTC','Altiga'),
-                         ('Altiga-PPTP-Min-Authentication-G/U','EAP-TLS','Altiga'),
-                         ('Altiga-PPTP-Min-Authentication-G/U','MSCHAPv1','Altiga'),
-                         ('Altiga-PPTP-Min-Authentication-G/U','MSCHAPv2','Altiga'),
-                         ('Altiga-PPTP-Min-Authentication-G/U','Default','Altiga'),
-                         ('Altiga-L2TP-Min-Authentication-G/U','PAP','Altiga'),
-                         ('Altiga-L2TP-Min-Authentication-G/U','CHAP','Altiga'),
-                         ('Altiga-L2TP-Min-Authentication-G/U','EAP-MD5','Altiga'),
-                         ('Altiga-L2TP-Min-Authentication-G/U','EAP-GTC','Altiga'),
-                         ('Altiga-L2TP-Min-Authentication-G/U','EAP-TLS','Altiga'),
-                         ('Altiga-L2TP-Min-Authentication-G/U','MSCHAPv1','Altiga'),
-                         ('Altiga-L2TP-Min-Authentication-G/U','MSCHAPv2','Altiga'),
-                         ('Altiga-L2TP-Min-Authentication-G/U','Default','Altiga'),
-                         ('Altiga-PPTP-Encryption-G','PPTP-40bit','Altiga'),
-                         ('Altiga-PPTP-Encryption-G','PPTP-40-Encryption-Req','Altiga'),
-                         ('Altiga-PPTP-Encryption-G','PPTP-128','Altiga'),
-                         ('Altiga-PPTP-Encryption-G','PPTP-128-Encryption-Req','Altiga'),
-                         ('Altiga-PPTP-Encryption-G','PPTP-40-or-128','Altiga'),
-                         ('Altiga-PPTP-Encryption-G','PPTP-40-or-128-Encry-Req','Altiga'),
-                         ('Altiga-PPTP-Encryption-G','PPTP-40-Stateless-Req','Altiga'),
-                         ('Altiga-PPTP-Encryption-G','PPTP-40-Enc/Stateless-Req','Altiga'),
-                         ('Altiga-PPTP-Encryption-G','PPTP-128-Stateless-Req','Altiga'),
-                         ('Altiga-PPTP-Encryption-G','PPTP-128-Enc/Stateless-Req','Altiga'),
-                         ('Altiga-PPTP-Encryption-G','PPTP-40/128-Stateless-Req','Altiga'),
-                         ('Altiga-PPTP-Encryption-G','PPTP-40/128-Enc/Statls-Req','Altiga'),
-                         ('Altiga-L2TP-Encryption-G','L2TP-40bit','Altiga'),
-                         ('Altiga-L2TP-Encryption-G','L2TP-40-Encryption-Req','Altiga'),
-                         ('Altiga-L2TP-Encryption-G','L2TP-128','Altiga'),
-                         ('Altiga-L2TP-Encryption-G','L2TP-128-Encryption-Req','Altiga'),
-                         ('Altiga-L2TP-Encryption-G','L2TP-40-or-128','Altiga'),
-                         ('Altiga-L2TP-Encryption-G','L2TP-40-or-128-Encry-Req','Altiga'),
-                         ('Altiga-L2TP-Encryption-G','L2TP-40-Stateless-Req','Altiga'),
-                         ('Altiga-L2TP-Encryption-G','L2TP-40-Enc/Stateless-Req','Altiga'),
-                         ('Altiga-L2TP-Encryption-G','L2TP-128-Stateless-Req','Altiga'),
-                         ('Altiga-L2TP-Encryption-G','L2TP-128-Enc/Stateless-Req','Altiga'),
-                         ('Altiga-L2TP-Encryption-G','L2TP-40/128-Stateless-Req','Altiga'),
-                         ('Altiga-L2TP-Encryption-G','L2TP-40/128-Enc/Statls-Req','Altiga'),
-                         ('Altiga-IPSec-L2L-Keepalives-G','ON','Altiga'),
-                         ('Altiga-IPSec-L2L-Keepalives-G','OFF','Altiga'),
-                         ('Altiga-IPSec-Tunnel-Type-G','LAN-to-LAN','Altiga'),
-                         ('Altiga-IPSec-Tunnel-Type-G','Remote-Access','Altiga'),
-                         ('Altiga-IPSec-Mode-Config-G','ON','Altiga'),
-                         ('Altiga-IPSec-Mode-Config-G','OFF','Altiga'),
-                         ('Altiga-IPSec-User-Group-Lock-G','ON','Altiga'),
-                         ('Altiga-IPSec-User-Group-Lock-G','OFF','Altiga'),
-                         ('Altiga-IPSec-Over-NAT-G','ON','Altiga'),
-                         ('Altiga-IPSec-Over-NAT-G','OFF','Altiga');
-
-/* Aptis :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','CVX-Identification','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-VPOP-ID','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-SS7-Session-ID-Type','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Radius-Redirect','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-IPSVC-AZNLVL','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-IPSVC-Mask','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Multilink-Match-Info','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Multilink-Group-Number','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-PPP-Log-Mask','Aptis',NULL,NULL,NULL,NULL),
-                         ('string','CVX-Modem-Begin-Modulation','Aptis',NULL,NULL,NULL,NULL),
-                         ('string','CVX-Modem-End-Modulation','Aptis',NULL,NULL,NULL,NULL),
-                         ('string','CVX-Modem-Error-Correction','Aptis',NULL,NULL,NULL,NULL),
-                         ('string','CVX-Modem-Data-Compression','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Modem-Tx-Packets','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Modem-ReTx-Packets','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Modem-SNR','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Modem-Local-Retrains','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Modem-Remote-Retrains','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Modem-Local-Rate-Negs','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Modem-Remote-Rate-Negs','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Modem-Begin-Recv-Line-Lvl','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Modem-End-Recv-Line-Lvl','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Terminate-Component','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Terminate-Cause','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Reject-Reason','Aptis',NULL,NULL,NULL,NULL),
-                         ('ipaddr','CVX-Primary-DNS','Aptis',NULL,NULL,NULL,NULL),
-                         ('ipaddr','CVX-Secondary-DNS','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Client-Assign-DNS','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Multicast-Rate-Limit','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Multicast-Client','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Disconnect-Cause','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Data-Rate','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-PreSession-Time','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Assign-IP-Pool','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Maximum-Channels','Aptis',NULL,NULL,NULL,NULL),
-                         ('string','CVX-Data-Filter','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Idle-Limit','Aptis',NULL,NULL,NULL,NULL),
-                         ('ipaddr','CVX-PPP-Address','Aptis',NULL,NULL,NULL,NULL),
-                         ('integer','CVX-Xmit-Rate','Aptis',NULL,NULL,NULL,NULL);
-
 /* Aruba :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('string','Aruba-User-Role','Aruba',NULL,NULL,NULL,NULL),
@@ -480,49 +310,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('ASN-QoS-State','Disabled','ASN'),
                          ('ASN-Webfilter-Mode','Deny','ASN'),
                          ('ASN-Webfilter-Mode','Allow','ASN');
-
-/* BinTec :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','BinTec-biboPPPTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-biboDialTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-ipExtIfTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-ipRouteTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-ipExtRtTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-ipNatPresetTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-ipxCircTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-ripCircTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-sapCircTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-ipxStaticRouteTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-ipxStaticServTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-ospfIfTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-pppExtIfTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-ipFilterTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-ipQoSTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-qosIfTable','BinTec',NULL,NULL,NULL,NULL),
-                         ('string','BinTec-qosPolicyTable','BinTec',NULL,NULL,NULL,NULL);
-
-/* BinTec :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('Framed-Protocol','Bintec-X25','BinTec'),
-                         ('Framed-Protocol','Bintec-X25-PPP','BinTec'),
-                         ('Framed-Protocol','Bintec-IP-LAPB','BinTec'),
-                         ('Framed-Protocol','Bintec-IP-HDLC','BinTec'),
-                         ('Framed-Protocol','Bintec-MPR-LAPB','BinTec'),
-                         ('Framed-Protocol','Bintec-MPR-HDLC','BinTec'),
-                         ('Framed-Protocol','Bintec-FRAME-RELAY','BinTec'),
-                         ('Framed-Protocol','Bintec-X31-BCHAN','BinTec'),
-                         ('Framed-Protocol','Bintec-X75-PPP','BinTec'),
-                         ('Framed-Protocol','Bintec-X75BTX-PPP','BinTec'),
-                         ('Framed-Protocol','Bintec-X25-NOSIG','BinTec'),
-                         ('Framed-Protocol','Bintec-X25-PPP-OPT','BinTec');
-
-/* Bristol :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','NN-Data-Rate','Bristol',NULL,NULL,NULL,NULL),
-                         ('integer','NN-Data-Rate-Ceiling','Bristol',NULL,NULL,NULL,NULL),
-                         ('ipaddr','NN-Homenode','Bristol',NULL,NULL,NULL,NULL),
-                         ('ipaddr','NN-Homeservice','Bristol',NULL,NULL,NULL,NULL),
-                         ('string','NN-Homeservice-Name','Bristol',NULL,NULL,NULL,NULL);
 
 /* CableLabs :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
@@ -688,24 +475,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('CableLabs-Policy-Decision-Status','Policy-Approved','CableLabs'),
                          ('CableLabs-Policy-Decision-Status','Policy-Denied','CableLabs');
 
-/* Cabletron :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','Cabletron-Protocol-Enable','Cabletron',NULL,NULL,NULL,NULL),
-                         ('integer','Cabletron-Protocol-Callable','Cabletron',NULL,NULL,NULL,NULL);
-
-/* Cabletron :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('Cabletron-Protocol-Enable','IP-Enable','Cabletron'),
-                         ('Cabletron-Protocol-Enable','Bridge-Enable','Cabletron'),
-                         ('Cabletron-Protocol-Enable','IP-BR-Enable','Cabletron'),
-                         ('Cabletron-Protocol-Enable','BR-IPX-Enable','Cabletron'),
-                         ('Cabletron-Protocol-Enable','IP-BR-IPX-Enable','Cabletron'),
-                         ('Cabletron-Protocol-Callable','IP-Callable','Cabletron'),
-                         ('Cabletron-Protocol-Callable','Bridge-Callable','Cabletron'),
-                         ('Cabletron-Protocol-Callable','IP-BR-Callable','Cabletron'),
-                         ('Cabletron-Protocol-Callable','BR-IPX-Callable','Cabletron'),
-                         ('Cabletron-Protocol-Callable','IP-BR-IPX-Callable','Cabletron');
-
 /* Cajun_p330 :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('integer','Cajun-Service-Type','Cajun_p330',NULL,NULL,NULL,NULL),
@@ -844,20 +613,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('Cisco-Disconnect-Cause','Session-End-Callback','Cisco'),
                          ('Cisco-Disconnect-Cause','Invalid-Protocol','Cisco');
 
-/* Cisco-BBSM :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','CBBSM-Bandwidth','Cisco-BBSM',NULL,NULL,NULL,NULL);
-
-/* Cisco-VPN5000 :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','CVPN5000-Tunnel-Throughput','Cisco-VPN5000',NULL,NULL,NULL,NULL),
-                         ('string','CVPN5000-Client-Assigned-IP','Cisco-VPN5000',NULL,NULL,NULL,NULL),
-                         ('string','CVPN5000-Client-Real-IP','Cisco-VPN5000',NULL,NULL,NULL,NULL),
-                         ('string','CVPN5000-VPN-GroupInfo','Cisco-VPN5000',NULL,NULL,NULL,NULL),
-                         ('string','CVPN5000-VPN-Password','Cisco-VPN5000',NULL,NULL,NULL,NULL),
-                         ('integer','CVPN5000-Echo','Cisco-VPN5000',NULL,NULL,NULL,NULL),
-                         ('integer','CVPN5000-Client-Assigned-IPX','Cisco-VPN5000',NULL,NULL,NULL,NULL);
-
 /* Colubris :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('string','Colubris-AVPair','Colubris',NULL,NULL,NULL,NULL),
@@ -938,17 +693,6 @@ INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`Recommend
                          ('string','CoovaChilli-UAM-Allowed','CoovaChilli',':=','reply',NULL,'When received from the radius server in an RFC 2882 style configuration management message this attribute will override the uamallowed command line option.'),
                          ('string','CoovaChilli-MAC-Allowed','CoovaChilli',':=','reply',NULL,'When received from the radius server in an RFC 2882 style configuration management message this attribute will override the macallowed command line option.'),
                          ('integer','CoovaChilli-Interval','CoovaChilli',':=','reply',NULL,'When received from the radius server in an RFC 2882 style configuration management message this attribute will override the interval command line option.');
-
-/* Cosine :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','Cosine-Connection-Profile-Name','Cosine',NULL,NULL,NULL,NULL),
-                         ('string','Cosine-Enterprise-ID','Cosine',NULL,NULL,NULL,NULL),
-                         ('string','Cosine-Address-Pool-Name','Cosine',NULL,NULL,NULL,NULL),
-                         ('integer','Cosine-DS-Byte','Cosine',NULL,NULL,NULL,NULL),
-                         ('octets','Cosine-VPI-VCI','Cosine',NULL,NULL,NULL,NULL),
-                         ('integer','Cosine-DLCI','Cosine',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Cosine-LNS-IP-Address','Cosine',NULL,NULL,NULL,NULL),
-                         ('string','Cosine-CLI-User-Permission-ID','Cosine',NULL,NULL,NULL,NULL);
 
 /* dictionary.daloradius :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
@@ -2188,41 +1932,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('Issanni-NAT-Type','NAT','Issanni'),
                          ('Issanni-NAT-Type','NAPT','Issanni');
 
-/* ITK :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('ipaddr','ITK-Auth-Serv-IP','ITK',NULL,NULL,NULL,NULL),
-                         ('integer','ITK-Auth-Serv-Prot','ITK',NULL,NULL,NULL,NULL),
-                         ('integer','ITK-Provider-Id','ITK',NULL,NULL,NULL,NULL),
-                         ('integer','ITK-Usergroup','ITK',NULL,NULL,NULL,NULL),
-                         ('string','ITK-Banner','ITK',NULL,NULL,NULL,NULL),
-                         ('string','ITK-Username-Prompt','ITK',NULL,NULL,NULL,NULL),
-                         ('string','ITK-Password-Prompt','ITK',NULL,NULL,NULL,NULL),
-                         ('string','ITK-Welcome-Message','ITK',NULL,NULL,NULL,NULL),
-                         ('string','ITK-Prompt','ITK',NULL,NULL,NULL,NULL),
-                         ('integer','ITK-IP-Pool','ITK',NULL,NULL,NULL,NULL),
-                         ('ipaddr','ITK-Tunnel-IP','ITK',NULL,NULL,NULL,NULL),
-                         ('integer','ITK-Tunnel-Prot','ITK',NULL,NULL,NULL,NULL),
-                         ('ipaddr','ITK-Acct-Serv-IP','ITK',NULL,NULL,NULL,NULL),
-                         ('integer','ITK-Acct-Serv-Prot','ITK',NULL,NULL,NULL,NULL),
-                         ('string','ITK-Filter-Rule','ITK',NULL,NULL,NULL,NULL),
-                         ('integer','ITK-Channel-Binding','ITK',NULL,NULL,NULL,NULL),
-                         ('integer','ITK-Start-Delay','ITK',NULL,NULL,NULL,NULL),
-                         ('string','ITK-NAS-Name','ITK',NULL,NULL,NULL,NULL),
-                         ('integer','ITK-ISDN-Prot','ITK',NULL,NULL,NULL,NULL),
-                         ('integer','ITK-PPP-Auth-Type','ITK',NULL,NULL,NULL,NULL),
-                         ('integer','ITK-Dialout-Type','ITK',NULL,NULL,NULL,NULL),
-                         ('ipaddr','ITK-Ftp-Auth-IP','ITK',NULL,NULL,NULL,NULL),
-                         ('string','ITK-Users-Default-Entry','ITK',NULL,NULL,NULL,NULL),
-                         ('string','ITK-Users-Default-Pw','ITK',NULL,NULL,NULL,NULL),
-                         ('string','ITK-Auth-Req-Type','ITK',NULL,NULL,NULL,NULL),
-                         ('integer','ITK-Modem-Pool-Id','ITK',NULL,NULL,NULL,NULL),
-                         ('string','ITK-Modem-Init-String','ITK',NULL,NULL,NULL,NULL),
-                         ('integer','ITK-PPP-Client-Server-Mode','ITK',NULL,NULL,NULL,NULL),
-                         ('string','ITK-PPP-Compression-Prot','ITK',NULL,NULL,NULL,NULL),
-                         ('string','ITK-Username','ITK',NULL,NULL,NULL,NULL),
-                         ('string','ITK-Dest-No','ITK',NULL,NULL,NULL,NULL),
-                         ('string','ITK-DDI','ITK',NULL,NULL,NULL,NULL);
-
 /* Juniper :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('string','Juniper-Local-User-Name','Juniper',NULL,NULL,NULL,NULL),
@@ -2249,438 +1958,6 @@ INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`Recommend
                          ('integer','Local-Web-Acct-Rx-Mgmt','Local-Web',NULL,NULL,NULL,NULL),
                          ('integer','Local-Web-Reauth-Counter','Local-Web',NULL,NULL,NULL,NULL);
 
-/* Lucent :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','Lucent-Max-Shared-Users','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-IP-DSCP','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-X25-X121-Source-Address','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-PPP-Circuit','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-PPP-Circuit-Name','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-UU-Info','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-User-Priority','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-CIR-Timer','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-08-Mode','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Destination-NAS-Port','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-FR-SVC-Addr','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-NAS-Port-Format','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-ATM-Fault-Management','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-ATM-Loopback-Cell-Loss','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Ckt-Type','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-SVC-Enabled','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Session-Type','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-H323-Gatekeeper','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Global-Call-Id','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-H323-Conference-Id','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-H323-Destination-NAS-ID','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-H323-Dialed-Time','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Dialed-Number','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Inter-Arrival-Jitter','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dropped-Octets','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dropped-Packets','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Auth-Delay','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-X25-Pad-X3-Profile','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-X25-Pad-X3-Parameters','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Tunnel-VRouter-Name','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-X25-Reverse-Charging','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-X25-Nui-Prompt','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-X25-Nui-Password-Prompt','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-X25-Cug','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-X25-Pad-Alias-1','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-X25-Pad-Alias-2','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-X25-Pad-Alias-3','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-X25-X121-Address','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-X25-Nui','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-X25-Rpoa','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-X25-Pad-Prompt','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-X25-Pad-Banner','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-X25-Profile-Name','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Recv-Name','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Bi-Directional-Auth','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-MTU','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Call-Direction','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Service-Type','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Filter-Required','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Traffic-Shaper','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Access-Intercept-LEA','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Access-Intercept-Log','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Private-Route-Table-ID','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Private-Route-Required','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Cache-Refresh','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Cache-Time','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Egress-Enabled','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-QOS-Upstream','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-QOS-Downstream','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-ATM-Connect-Vpi','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-ATM-Connect-Vci','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-ATM-Connect-Group','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-ATM-Group','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-IPX-Header-Compression','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Calling-Id-Type-Of-Number','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Calling-Id-Numbering-Plan','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Calling-Id-Presentation','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Calling-Id-Screening','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-BIR-Enable','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-BIR-Proxy','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-BIR-Bridge-Group','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-IPSEC-Profile','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-PPPoE-Enable','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Bridge-Non-PPPoE','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-ATM-Direct','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-ATM-Direct-Profile','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-Client-Primary-WINS','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-Client-Secondary-WINS','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Client-Assign-WINS','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Auth-Type','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Port-Redir-Protocol','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Port-Redir-Portnum','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-Port-Redir-Server','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-IP-Pool-Chaining','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-Owner-IP-Addr','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-IP-TOS','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-IP-TOS-Precedence','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-IP-TOS-Apply-To','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Filter','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Telnet-Profile','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Rate-Type','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Redirect-Number','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-ATM-Vpi','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-ATM-Vci','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Source-IP-Check','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Rate-Mode','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Upstream-Limit','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Downstream-Limit','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-CIR-Recv-Limit','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-CIR-Xmit-Limit','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-VRouter-Name','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Source-Auth','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Private-Route','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Numbering-Plan-ID','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-Link-Status-DLCI','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Calling-Subaddress','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Callback-Delay','Lucent',NULL,NULL,NULL,NULL),
-                         ('octets','Lucent-Endpoint-Disc','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Remote-FW','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Multicast-GLeave-Delay','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-CBCP-Enable','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-CBCP-Mode','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-CBCP-Delay','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-CBCP-Trunk-Group','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Appletalk-Route','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Appletalk-Peer-Mode','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Route-Appletalk','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-FCP-Parameter','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Modem-PortNo','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Modem-SlotNo','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Modem-ShelfNo','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Call-Attempt-Limit','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Call-Block-Duration','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Maximum-Call-Duration','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Route-Preference','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Tunneling-Protocol','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Shared-Profile-Enable','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Primary-Home-Agent','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Secondary-Home-Agent','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dialout-Allowed','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-Client-Gateway','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-BACP-Enable','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-DHCP-Maximum-Leases','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-Client-Primary-DNS','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-Client-Secondary-DNS','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Client-Assign-DNS','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-User-Acct-Type','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-User-Acct-Host','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-User-Acct-Port','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-User-Acct-Key','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-User-Acct-Base','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-User-Acct-Time','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-Assign-IP-Client','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-Assign-IP-Server','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Assign-IP-Global-Pool','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-DHCP-Reply','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-DHCP-Pool-Number','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Expect-Callback','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Event-Type','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Session-Svr-Key','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Multicast-Rate-Limit','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-IF-Netmask','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-Remote-Addr','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Multicast-Client','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-FR-Circuit-Name','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-LinkUp','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-Nailed-Grp','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-Type','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-Link-Mgt','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-N391','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-DCE-N392','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-DTE-N392','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-DCE-N393','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-DTE-N393','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-T391','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-T392','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Bridge-Address','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-TS-Idle-Limit','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-TS-Idle-Mode','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-DBA-Monitor','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Base-Channel-Count','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Minimum-Channels','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-IPX-Route','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FT1-Caller','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Backup','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Call-Type','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Group','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-DLCI','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-FR-Profile-Name','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Ara-PW','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-IPX-Node-Addr','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-Home-Agent-IP-Addr','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Home-Agent-Password','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Home-Network-Name','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Home-Agent-UDP-Port','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Multilink-ID','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Num-In-Multilink','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-First-Dest','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Pre-Input-Octets','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Pre-Output-Octets','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Pre-Input-Packets','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Pre-Output-Packets','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Maximum-Time','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Disconnect-Cause','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Connect-Progress','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Data-Rate','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-PreSession-Time','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Token-Idle','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Token-Immediate','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Require-Auth','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Number-Sessions','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Authen-Alias','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Token-Expiry','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Menu-Selector','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Menu-Item','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-PW-Warntime','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-PW-Lifetime','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-IP-Direct','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-PPP-VJ-Slot-Comp','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-PPP-VJ-1172','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-PPP-Async-Map','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Third-Prompt','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Send-Secret','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Receive-Secret','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-IPX-Peer-Mode','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-IP-Pool-Definition','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Assign-IP-Pool','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-Direct','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-FR-Direct-Profile','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-FR-Direct-DLCI','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Handle-IPX','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Netware-timeout','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-IPX-Alias','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Metric','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-PRI-Number-Type','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Dial-Number','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Route-IP','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Route-IPX','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Bridge','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Send-Auth','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Send-Passwd','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Link-Compression','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Target-Util','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Maximum-Channels','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Inc-Channel-Count','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dec-Channel-Count','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Seconds-Of-History','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-History-Weigh-Type','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Add-Seconds','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Remove-Seconds','Lucent',NULL,NULL,NULL,NULL),
-                         ('abinary','Lucent-Data-Filter','Lucent',NULL,NULL,NULL,NULL),
-                         ('abinary','Lucent-Call-Filter','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Idle-Limit','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Preempt-Limit','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Callback','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Data-Svc','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Force-56','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Billing-Number','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Call-By-Call','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Transit-Number','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Host-Info','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-PPP-Address','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-MPP-Idle-Percent','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Xmit-Rate','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Fr05-Traffic-Shaper','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Fr05-Vpi','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Fr05-Vci','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Fr05-Enabled','Lucent',NULL,NULL,NULL,NULL),
-                         ('octets','Lucent-Tunnel-Auth-Type','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-MOH-Timeout','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-ATM-Circuit-Name','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Priority-For-PPP','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Max-RTP-Delay','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-RTP-Port-Range','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-TOS-Copying','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Packet-Classification','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-No-High-Prio-Pkt-Duratio','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-AT-Answer-String','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-IP-OUTGOING-TOS','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-IP-OUTGOING-TOS-Precedence','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-IP-OUTGOING-DSCP','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-TermSrv-Login-Prompt','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Multicast-Service-Profile-Name','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Multicast-Max-Groups','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Multicast-Service-Name','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Multicast-Service-Active','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Multicast-Service-Snmp-Trap','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Multicast-Service-Filter-Type','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Multicast-Filter-Active','Lucent',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Lucent-Multicast-Filter-Address','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Tunnel-TOS','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Tunnel-TOS-Precedence','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Tunnel-DSCP','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Tunnel-TOS-Filter','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Tunnel-TOS-Copy','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-Http-Redirect-URL','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Http-Redirect-Port','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-L2TP-DCI-Disconnect-Code','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-L2TP-DCI-Protocol-Number','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-L2TP-DCI-Direction','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-L2TP-DCI-Message','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-L2TP-Q931-Cause-Code','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-L2TP-Q931-Cause-Message','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-L2TP-Q931-Advisory-Message','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-L2TP-RC-Result-Code','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-L2TP-RC-Error-Code','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-L2TP-RC-Error-Message','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-L2TP-Disconnect-Scenario','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-L2TP-Peer-Disconnect-Cause','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-L2TP-Peer-Connect-Progress','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-QuickConnect-Attempted','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Num-Moh-Sessions','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Cumulative-Hold-Time','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Modem-Modulation','Lucent',NULL,NULL,NULL,NULL),
-                         ('date','Lucent-User-Acct-Expiration','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-User-Login-Level','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-First-Level-User','Lucent',NULL,NULL,NULL,NULL),
-                         ('string','Lucent-IP-Source-If','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Reverse-Path-Check','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Chan-Uncorrect-Blks','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Chan-Corrected-Blks','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Chan-Xmit-Blks','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Chan-Recd-Blks','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Perf-Inits','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Perf-ESs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Perf-Lprs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Perf-Lols','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Perf-Loss','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Perf-Lofs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Curr-Attainable-Rate-Dn','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Curr-Output-Pwr-Dn','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Curr-Atn-Up','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Curr-Snr-Mgn-Up','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-PS-Fast-Retrains','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-PS-Failed-Fast-Retrains','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Code-Violations','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Line-Type','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Curr-Up-Rate','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Curr-Dn-Rate','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Physical-Slot','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Physical-Line','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-If-Index','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Oper-Status','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Related-If-Index','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Curr-Attainable-Rate-Up','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Curr-Output-Pwr-Up','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Curr-Atn-Dn','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Atuc-Curr-Snr-Mgn-D','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Related-Slot','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Related-Port','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Sparing-Role','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Absolute-Time','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Configured-Rate-Up-Min','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Configured-Rate-Up-Max','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Configured-Rate-Dn-Min','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Configured-Rate-Dn-Max','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Dsl-Physical-Channel','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Section-ESs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Section-SESs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Section-SEFSs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Section-CVs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Line-ESs-Near','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Line-SESs-Near','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Line-CVs-Near','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Line-USs-Near','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Line-ESs-Far','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Line-SESs-Far','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Line-CVs-Far','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Line-USs-Far','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Path-ESs-Near','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Path-SESs-Near','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Path-CVs-Near','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Path-USs-Near','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Path-ESs-Far','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Path-SESs-Far','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Path-CVs-Far','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Sonet-Path-USs-Far','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Ds3-F-Bit-Err','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Ds3-P-Bit-Err','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Ds3-CCVs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Ds3-PESs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Ds3-PSESs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Ds3-SEFs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Ds3-UASs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Ds3-LCVs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Ds3-PCVs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Ds3-LESs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Ds3-CESs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Ds3-CSESs','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Local-Number-Of-Samples','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Remote-Number-Of-Samples','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Local-Jitter-Minimum','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Local-Jitter-Maximum','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Local-Jitter-Mean','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Local-Jitter-Variance','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Local-Delay-Minimum','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Local-Delay-Maximum','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Local-Delay-Mean','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Local-Delay-Variance','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Local-Packets-Sent','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Local-Packets-Lost','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Local-Packets-Late','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Local-Bytes-Sent','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Local-Silence-Percent','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Remote-Jitter-Minimum','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Remote-Jitter-Maximum','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Remote-Jitter-Mean','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Remote-Jitter-Variance','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Remote-Delay-Minimum','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Remote-Delay-Maximum','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Remote-Delay-Mean','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Remote-Delay-Variance','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Remote-Packets-Sent','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Remote-Packets-Lost','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Remote-Packets-Late','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Remote-Bytes-Sent','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Rtp-Remote-Silence-Percent','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Tunnel-Auth-Type2','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Multi-Packet-Separator','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Min-Xmit-Rate','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Max-Xmit-Rate','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Min-Recv-Rate','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Max-Recv-Rate','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Error-Correction-Protocol','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Compression-Protocol','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Modulation','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Xmit-Symbol-Rate','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Recv-Symbol-Rate','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Current-Xmit-Level','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Current-Recv-Level','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Current-Line-Quality','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Current-SNR','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Min-SNR','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Max-SNR','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Local-Retrain-Requested','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Remote-Retrain-Requested','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Connection-Time','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Modem-Disconnect-Reason','Lucent',NULL,NULL,NULL,NULL),
-                         ('integer','Lucent-Retrain-Reason','Lucent',NULL,NULL,NULL,NULL);
-
 /* Meraki :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('string','Meraki-Device-Name','Meraki',NULL,NULL,NULL,NULL),
@@ -2693,12 +1970,6 @@ INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`Recommend
                          ('octets','Meraki-IPSK-BSSID','Meraki',NULL,NULL,NULL,NULL),
                          ('octets','Meraki-IPSK-AP-MAC','Meraki',NULL,NULL,NULL,NULL),
                          ('string','Meraki-IPSK-SSID','Meraki',NULL,NULL,NULL,NULL);
-
-/* Merit :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','Merit-Proxy-Action','Merit',NULL,NULL,NULL,NULL),
-                         ('string','Merit-User-Id','Merit',NULL,NULL,NULL,NULL),
-                         ('string','Merit-User-Realm','Merit',NULL,NULL,NULL,NULL);
 
 /* Microsoft :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
@@ -2803,10 +2074,6 @@ INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`Recommend
                          ('ipaddr','NS-Secondary-DNS','Netscreen',NULL,NULL,NULL,NULL),
                          ('ipaddr','NS-Primary-WINS','Netscreen',NULL,NULL,NULL,NULL),
                          ('ipaddr','NS-Secondary-WINS','Netscreen',NULL,NULL,NULL,NULL);
-
-/* Navini :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','Navini-AVPair','Navini',NULL,NULL,NULL,NULL);
 
 /* Netscreen :: multi-valued attributes */
 INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
@@ -3010,15 +2277,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('Patton-Disconnect-Cause','Protocol-error-unspecified','Patton'),
                          ('Patton-Disconnect-Cause','Internetworking-unspecified','Patton');
 
-/* Propel :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','Propel-Accelerate','Propel',NULL,NULL,NULL,NULL),
-                         ('string','Propel-Dialed-Digits','Propel',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Propel-Client-IP-Address','Propel',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Propel-Client-NAS-IP-Address','Propel',NULL,NULL,NULL,NULL),
-                         ('integer','Propel-Client-Source-ID','Propel',NULL,NULL,NULL,NULL),
-                         ('integer','Propel-Content-Filter-ID','Propel',NULL,NULL,NULL,NULL);
-
 /* Quintum :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('string','Quintum-AVPair','Quintum',NULL,NULL,NULL,NULL),
@@ -3046,25 +2304,6 @@ INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`Recommend
                          ('string','Quintum-h323-currency-type','Quintum',NULL,NULL,NULL,NULL),
                          ('string','Quintum-Trunkid-In','Quintum',NULL,NULL,NULL,NULL),
                          ('string','Quintum-Trunkid-Out','Quintum',NULL,NULL,NULL,NULL);
-
-/* RedCreek :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('ipaddr','RedCreek-Tunneled-IP-Addr','RedCreek',NULL,NULL,NULL,NULL),
-                         ('ipaddr','RedCreek-Tunneled-IP-Netmask','RedCreek',NULL,NULL,NULL,NULL),
-                         ('ipaddr','RedCreek-Tunneled-Gateway','RedCreek',NULL,NULL,NULL,NULL),
-                         ('string','RedCreek-Tunneled-DNS-Server','RedCreek',NULL,NULL,NULL,NULL),
-                         ('string','RedCreek-Tunneled-WINS-Server1','RedCreek',NULL,NULL,NULL,NULL),
-                         ('string','RedCreek-Tunneled-WINS-Server2','RedCreek',NULL,NULL,NULL,NULL),
-                         ('string','RedCreek-Tunneled-HostName','RedCreek',NULL,NULL,NULL,NULL),
-                         ('string','RedCreek-Tunneled-DomainName','RedCreek',NULL,NULL,NULL,NULL),
-                         ('string','RedCreek-Tunneled-Search-List','RedCreek',NULL,NULL,NULL,NULL);
-
-/* Riverstone :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','Riverstone-Command','Riverstone',NULL,NULL,NULL,NULL),
-                         ('string','Riverstone-System-Event','Riverstone',NULL,NULL,NULL,NULL),
-                         ('string','Riverstone-SNMP-Config-Change','Riverstone',NULL,NULL,NULL,NULL),
-                         ('integer','Riverstone-User-Level','Riverstone',NULL,NULL,NULL,NULL);
 
 /* Roaring-Penguin :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
@@ -3160,18 +2399,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('RtBrick-IGMP-Version','V2','RtBrick'),
                          ('RtBrick-IGMP-Version','V3','RtBrick');
 
-/* Shasta :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','Shasta-User-Privilege','Shasta',NULL,NULL,NULL,NULL),
-                         ('string','Shasta-Service-Profile','Shasta',NULL,NULL,NULL,NULL),
-                         ('string','Shasta-VPN-Name','Shasta',NULL,NULL,NULL,NULL);
-
-/* Shasta :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('Shasta-User-Privilege','User','Shasta'),
-                         ('Shasta-User-Privilege','Super-User','Shasta'),
-                         ('Shasta-User-Privilege','SSuper-User','Shasta');
-
 /* SofaWare :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('string','SofaWare-Admin','SofaWare',NULL,NULL,NULL,NULL),
@@ -3196,25 +2423,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('SonicWall-User-Privilege','Wireless-Guest','SonicWall'),
                          ('SonicWall-User-Privilege','Wireless-Add-ACL','SonicWall'),
                          ('SonicWall-User-Privilege','Internet-Access','SonicWall');
-
-/* SpringTide :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','ST-Acct-VC-Connection-Id','SpringTide',NULL,NULL,NULL,NULL),
-                         ('string','ST-Service-Name','SpringTide',NULL,NULL,NULL,NULL),
-                         ('integer','ST-Service-Domain','SpringTide',NULL,NULL,NULL,NULL),
-                         ('string','ST-Policy-Name','SpringTide',NULL,NULL,NULL,NULL),
-                         ('ipaddr','ST-Primary-DNS-Server','SpringTide',NULL,NULL,NULL,NULL),
-                         ('ipaddr','ST-Secondary-DNS-Server','SpringTide',NULL,NULL,NULL,NULL),
-                         ('ipaddr','ST-Primary-NBNS-Server','SpringTide',NULL,NULL,NULL,NULL),
-                         ('ipaddr','ST-Secondary-NBNS-Server','SpringTide',NULL,NULL,NULL,NULL),
-                         ('integer','ST-Physical-Port','SpringTide',NULL,NULL,NULL,NULL),
-                         ('integer','ST-Physical-Slot','SpringTide',NULL,NULL,NULL,NULL),
-                         ('integer','ST-Virtual-Path-ID','SpringTide',NULL,NULL,NULL,NULL),
-                         ('integer','ST-Virtual-Circuit-ID','SpringTide',NULL,NULL,NULL,NULL),
-                         ('string','ST-Realm-Name','SpringTide',NULL,NULL,NULL,NULL),
-                         ('integer','ST-IPSec-Pfs-Group','SpringTide',NULL,NULL,NULL,NULL),
-                         ('integer','ST-IPSec-Client-Firewall','SpringTide',NULL,NULL,NULL,NULL),
-                         ('string','ST-IPSec-Client-Subnet','SpringTide',NULL,NULL,NULL,NULL);
 
 /* Starent :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
@@ -3390,13 +2598,6 @@ INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`Recommend
                          ('string','T-Systems-Nova-Visiting-Provider-Code','T-Systems-Nova',NULL,NULL,NULL,NULL),
                          ('string','T-Systems-Nova-UnknownAVP','T-Systems-Nova',NULL,NULL,NULL,NULL);
 
-/* Telebit :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('string','Telebit-Login-Command','Telebit',NULL,NULL,NULL,NULL),
-                         ('string','Telebit-Port-Name','Telebit',NULL,NULL,NULL,NULL),
-                         ('string','Telebit-Activate-Command','Telebit',NULL,NULL,NULL,NULL),
-                         ('string','Telebit-Accounting-Info','Telebit',NULL,NULL,NULL,NULL);
-
 /* Trapeze :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('string','Trapeze-VLAN-Name','Trapeze',NULL,NULL,NULL,NULL),
@@ -3461,35 +2662,6 @@ INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
                          ('VNC-Splash','Show','ValemountNetworks'),
                          ('VNC-Splash','No-Show','ValemountNetworks');
 
-/* Versanet :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','Versanet-Termination-Cause','Versanet',NULL,NULL,NULL,NULL);
-
-/* Versanet :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('Versanet-Termination-Cause','Normal-Hangup-No-Error-Occurred','Versanet'),
-                         ('Versanet-Termination-Cause','Call-Waiting-Caused-Disconnect','Versanet'),
-                         ('Versanet-Termination-Cause','Physical-Carrier-Loss','Versanet'),
-                         ('Versanet-Termination-Cause','No-err-correction-at-other-end','Versanet'),
-                         ('Versanet-Termination-Cause','No-resp-to-feature-negotiation','Versanet'),
-                         ('Versanet-Termination-Cause','1st-modem-async-only-2nd-sync','Versanet'),
-                         ('Versanet-Termination-Cause','No-framing-technique-in-common','Versanet'),
-                         ('Versanet-Termination-Cause','No-protocol-in-common','Versanet'),
-                         ('Versanet-Termination-Cause','Bad-resp-to-feature-negotiation','Versanet'),
-                         ('Versanet-Termination-Cause','No-sync-info-from-remote-modem','Versanet'),
-                         ('Versanet-Termination-Cause','Normal-Hangup-by-Remote-modem','Versanet'),
-                         ('Versanet-Termination-Cause','Retransmission-limit-reached','Versanet'),
-                         ('Versanet-Termination-Cause','Protocol-violation-occurred','Versanet'),
-                         ('Versanet-Termination-Cause','Lost-DTR','Versanet'),
-                         ('Versanet-Termination-Cause','Received-GSTN-cleardown','Versanet'),
-                         ('Versanet-Termination-Cause','Inactivity-timeout','Versanet'),
-                         ('Versanet-Termination-Cause','Speed-not-supported','Versanet'),
-                         ('Versanet-Termination-Cause','Long-space-disconnect','Versanet'),
-                         ('Versanet-Termination-Cause','Key-abort-disconnect','Versanet'),
-                         ('Versanet-Termination-Cause','Clears-previous-disc-reason','Versanet'),
-                         ('Versanet-Termination-Cause','No-connection-established','Versanet'),
-                         ('Versanet-Termination-Cause','Disconnect-after-three-retrains','Versanet');
-
 /* Walabi :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
                          ('integer','WB-AUTH-Time-Left','Walabi',NULL,NULL,NULL,NULL),
@@ -3535,46 +2707,6 @@ INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`Recommend
                          ('string','WISPr-Session-Terminate-Time','WISPr','=','reply','','The time when the user should be disconnected in ISO 8601 format (YYYY-MM-DDThh:mm:ssTZD). If TZD is not specified local time is assumed. For example a disconnect on 18 December 2001 at 7:00 PM UTC would be specified as 2001-12-18T19:00:00+00:00.'),
                          ('string','WISPr-Session-Terminate-End-Of-Day','WISPr',NULL,NULL,NULL,NULL),
                          ('string','WISPr-Billing-Class-Of-Service','WISPr',NULL,NULL,NULL,NULL);
-
-/* Xedia :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('ipaddr','Xedia-DNS-Server','Xedia',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Xedia-NetBios-Server','Xedia',NULL,NULL,NULL,NULL),
-                         ('string','Xedia-Address-Pool','Xedia',NULL,NULL,NULL,NULL),
-                         ('integer','Xedia-PPP-Echo-Interval','Xedia',NULL,NULL,NULL,NULL),
-                         ('integer','Xedia-SSH-Privileges','Xedia',NULL,NULL,NULL,NULL),
-                         ('string','Xedia-Client-Access-Network','Xedia',NULL,NULL,NULL,NULL),
-                         ('integer','Xedia-Client-Firewall-Setting','Xedia',NULL,NULL,NULL,NULL),
-                         ('integer','Xedia-Save-Password','Xedia',NULL,NULL,NULL,NULL);
-
-/* Xylan :: single-valued attributes */
-INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
-                         ('integer','Xylan-Auth-Group','Xylan',NULL,NULL,NULL,NULL),
-                         ('string','Xylan-Slot-Port','Xylan',NULL,NULL,NULL,NULL),
-                         ('string','Xylan-Time-of-Day','Xylan',NULL,NULL,NULL,NULL),
-                         ('ipaddr','Xylan-Client-IP-Addr','Xylan',NULL,NULL,NULL,NULL),
-                         ('string','Xylan-Group-Desc','Xylan',NULL,NULL,NULL,NULL),
-                         ('string','Xylan-Port-Desc','Xylan',NULL,NULL,NULL,NULL),
-                         ('integer','Xylan-Profil-Numb','Xylan',NULL,NULL,NULL,NULL),
-                         ('string','Xylan-Auth-Group-Protocol','Xylan',NULL,NULL,NULL,NULL),
-                         ('string','Xylan-Asa-Access','Xylan',NULL,NULL,NULL,NULL),
-                         ('integer','Xylan-Access-Priv','Xylan',NULL,NULL,NULL,NULL),
-                         ('octets','Xylan-Acce-Priv-R1','Xylan',NULL,NULL,NULL,NULL),
-                         ('octets','Xylan-Acce-Priv-R2','Xylan',NULL,NULL,NULL,NULL),
-                         ('octets','Xylan-Acce-Priv-W1','Xylan',NULL,NULL,NULL,NULL),
-                         ('octets','Xylan-Acce-Priv-W2','Xylan',NULL,NULL,NULL,NULL),
-                         ('octets','Xylan-Acce-Priv-G1','Xylan',NULL,NULL,NULL,NULL),
-                         ('octets','Xylan-Acce-Priv-G2','Xylan',NULL,NULL,NULL,NULL),
-                         ('octets','Xylan-Acce-Priv-F-R1','Xylan',NULL,NULL,NULL,NULL),
-                         ('octets','Xylan-Acce-Priv-F-R2','Xylan',NULL,NULL,NULL,NULL),
-                         ('octets','Xylan-Acce-Priv-F-W1','Xylan',NULL,NULL,NULL,NULL),
-                         ('octets','Xylan-Acce-Priv-F-W2','Xylan',NULL,NULL,NULL,NULL);
-
-/* Xylan :: multi-valued attributes */
-INSERT INTO `dictionary` (`Attribute`,`Value`,`Vendor`) VALUES
-                         ('Xylan-Access-Priv','Xylan-Read-Priv','Xylan'),
-                         ('Xylan-Access-Priv','Xylan-Write-Priv','Xylan'),
-                         ('Xylan-Access-Priv','Xylan-Admin-Priv','Xylan');
 
 /* Zyxel :: single-valued attributes */
 INSERT INTO `dictionary` (`Type`,`Attribute`,`Vendor`,`RecommendedOP`,`RecommendedTable`,`RecommendedHelper`,`RecommendedTooltip`) VALUES
