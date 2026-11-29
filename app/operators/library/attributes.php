@@ -26,10 +26,6 @@ if (strpos($_SERVER['PHP_SELF'], '/library/attributes.php') !== false) {
     exit;
 }
 
-function is_group($user_or_group) {
-    return strtolower(trim($user_or_group)) === 'group';
-}
-
 // dalo_cleartext_password_attributes() and dalo_cleartext_password_allowed()
 // live in common/includes/validation.php, which every caller of this file
 // includes beforehand.
@@ -78,50 +74,6 @@ function hashPasswordAttribute($attribute, $value) {
         case "Cleartext-Password":
             return $value;
     }
-}
-
-/**
- * Checks if a specific attribute is already present in the database table.
- *
- * @param PDO $dbSocket The PDO database connection.
- * @param string $table The name of the database table to query.
- * @param string $param The parameter to compare in the database table.
- * @param string $subject The subject to match in the database table.
- * @param string $attribute The attribute to match in the database table.
- * @param string $op The operator to match in the database table.
- * @param string $value The value to match in the database table.
- * @return bool True if the attribute is already present, otherwise false.
- */
-function is_attribute_already_present(PDO $dbSocket, $table, $param, $subject, $attribute, $op, $value) {
-    global $logDebugSQL, $configValues;
-
-    require_once __DIR__ . '/attributes_pdo.php';
-    return dalo_attribute_exists_pdo($dbSocket, $configValues, $table, $param,
-                                     $subject, $attribute, $op, $value);
-}
-
-/**
- * Determine the appropriate database table based on the user or group parameter.
- *
- * @param string $user_or_group The type of entity (user or group).
- * @param string $table The name of the database table.
- * @return string The name of the appropriate database table.
- */
-function get_table_name($user_or_group, $table) {
-    global $configValues;
-
-    $is_reply_table = mb_strpos(strtolower(trim($table)), 'reply') !== false;
-
-    // Determine the appropriate table based on the user or group parameter
-    if (is_group($user_or_group)) {
-        // If 'group' is provided, use group-specific tables
-        $key = ($is_reply_table) ? 'CONFIG_DB_TBL_RADGROUPREPLY' : 'CONFIG_DB_TBL_RADGROUPCHECK';
-    } else {
-        // If 'user' or any other value is provided, use user-specific tables
-        $key = ($is_reply_table) ? 'CONFIG_DB_TBL_RADREPLY' : 'CONFIG_DB_TBL_RADCHECK';
-    }
-
-    return $configValues[$key];
 }
 
 // iterates through $_POST for retrieving attributes to be inserted (or updated) in the db.

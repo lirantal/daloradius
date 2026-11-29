@@ -4,7 +4,6 @@ if (strpos($_SERVER['PHP_SELF'] ?? '', '/library/operator_reports_pdo.php') !== 
     http_response_code(404); exit;
 }
 require_once __DIR__ . '/accounting_advanced_pdo.php';
-require_once __DIR__ . '/report_export_users.php';
 require_once __DIR__ . '/report_export_batch.php';
 require_once __DIR__ . '/report_export_reports.php';
 
@@ -87,15 +86,6 @@ function dalo_operator_user_rows(PDO $pdo, $source, $filters, $config, $order, $
 function dalo_operator_query($source, $filters, $config) {
     $table = static function ($key) use ($config) { return dalo_export_table($config, $key); };
     $bindings = array();
-    if ($source === 'mng-list-all' || $source === 'mng-search') {
-        $rr=$table('CONFIG_DB_TBL_RADREPLY'); $ra=$table('CONFIG_DB_TBL_RADACCT');
-        list($from, $where, $bindings) = dalo_operator_users_from_where($source, $filters, $config);
-        return array("SELECT ui.id AS id,rc.username AS username,rc.value AS auth,rc.attribute,
-                  CONCAT(COALESCE(ui.firstname,''),' ',COALESCE(ui.lastname,'')) AS fullname,
-                  (SELECT MAX(value) FROM $rr WHERE username=rc.username AND attribute='Framed-IP-Address') AS framedipaddress,
-                  (SELECT MAX(acctstarttime) FROM $ra WHERE username=rc.username) AS lastlogin
-                  FROM $from WHERE $where GROUP BY rc.username", $bindings);
-    }
     if (in_array($source,array('mng-batch-list','rep-batch-list','batch-summary'),true)) {
         $bh=$table('CONFIG_DB_TBL_DALOBATCHHISTORY');$ubi=$table('CONFIG_DB_TBL_DALOUSERBILLINFO');
         $bp=$table('CONFIG_DB_TBL_DALOBILLINGPLANS');$hs=$table('CONFIG_DB_TBL_DALOHOTSPOTS');
@@ -182,8 +172,6 @@ function dalo_operator_query($source, $filters, $config) {
 
 function dalo_operator_rows(PDO $pdo,$sql,$bindings,$source,$order,$direction,$offset,$limit,$assoc=false) {
     $keys=array(
-      'mng-list-all'=>array('id','fullname','username','auth','framedipaddress','lastlogin'),
-      'mng-search'=>array('id','fullname','username','auth','framedipaddress','lastlogin'),
       'mng-batch-list'=>array('bid','batch_name','creationdate','creationby'),
       'rep-batch-list'=>array('id','creationdate','creationby'),
       'rep-batch-details'=>array('username','status','acctstarttime'),

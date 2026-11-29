@@ -78,10 +78,6 @@ function realm_proxy_fields($kind, $post) {
     return $fields;
 }
 
-function realm_proxy_rows(PDO $pdo, $table, $column) {
-    return $pdo->query("SELECT id,$column FROM $table ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
-}
-
 function realm_proxy_mutate($config, $location, $operator, $kind, $action, $payload) {
     if (!in_array($kind, array('proxy','realm'), true) ||
         !in_array($action, array('create','edit','delete'), true)) {

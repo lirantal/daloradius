@@ -381,12 +381,6 @@ function get_memory_summary() {
     );
 }
 
-// Get FreeDiskSpace for root mount (kept backward-compatible)
-function get_hdd_freespace() {
-    $bytes = @disk_free_space('/');
-    return ($bytes !== false) ? convert_ToMB($bytes) : server_info_na();
-}
-
 // Get mounted real filesystems, with safe fallback to root via PHP disk_*_space
 function get_filesystems() {
     $filesystems = array();
@@ -508,11 +502,6 @@ function get_interface_traffic() {
     }
 
     return $traffic;
-}
-
-// Get all network device names (kept backward-compatible)
-function get_interface_list() {
-    return array_keys(get_interface_traffic());
 }
 
 // Fallback IPv4 helper (kept backward-compatible)
