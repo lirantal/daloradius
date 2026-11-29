@@ -57,9 +57,6 @@ function printLinks($links, $drawNumberLinks) {
 // this function returns a string containing paged-navigation controls
 function setupLinks_str($pageNum, $maxPage, $orderBy, $orderType, $request1="", $request2="", $request3="") {
     $href_format = '?page=%s&orderBy=%s&orderType=%s%s%s%s';
-    $link_format = '<a title="%s" href="%s"><img alt="%s" src="%s" style="border: 0"></a>';
-    $link_disabled_format = '<img role="link" aria-disabled="true" alt="%s" src="%s" style="border: 0">';
-    
     $link_disabled_format = '<li class="page-item disabled"><span class="page-link">%s</span></li>';
     $link_current_format = '<li class="page-item active" aria-current="page"><span class="page-link">%s</span></li>';
     $link_format = '<li class="page-item"><a class="page-link" href="%s">%s</a></li>';
@@ -67,7 +64,6 @@ function setupLinks_str($pageNum, $maxPage, $orderBy, $orderType, $request1="", 
     $labels = array(
                      'prev'  => '<i class="bi bi-caret-left-fill"></i>',
                      'first' => '<i class="bi bi-rewind-fill"></i>',
-                     'curr' => '[Current]',
                      'next'  => '<i class="bi bi-caret-right-fill"></i>',
                      'last'  => '<i class="bi bi-skip-forward-fill"></i>'
                    );
@@ -113,11 +109,6 @@ function setupLinks_str($pageNum, $maxPage, $orderBy, $orderType, $request1="", 
     $result .= '</ul></nav>';
 
     return $result;
-}
-
-// this function echoes the paged-navigation controls produced by the function setupLinks_str()
-function setupLinks($pageNum, $maxPage, $orderBy, $orderType, $request1="", $request2="", $request3="") {    
-    echo setupLinks_str($pageNum, $maxPage, $orderBy, $orderType, $request1, $request2, $request3);
 }
 
 function get_link_href($partial_query_string, $pageNum="", $orderBy="", $orderType="asc") {
