@@ -37,26 +37,6 @@ $purifier = new HTMLPurifier($config);
 // The code above includes the HTMLPurifier library and configures it to allow only specific HTML elements and attributes.
 // It creates an instance of the HTMLPurifier class for later use in filtering HTML content.
 
-// returns true if the operator decided to update the message
-function should_update_message($type) {
-    global $valid_message_types, $_POST;
-
-    // Checks if the given message type is valid.
-    if (!in_array($type, $valid_message_types)) {
-        return false;
-    }
-
-    // Check if the message has been changed by comparing its label in the $_POST array.
-    $changed_check_label = $type . "_message_changed";
-    if (!isset($_POST[$changed_check_label]) || $_POST[$changed_check_label] !== "yes") {
-        return false;
-    }
-
-    return true;
-}
-
-// The above function checks if the message of the given type should be updated based on the operator's input in the form.
-
 // updates the message
 function update_message(PDO $dbSocket, $type, $content = null) {
     global $_SESSION, $_POST, $purifier, $configValues, $valid_message_types;

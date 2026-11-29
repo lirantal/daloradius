@@ -42,7 +42,6 @@
     include_once("lang/main.php");
     include("../common/includes/validation.php");
     include("../common/includes/layout.php");
-    include_once("include/management/functions.php");
 
     // validate this parameter before including menu
     $batch_name = dalo_accounting_scalar($_GET, 'batch_name');

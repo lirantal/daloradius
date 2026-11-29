@@ -29,7 +29,6 @@
 
     include_once("lang/main.php");
     include("../common/includes/validation.php");
-    include("include/management/functions.php");
     include("../common/includes/layout.php");
 
     require_once __DIR__ . '/library/accounting_advanced_pdo.php';

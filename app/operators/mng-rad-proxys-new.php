@@ -30,7 +30,6 @@
     include_once("lang/main.php");
     include_once("../common/includes/validation.php");
     include("../common/includes/layout.php");
-    include("include/management/functions.php");
     include_once("include/management/populate_selectbox.php");
     
     include_once('include/management/realmProxyPdo.php');

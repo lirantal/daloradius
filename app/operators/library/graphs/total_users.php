@@ -2,7 +2,6 @@
 include_once implode(DIRECTORY_SEPARATOR, array(__DIR__, '..', '..', '..', 'common', 'includes', 'config_read.php'));
 include implode(DIRECTORY_SEPARATOR, array($configValues['OPERATORS_LIBRARY'], 'checklogin.php'));
 include_once implode(DIRECTORY_SEPARATOR, array($configValues['OPERATORS_LANG'], 'main.php'));
-include implode(DIRECTORY_SEPARATOR, array($configValues['OPERATORS_INCLUDE_MANAGEMENT'], 'functions.php'));
 include implode(DIRECTORY_SEPARATOR, array($configValues['COMMON_INCLUDES'], 'chart.php'));
 require_once __DIR__.'/../widget_reads_pdo.php';
 dalo_widget_inputs(true);
