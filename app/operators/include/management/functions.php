@@ -30,16 +30,6 @@ if (strpos($_SERVER['PHP_SELF'], '/include/management/functions.php') !== false)
 
 include_once dirname(__DIR__, 3) . '/common/includes/portal_password.php';
 
-
-
-function quote_sql_identifier($identifier) {
-    if (!is_string($identifier) || !preg_match('/^[A-Za-z0-9_]+$/', $identifier)) {
-        return '';
-    }
-
-    return sprintf('`%s`', $identifier);
-}
-
 function get_table_column_names(PDO $dbSocket, $table_name, $fallback_columns=array()) {
     require_once __DIR__ . '/read_helpers_pdo.php';
     try {
@@ -81,16 +71,6 @@ function insert_single_attribute(PDO $dbSocket, $subject, $attribute, $op, $valu
     return dalo_create_attribute($dbSocket,$configValues,$subject,$attribute,$op,$value,$table_index);
 }
 
-function hotspots_exists(PDO $dbSocket, $hotspot_name) {
-    require_once __DIR__ . '/read_helpers_pdo.php';
-    global $configValues, $logDebugSQL;
-    $table = dalo_read_table($dbSocket, $configValues, 'CONFIG_DB_TBL_DALOHOTSPOTS');
-    $sql = "SELECT COUNT(DISTINCT(id)) FROM $table WHERE name=?";
-    $logDebugSQL .= "$sql;\n";
-    return dalo_read_statement($dbSocket, $sql, array($hotspot_name))->fetchColumn() > 0;
-}
-
-
 // give an open $dbSocket and a $username,
 // returns true if the provided username is found
 // in the radcheck table, if $table_index is not provided
@@ -103,16 +83,6 @@ function user_exists(PDO $dbSocket, $username, $table_index='CONFIG_DB_TBL_RADCH
     $sql = "SELECT COUNT(DISTINCT(username)) FROM $table WHERE username=?";
     $logDebugSQL .= "$sql;\n";
     return dalo_read_statement($dbSocket, $sql, array(trim($username)))->fetchColumn() > 0;
-}
-
-// give an open $dbSocket and a $groupname,
-// returns true if the provided groupname is found
-// in the radgroupcheck and/or radgroupreply tables
-function group_exists(PDO $dbSocket, $groupname) {
-    global $configValues, $logDebugSQL;
-
-    require_once __DIR__ . '/groupMappingsPdo.php';
-    return dalo_mapping_group_exists($dbSocket, $configValues, $groupname);
 }
 
 if (!defined('DALO_DISABLED_USERS_GROUP')) {
@@ -135,53 +105,6 @@ function normalize_user_group_priority($groupname, $priority=0) {
     return ($priority < 0) ? 0 : $priority;
 }
 
-function update_user_group_mapping_priority(PDO $dbSocket, $username, $groupname, $new_priority) {
-    global $configValues;
-    require_once __DIR__ . '/groupMappingsPdo.php';
-    return dalo_mapping_update_priority($dbSocket, $configValues, $username, $groupname, $new_priority);
-}
-
-// give an open $dbSocket, an $username and $groupname
-// inserts (if possible) an user-group mapping with the
-// provided $priority (default: 0)
-function insert_single_user_group_mapping(PDO $dbSocket, $username, $groupname, $priority=0) {
-    global $configValues, $logDebugSQL;
-
-    require_once __DIR__ . '/groupMappingsPdo.php';
-    return dalo_mapping_insert_single($dbSocket, $configValues, $username, $groupname, $priority);
-}
-
-
-// delete all group mappings for user
-function delete_user_group_mappings(PDO $dbSocket, $username) {
-    global $configValues;
-    require_once __DIR__ . '/groupMappingsPdo.php';
-    return dalo_mapping_delete_all($dbSocket, $configValues, $username);
-}
-
-// returns all groups associated with a provided $username
-function get_user_group_mappings(PDO $dbSocket, $username) {
-    require_once __DIR__ . '/read_helpers_pdo.php';
-    global $configValues, $logDebugSQL;
-    try {
-        $table = dalo_read_table($dbSocket, $configValues, 'CONFIG_DB_TBL_RADUSERGROUP');
-        $sql = "SELECT DISTINCT(groupname) FROM $table WHERE username=? ORDER BY groupname ASC";
-        $logDebugSQL .= "$sql;\n";
-        return dalo_read_statement($dbSocket, $sql, array(trim($username)))->fetchAll(PDO::FETCH_COLUMN);
-    } catch (Throwable $error) {
-        error_log('Group list read failed: ' . get_class($error));
-        return array();
-    }
-}
-
-// give an open $dbSocket, a $planName and an array of groupnames
-// inserts (if possible) an plan-group mapping for each groupname
-function insert_multiple_plan_group_mappings(PDO $dbSocket, $planName, $groupnames) {
-    global $configValues;
-    require_once __DIR__ . '/groupMappingsPdo.php';
-    return dalo_mapping_insert_many($dbSocket, $configValues, $planName, $groupnames, true);
-}
-
 // give an open $dbSocket, an $username and an array of groupnames
 // inserts (if possible) an user-group mapping for each groupname
 function insert_multiple_user_group_mappings(PDO $dbSocket, $username, $groupnames) {
@@ -189,103 +112,6 @@ function insert_multiple_user_group_mappings(PDO $dbSocket, $username, $groupnam
 
     require_once __DIR__ . '/groupMappingsPdo.php';
     return dalo_mapping_insert_many($dbSocket, $configValues, $username, $groupnames);
-}
-
-function prepare_fields_and_values(PDO $dbSocket, $username, $params, $allowedFields, $skipFields, $table_index) {
-    $fields=array(); $values=array();
-    foreach ($params as $field=>$value) {
-        if (!in_array($field,$allowedFields,true) || in_array($field,$skipFields,true)) { continue; }
-        if (!is_string($value) && !is_int($value)) { throw new InvalidArgumentException('Invalid information field'); }
-        $fields[]=$field; $values[]=trim((string)$value);
-    }
-    return $fields ? array('fields'=>$fields,'values'=>$values) : null;
-}
-
-function make_insert_query($table, $escaped_username, $fields, $values) {
-    $sql = sprintf("INSERT INTO %s (`id`, `username`, ", $table)
-         . "`" . implode("`, `", $fields)
-         . sprintf("`) VALUES (0, '%s', '", $escaped_username)
-         . implode("', '", $values) . "')";
-
-    return $sql;
-}
-
-function make_update_query($table, $escaped_username, $fields, $values) {
-    $fieldsCount = count($fields);
-
-    $setList = array();
-    for ($i = 0; $i < $fieldsCount; $i++) {
-        $setList[] = sprintf("`%s`='%s'", $fields[$i], $values[$i]);
-    }
-
-    $sql = "";
-    if (count($setList) > 0) {
-        $sql = sprintf("UPDATE %s SET ", $table)
-             . implode(", ", $setList)
-             . sprintf(" WHERE `username`='%s'", $escaped_username);
-    }
-
-    return $sql;
-}
-
-function redact_sensitive_values($fields, $values, $sensitiveFields) {
-    $redacted = $values;
-    foreach ($fields as $index => $field) {
-        if (in_array($field, $sensitiveFields, true)) {
-            $redacted[$index] = '[redacted]';
-        }
-    }
-
-    return $redacted;
-}
-
-function update_info(PDO $dbSocket, $username, $params, $allowedFields, $skipFields, $table_index,
-                     $sensitiveFields = array()) {
-    global $configValues, $logDebugSQL;
-
-    require_once __DIR__ . '/../../library/user_create.php';
-    return dalo_create_info($dbSocket,$configValues,$username,$params,$allowedFields,$skipFields,$table_index,true);
-}
-
-function update_user_info(PDO $dbSocket, $username, $params) {
-
-    $allowedFields = array(
-                            "id", "username", "firstname", "lastname", "email", "department", "company", "workphone",
-                            "homephone", "mobilephone", "address", "city", "state", "country", "zip", "notes",
-                            "changeuserinfo", "portalloginpassword", "enableportallogin", "creationdate",
-                            "creationby", "updatedate", "updateby"
-                          );
-
-    $skipFields = array( "id", "username" );
-
-    if (array_key_exists('portalloginpassword', $params)) {
-        if ($params['portalloginpassword'] === '') {
-            unset($params['portalloginpassword']);
-        } else {
-            $params['portalloginpassword'] = dalo_portal_password_hash($params['portalloginpassword']);
-            if ($params['portalloginpassword'] === false) {
-                throw new RuntimeException('Could not hash portal password');
-            }
-        }
-    }
-
-    return update_info($dbSocket, $username, $params, $allowedFields, $skipFields,
-                       'CONFIG_DB_TBL_DALOUSERINFO', array('portalloginpassword'));
-}
-
-function update_user_billing_info(PDO $dbSocket, $username, $params) {
-    $allowedFields = array(
-                            "id", "username", "planName", "hotspot_id", "hotspotlocation", "contactperson", "company",
-                            "email", "phone", "address", "city", "state", "country", "zip", "paymentmethod", "cash",
-                            "creditcardname", "creditcardnumber", "creditcardverification", "creditcardtype",
-                            "creditcardexp", "notes", "changeuserbillinfo", "lead", "coupon", "ordertaker", "billstatus",
-                            "lastbill", "nextbill", "nextinvoicedue", "billdue", "postalinvoice", "faxinvoice",
-                            "emailinvoice", "batch_id", "creationdate", "creationby", "updatedate", "updateby"
-                          );
-
-    $skipFields = array( "id", "username" );
-
-    return update_info($dbSocket, $username, $params, $allowedFields, $skipFields, 'CONFIG_DB_TBL_DALOUSERBILLINFO');
 }
 
 function add_info(PDO $dbSocket, $username, $params, $allowedFields, $skipFields, $table_index,
@@ -347,74 +173,4 @@ function add_user_billing_info(PDO $dbSocket, $username, $params) {
     $skipFields = array( "id", "username" );
 
     return add_info($dbSocket, $username, $params, $allowedFields, $skipFields, 'CONFIG_DB_TBL_DALOUSERBILLINFO');
-}
-
-/**
- * Counts the number of records returned by a given SQL query.
- *
- * @param object $dbSocket The database connection object with a query() method.
- * @param string $sql The SQL query to be executed.
- * @return int The number of records returned by the query.
- */
-function count_sql(PDO $dbSocket, $sql) {
-    require_once __DIR__ . '/read_helpers_pdo.php';
-    return (int) dalo_read_statement($dbSocket, $sql)->fetchColumn();
-}
-
-/**
- * Counts the number of distinct users in the database.
- *
- * @param object $dbSocket The database connection object with a query() method.
- * @return int The number of distinct users.
- */
-function count_users(PDO $dbSocket) {
-    global $configValues;
-
-    $sql = sprintf("SELECT COUNT(DISTINCT `ui`.`username`) FROM %s AS `rc`, %s AS `ui`
-                    WHERE `ui`.`username`=`rc`.`username` AND (`rc`.`attribute`='Auth-Type' OR `rc`.`attribute` LIKE '%%-Password')",
-                    $configValues['CONFIG_DB_TBL_RADCHECK'], $configValues['CONFIG_DB_TBL_DALOUSERINFO']);
-    return count_sql($dbSocket, $sql);
-}
-
-/**
- * Counts the number of hotspots in the database.
- *
- * @param object $dbSocket The database connection object with a query() method.
- * @return int The number of hotspots.
- */
-function count_hotspots(PDO $dbSocket) {
-    global $configValues;
-    $sql = sprintf("SELECT COUNT(`id`) FROM %s", $configValues['CONFIG_DB_TBL_DALOHOTSPOTS']);
-    return count_sql($dbSocket, $sql);
-}
-
-/**
- * Counts the number of NAS devices in the database.
- *
- * @param object $dbSocket The database connection object with a query() method.
- * @return int The number of NAS devices.
- */
-function count_nas(PDO $dbSocket) {
-    global $configValues;
-    $sql = sprintf("SELECT COUNT(`id`) FROM %s", $configValues['CONFIG_DB_TBL_RADNAS']);
-    return count_sql($dbSocket, $sql);  
-}
-
-/**
- * Get the number of rows from a COUNT query.
- *
- * This function executes a SQL COUNT query and returns the result as an integer.
- *
- * @param PDO $dbSocket The database connection object.
- * @param string $query The SQL query string. It should be in the form of "SELECT COUNT(...) FROM ...".
- *
- * @return int The number of rows returned by the COUNT query.
- *
- *
- * @note The query should return only one column with the count result.
- *       Queries returning multiple columns or rows may lead to unexpected results.
- */
-function get_numrows(PDO $dbSocket, $query) {
-    require_once __DIR__ . '/read_helpers_pdo.php';
-    return dalo_read_statement($dbSocket, $query)->fetchColumn();
 }
