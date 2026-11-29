@@ -411,9 +411,7 @@ $l['Tooltip']['EditProxy'] = "Editar proxy";
 
 $l['Tooltip']['EditGroup'] = "Editar grupo";
 
-$l['FormField']['mngradgroupcheck.php']['ToolTip']['Value'] = "Si especifica un valor, se borrar&aacute; solamente el registro que coincida con el nombre del grupo y con el valor que usted escribi&oacute;. Si deja este campo en blanco, todos los registros asociados a este grupo ser&aacute;n eliminados!";
 
-$l['FormField']['mngradgroupreplydel.php']['ToolTip']['Value'] = "Si especifica un valor, se borrar&aacute; solamente el registro que coincida con el nombre del grupo y con el valor que usted escribi&oacute;. Si deja este campo en blanco, todos los registros asociados a este grupo ser&aacute;n eliminados!";
 
 $l['FormField']['mngradnasnew.php']['ToolTip']['NasShortname'] = "(nombre descriptivo)";
 
@@ -570,17 +568,7 @@ $l['button']['EditProfile'] = "Editar perfil";
 $l['button']['DuplicateProfile'] = "Duplicar perfil";
 $l['button']['RemoveProfile'] = "Eliminar perfil";
 
-$l['button']['ListGroupReply'] = "Listado de grupos de respuestas";
-$l['button']['SearchGroupReply'] = "Buscar grupo de respuestas";
-$l['button']['NewGroupReply'] = "Nuevo grupo de respuestas";
-$l['button']['EditGroupReply'] = "Editar grupo de respuestas";
-$l['button']['RemoveGroupReply'] = "Eliminar grupo de respuestas";
 
-$l['button']['ListGroupCheck'] = "Listado de grupos de verificaciones";
-$l['button']['SearchGroupCheck'] = "Buscar grupo de verificaciones";
-$l['button']['NewGroupCheck'] = "Nuevo grupo de verificaciones";
-$l['button']['EditGroupCheck'] = "Editar grupo de verificaciones";
-$l['button']['RemoveGroupCheck'] = "Eliminar grupo de verificaciones";
 
 $l['button']['UserAccounting'] = "Conteo por usuario";
 $l['button']['IPAccounting'] = "Conteo por IP";
@@ -893,19 +881,8 @@ $l['Intro']['mngradprofilesdel.php'] = "Eliminar perfiles";
 $l['Intro']['mngradprofileslist.php'] = "Listado de perfiles";
 $l['Intro']['mngradprofilesnew.php'] = "Nuevo perfil";
 
-$l['Intro']['mngradgroups.php'] = "Configuraci&oacute;n de grupos";
 
-$l['Intro']['mngradgroupreplynew.php'] = "Nuevo grupo de respuestas";
-$l['Intro']['mngradgroupreplylist.php'] = "Listado de grupos de respuestas";
-$l['Intro']['mngradgroupreplyedit.php'] = "Editar grupo de respuestas de un Grupo:";
-$l['Intro']['mngradgroupreplydel.php'] = "Eliminar grupo de respuesta";
-$l['Intro']['mngradgroupreplysearch.php'] = "Buscar grupo de respuesta";
 
-$l['Intro']['mngradgroupchecknew.php'] = "Nuevo grupo de verificaciones";
-$l['Intro']['mngradgroupchecklist.php'] = "Listado de grupos de verificaciones";
-$l['Intro']['mngradgroupcheckedit.php'] = "Editar grupos de verificaciones para un Grupo:";
-$l['Intro']['mngradgroupcheckdel.php'] = "Eliminar grupo de verificaciones";
-$l['Intro']['mngradgroupchecksearch.php'] = "Buscar grupo de verificaciones";
 
 $l['Intro']['configdb.php'] = "Configuraci&oacute;n de la base de datos";
 $l['Intro']['configlang.php'] = "Configuraci&oacute;n de idioma";
@@ -1017,52 +994,10 @@ $l['helpPage']['mngradprofilesnew'] = "
 <h200><b>Nuevo perfil </b></h200> - Agregar un perfil <br/>
 ";
 
-$l['helpPage']['mngradgroups'] = "
-<b>Administraci&oacute;n de grupos</b> - Administre lsa respuestas y verificaciones de los grupos (radgroupreply/radgroupcheck tables).<br/>
-<h200><b>Listar Grupos de Respuesta/Verificaci&oacute;n </b></h200> - List Group Reply/Check Mappings<br/>
-<h200><b>Buscar Grupos de Respuesta/Verificaci&oacute;nGroup Reply/Check </b></h200> - Busca un Grupos de Respuesta/Verificaci&oacute;n (puede usar comodines) <br/>
-<h200><b>Nuevo Grupos de Respuesta/Verificaci&oacute;nGroup Reply/Check </b></h200> - Crea un Grupos de Respuesta/Verificaci&oacute;n <br/>
-<h200><b>Editar Grupos de Respuesta/Verificaci&oacute;nGroup Reply/Check </b></h200> - Edita un Grupo de Respuesta/Verificaci&oacute;n <br/>
-<h200><b>Eliminar Grupos de Respuesta/Verificaci&oacute;nGroup Reply/Check </b></h200> - Elimina un Grupo de Respuesta/Verificaci&oacute;n <br/>
-";
 
 
-$l['helpPage']['mngradgroupchecknew'] = "
-<h200><b>New Group Check </b></h200> - Add a Group Check Mapping <br/>
-";
-$l['helpPage']['mngradgroupcheckdel'] = "
-<h200><b>Delete Group Check </b></h200> - Delete a Group Check Mapping <br/>
-";
 
-$l['helpPage']['mngradgroupchecklist'] = "
-<h200><b>List Group Check </b></h200> - List Group Check Mappings<br/>
-";
-$l['helpPage']['mngradgroupcheckedit'] = "
-<h200><b>Edit Group Check </b></h200> - Edit a Group Check Mapping <br/>
-";
-$l['helpPage']['mngradgroupchecksearch'] = "
-<h200><b>Search Group Check </b></h200> - Search a Group Check Mapping <br/>
-to use a wildcard you may either type the % character which is familiar in SQL or you may use the more common *
-for convenience reasons and daloRADIUS will translate it to %
-";
 
-$l['helpPage']['mngradgroupreplynew'] = "
-<h200><b>New Group Reply </b></h200> - Add a Group Reply Mapping <br/>
-";
-$l['helpPage']['mngradgroupreplydel'] = "
-<h200><b>Delete Group Reply </b></h200> - Delete a Group Reply Mapping <br/>
-";
-$l['helpPage']['mngradgroupreplylist'] = "
-<h200><b>List Group Reply </b></h200> - List Group Reply Mappings<br/>
-";
-$l['helpPage']['mngradgroupreplyedit'] = "
-<h200><b>Edit Group Reply </b></h200> - Edit a Group Reply Mapping <br/>
-";
-$l['helpPage']['mngradgroupreplysearch'] = "
-<h200><b>Search Group Reply </b></h200> - Search a Group Reply </ Mapping <br/>
-to use a wildcard you may either type the % character which is familiar in SQL or you may use the more common *
-for convenience reasons and daloRADIUS will translate it to %
-";
 
 
 $l['helpPage']['mngradippool'] = "

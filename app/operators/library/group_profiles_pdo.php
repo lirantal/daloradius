@@ -72,39 +72,3 @@ function dalo_profile_write(PDO $pdo, $config, $name, $post, $ops, $create) {
         catch (Throwable $ignored) { error_log('Profile lock release failed'); }
     }
 }
-
-function dalo_group_delete(PDO $pdo, $config, $key, $input) {
-    if (!in_array($key, array('CONFIG_DB_TBL_RADGROUPCHECK','CONFIG_DB_TBL_RADGROUPREPLY'), true)) {
-        throw new InvalidArgumentException('Invalid group attribute family');
-    }
-    $values = is_string($input) ? array($input) : $input;
-    if (!is_array($values) || !$values || count($values) > 5000 || $pdo->inTransaction()) {
-        throw new InvalidArgumentException('Invalid attribute selection');
-    }
-    $ids = array();
-    foreach ($values as $value) {
-        if (!is_string($value) || !preg_match('/^record-([1-9][0-9]{0,9})$/D', $value, $match) ||
-            (float)$match[1] > 4294967295) { throw new InvalidArgumentException('Invalid attribute ID'); }
-        $ids[(int)$match[1]] = (int)$match[1];
-    }
-    sort($ids, SORT_NUMERIC);
-    $table = dalo_group_table($config, $key);
-    dalo_attribute_pdo_require_innodb($pdo, array($table));
-    if (!$pdo->beginTransaction()) { throw new RuntimeException('Delete transaction unavailable'); }
-    try {
-        foreach ($ids as $id) {
-            if (dalo_group_query($pdo, "SELECT id FROM $table WHERE id=? FOR UPDATE", array($id))->fetchColumn() === false) {
-                throw new DomainException('Stale group attribute');
-            }
-        }
-        $count = 0;
-        foreach ($ids as $id) {
-            $count += dalo_group_query($pdo, "DELETE FROM $table WHERE id=?", array($id))->rowCount();
-        }
-        if (!$pdo->commit()) { throw new RuntimeException('Delete commit failed'); }
-        return $count;
-    } catch (Throwable $error) {
-        if ($pdo->inTransaction()) { $pdo->rollBack(); }
-        throw $error;
-    }
-}

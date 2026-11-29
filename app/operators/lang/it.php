@@ -602,9 +602,7 @@ Se attivato, quando si applicano le informazioni dell'utente<br>
                     i profili verranno riassegnati in base all'associazione dei profili del Piano
 EOF;
 
-$l['FormField']['mngradgroupcheck.php']['ToolTip']['Value'] = "Se specifichi un valore, solo il record singolo che corrisponde contemporaneamente al nome del gruppo e al valore che hai specificato verrà rimosso. Se ometti il valore allora tutti i record di questo Gruppo verranno rimossi!";
 
-$l['FormField']['mngradgroupreplydel.php']['ToolTip']['Value'] = "Se specifichi un valore, solo il record singolo che corrisponde contemporaneamente al nome del gruppo e al valore che hai specificato verrà rimosso. Se ometti il valore allora tutti i record di questo Gruppo verranno rimossi!";
 
 $l['FormField']['mngradnasnew.php']['ToolTip']['NasShortname'] = "(nome descrittivo)";
 
@@ -786,17 +784,7 @@ $l['button']['EditProfile'] = "Modifica Profilo";
 $l['button']['DuplicateProfile'] = "Duplica Profilo";
 $l['button']['RemoveProfile'] = "Cancella Profilo";
 
-$l['button']['ListGroupReply'] = "Mostra Mappe Group-Reply";
-$l['button']['SearchGroupReply'] = "Cerca Group-Reply";
-$l['button']['NewGroupReply'] = "Nuova Mappa Group-Reply";
-$l['button']['EditGroupReply'] = "Modifica Mappa Group-Reply";
-$l['button']['RemoveGroupReply'] = "Cancella Mappa Group-Reply";
 
-$l['button']['ListGroupCheck'] = "Mostra Mappe Group-Check";
-$l['button']['SearchGroupCheck'] = "Cerca Group-Check";
-$l['button']['NewGroupCheck'] = "Nuova Mappa Group-Check";
-$l['button']['EditGroupCheck'] = "Modifica Mappa Group-Check";
-$l['button']['RemoveGroupCheck'] = "Cancella Mappa Group-Check";
 
 $l['button']['UserAccounting'] = "Accounting Utente";
 $l['button']['IPAccounting'] = "Accounting IP";
@@ -1025,8 +1013,6 @@ $l['sidebar']['FilterRADIUSReply'] = "Filtra i record con il RADIUS Reply selezi
 $l['sidebar']['GIS'] = "GIS";
 $l['sidebar']['GISMapping'] = "Mappatura GIS";
 $l['sidebar']['GlobalSettings'] = "Impostazioni Globali";
-$l['sidebar']['GroupCheckManagement'] = "Gestione Group Check";
-$l['sidebar']['GroupReplyManagement'] = "Gestione Group Reply";
 $l['sidebar']['Heartbeat'] = "Heartbeat";
 $l['sidebar']['Help'] = "Aiuto";
 $l['sidebar']['Home'] = "Home";
@@ -1375,19 +1361,8 @@ $l['Intro']['mngradprofilesdel.php'] = "Cancella Profili";
 $l['Intro']['mngradprofileslist.php'] = "Mostra Profili";
 $l['Intro']['mngradprofilesnew.php'] = "Nuovo Profilo";
 
-$l['Intro']['mngradgroups.php'] = "Configurazione Gruppi";
 
-$l['Intro']['mngradgroupreplynew.php'] = "Nuova Mappa Group-Reply";
-$l['Intro']['mngradgroupreplylist.php'] = "Nuova Mappa Group-Reply nel Database";
-$l['Intro']['mngradgroupreplyedit.php'] = "Modifica Mappa Risposta per il Gruppo:";
-$l['Intro']['mngradgroupreplydel.php'] = "Cancella Mappa Group-Reply";
-$l['Intro']['mngradgroupreplysearch.php'] = "Cerca Group-Reply";
 
-$l['Intro']['mngradgroupchecknew.php'] = "Nuova Mappa Group-Check";
-$l['Intro']['mngradgroupchecklist.php'] = "Mappa Group-Check nel Database";
-$l['Intro']['mngradgroupcheckedit.php'] = "Modifica Mappa Group-Check per il gruppo:";
-$l['Intro']['mngradgroupcheckdel.php'] = "Cancella Mappa Group-Check";
-$l['Intro']['mngradgroupchecksearch.php'] = "Cerca Mappa Group-Check";
 
 $l['Intro']['configuser.php'] = "Configurazione Utente";
 $l['Intro']['configmail.php'] = "Configurazione Mail";
@@ -1563,83 +1538,12 @@ $l['helpPage']['mngradprofiles'] = <<<EOF
 <p>Cancella un Profilo</p>
 EOF;
 
-// group check/reply help pages
-$l['helpPage']['mngradgroupchecknew'] = <<<EOF
-<h2 class="fs-6">Nuovo Gruppo Verifica</h2>
-<p>Aggiunge una Mappa Group-Check</p>
-EOF;
-$l['helpPage']['mngradgroupreplynew'] = <<<EOF
-<h2 class="fs-6">Nuovo Group Reply</h2>
-<p>Aggiungi una Mappa Group-Reply</p>
-EOF;
 
-$l['helpPage']['mngradgroupchecklist'] = <<<EOF
-<h2 class="fs-6">Mostra Group-Check</h2>
-<p>Mostra Mappe Group-Check</p>
-EOF;
-$l['helpPage']['mngradgroupreplylist'] = <<<EOF
-<h2 class="fs-6">Mostra Group Reply</h2>
-<p>Mostra Mappa Group Reply</p>
-EOF;
 
-$l['helpPage']['mngradgroupchecksearch'] = <<<EOF
-<h2 class="fs-6">Cerca Group-Check</h2>
-<p>Cerca una Mappa Group-Check</p>
-<p>Per usare caratteri jolly si deve scrivere il carattere % o si può utilizzare il più comune * per ragioni di convenienza daloRADIUS lo tradurrà in %</p>
-EOF;
-$l['helpPage']['mngradgroupreplysearch'] = <<<EOF
-<h2 class="fs-6">Cerca Group Reply</h2>
-<p>Cerca una Mappa Group Reply</p>
-<p>Per usare un carattere jolly è possibile scrivere il carattere % che è familiare in SQL o si può utilizzare il più comune * per ragioni di convenienza e daloRADIUS lo tradurrà in %</p>
-EOF;
 
-$l['helpPage']['mngradgroupcheckedit'] = <<<EOF
-<h2 class="fs-6">Modifica Group-Check</h2>
-<p>Modifica una Mappe Group-Check</p>
-EOF;
-$l['helpPage']['mngradgroupreplyedit'] = <<<EOF
-<h2 class="fs-6">Modifica Group Reply</h2>
-<p>Modifica una Mappa Group Reply</p>
-EOF;
 
-$l['helpPage']['mngradgroupcheckdel'] = <<<EOF
-<h2 class="fs-6">Cancella Group-Check</h2>
-<p>Cancella una Mappa Group-Check</p>
-EOF;
-$l['helpPage']['mngradgroupreplydel'] = <<<EOF
-<h2 class="fs-6">Cancella Group Reply</h2>
-<p>Cancella una Mappa Group Reply</p>
-EOF;
 
-$l['helpPage']['mngradgroups'] = <<<EOF
-<h1 class="fs-5">Gestione Gruppi</h1>
-<p>Gestisce mappature Gruppi Risposta e Gruppi Verifica (radgroupreply/radgroupcheck tables).</p>
-<h2 class="fs-6">Mostra Gruppi Risposta/Verifica</h2>
-<p>Mostra Mappe Gruppi Risposta/Verifica</p>
-<h2 class="fs-6">Cerca Gruppi Risposta/Verifica</h2>
-<p>Cerca Mappe Gruppi Risposta/Verifica (è possibile usare caratteri jolly)</p>
-<h2 class="fs-6">Nuovo Gruppo Risposta/Verifica</h2>
-<p>Aggiunge una Mappa Gruppo Risposta/Verifica</p>
-<h2 class="fs-6">Modifica Gruppo Risposta/Verifica</h2>
-<p>Modifica una Mappa di un Gruppo Risposta/Verifica</p>
-<h2 class="fs-6">Cancella Gruppo Risposta/Verifica</h2>
-<p>Cancella una Mappa di un Gruppo Risposta/Verifica</p>
-EOF;
 
-$l['helpPage']['mngradgroups'] = <<<EOF
-<h1 class="fs-5">Gestione Gruppi</h1>
-<p>Gestisce mappature Gruppi Risposta e Gruppi Verifica (radgroupreply/radgroupcheck tables).</p>
-<h2 class="fs-6">Mostra Gruppi Risposta/Verifica</h2>
-<p>Mostra Mappe Gruppi Risposta/Verifica</p>
-<h2 class="fs-6">Cerca Gruppi Risposta/Verifica</h2>
-<p>Cerca Mappe Gruppi Risposta/Verifica (è possibile usare caratteri jolly)</p>
-<h2 class="fs-6">Nuovo Gruppo Risposta/Verifica</h2>
-<p>Aggiunge una Mappa Gruppo Risposta/Verifica</p>
-<h2 class="fs-6">Modifica Gruppo Risposta/Verifica</h2>
-<p>Modifica una Mappa di un Gruppo Risposta/Verifica</p>
-<h2 class="fs-6">Cancella Gruppo Risposta/Verifica</h2>
-<p>Cancella una Mappa di un Gruppo Risposta/Verifica</p>
-EOF;
 
 // ip pool help pages
 $l['helpPage']['mngradippoolnew'] = <<<EOF

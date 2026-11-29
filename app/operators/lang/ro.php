@@ -456,9 +456,7 @@ $l['Tooltip']['EditProxy'] = "Editare Proxy";
 
 $l['Tooltip']['EditGroup'] = "Editare grup";
 
-$l['FormField']['mngradgroupcheck.php']['Tooltip']['value'] = "Dac? specifica?i valoarea apoi numai unice care s? se potriveasc? at?t groupname ?i specifice de valoare pe care a?i specificat va fi eliminat. Dac? omite?i valoarea apoi toate ?nregistr?rile pentru c? groupname special vor fi eliminate! ";
 
-$l['FormField']['mngradgroupreplydel.php']['Tooltip']['value'] = "Dac? specifica?i valoarea apoi numai unice care s? se potriveasc? at?t groupname ?i specifice de valoare pe care a?i specificat va fi eliminat. Dac? omite?i valoarea apoi toate ?nregistr?rile pentru c? groupname special vor fi eliminate! ";
 
 $l['FormField']['mngradnasnew.php']['Tooltip']['NasShortname'] = "(nume descriptiv)";
 
@@ -633,17 +631,7 @@ $l['button']['EditProfile'] = "Editare Profil";
 $l['button']['DuplicateProfile'] = "Duplicat Profil";
 $l['button']['RemoveProfile'] = "?terge Profil";
 
-$l['button']['ListGroupReply'] = "Lista de grup R?spunde?i map?rile";
-$l['button']['SearchGroupReply'] = "Caut? Grupului R?spunde?i";
-$l['button']['NewGroupReply'] = "New Group R?spunde?i Mapare";
-$l['button']['EditGroupReply'] = "Edit Group R?spunde?i Mapare";
-$l['button']['RemoveGroupReply'] = "?terge Grupului R?spunde?i Mapare";
 
-$l['button']['ListGroupCheck'] = "Lista de grup Verifica?i map?rile";
-$l['button']['SearchGroupCheck'] = "Caut? Grupului Check";
-$l['button']['NewGroupCheck'] = "New Group Verifica?i Mapare";
-$l['button']['EditGroupCheck'] = "Edit Group Verifica?i Mapare";
-$l['button']['RemoveGroupCheck'] = "?terge Grupului Verifica?i Mapare";
 
 $l['button']['UserAccounting'] = "utilizator de contabilitate";
 $l['button']['IPAccounting'] = "IP Contabilitate";
@@ -959,19 +947,8 @@ $l['Intro']['mngradprofilesdel.php'] = "Delete Profile";
 $l['Intro']['mngradprofileslist.php'] = "Lista Profile";
 $l['Intro']['mngradprofilesnew.php'] = "Profil nou";
 
-$l['Intro']['mngradgroups.php'] = "Grupuri de configurare";
 
-$l['Intro']['mngradgroupreplynew.php'] = "New Group R?spunde?i Mapare";
-$l['Intro']['mngradgroupreplylist.php'] = "Grupul R?spunde?i Mapare ?n baza de date";
-$l['Intro']['mngradgroupreplyedit.php'] = "Edit Group R?spunde?i Mapping pentru Grupa:";
-$l['Intro']['mngradgroupreplydel.php'] = "?terge Grupului R?spunde?i Mapare";
-$l['Intro']['mngradgroupreplysearch.php'] = "Caut? Grupului R?spunde?i Mapare";
 
-$l['Intro']['mngradgroupchecknew.php'] = "New Group Verifica?i Mapare";
-$l['Intro']['mngradgroupchecklist.php'] = "Grupul Verifica?i Mapare ?n baza de date";
-$l['Intro']['mngradgroupcheckedit.php'] = "Edit Group Verifica?i Mapping pentru Grupa:";
-$l['Intro']['mngradgroupcheckdel.php'] = "?terge Grupului Verifica?i Mapare";
-$l['Intro']['mngradgroupchecksearch.php'] = "Caut? Grupului Verifica?i Mapare";
 
 $l['Intro']['configdb.php'] = "Baza de date de configurare";
 $l['Intro']['configlang.php'] = "Limba de configurare";
@@ -1077,41 +1054,10 @@ $l['helpPage']['mngradprofileslist'] = "
 $l['helpPage']['mngradprofilesnew'] = "
 <h200> <b> Profil nou </ b> </ h200> - Adauga un profil <br/> ";
 
-$l['helpPage']['mngradgroups'] = "
-<b> grupuri de Management </ b> - Admin R?spunde?i Group ?i Grupul Verifica?i map?rile (radgroupreply / radgroupcheck tabele). <br/>
-<h200> <b> Lista Grupului R?spunde?i / Verifica?i </ b> </ h200> - Lista Grupului R?spunde?i / Check map?rile <br/>
-<h200> <b> C?uta?i Grupului R?spunde?i / Verifica?i </ b> </ h200> - Cauta un grup R?spunde?i / Check Mapare (pute?i utiliza metacaractere) <br/>
-<h200> <b> New Group R?spunde?i / Verifica?i </ b> </ h200> - ad?uga un grup R?spunde?i / Check Mapare <br/>
-<h200> <b> Editare grup de R?spunde?i / Verifica?i </ b> </ h200> - Edita?i un grup R?spunde?i / Check Mapare <br/>
-<h200> <b> ?tergere grup de R?spunde?i / Verifica?i </ b> </ h200> - ?terge?i un grup de R?spunde?i / Check Mapare <br/> ";
 
 
-$l['helpPage']['mngradgroupchecknew'] = "
-<h200> <b> New Group Verifica?i </ b> </ h200> - ad?uga un grup Verifica?i Mapare <br/> ";
-$l['helpPage']['mngradgroupcheckdel'] = "
-<h200> <b> ?tergere grup de Verifica?i </ b> </ h200> - ?terge?i un grup de Verifica?i Mapare <br/> ";
 
-$l['helpPage']['mngradgroupchecklist'] = "
-<h200> <b> Lista Grupului Verifica?i </ b> </ h200> - Lista Grupului Verifica?i map?rile <br/> ";
-$l['helpPage']['mngradgroupcheckedit'] = "
-<h200> <b> Editare grup de Verifica?i </ b> </ h200> - Edita?i un grup Verifica?i Mapare <br/> ";
-$l['helpPage']['mngradgroupchecksearch'] = "
-<h200> <b> C?uta?i Grupului Verifica?i </ b> </ h200> - Cauta un grup Verifica?i Mapare <br/>
-pentru a folosi un wildcard-ar putea s? fie de tip% de caractere, care este cunoscut ?n SQL sau puteti folosi mai multe comune *
-pentru comoditate ?i motive daloRADIUS va traduce ?n% ";
 
-$l['helpPage']['mngradgroupreplynew'] = "
-<h200> <b> New Group R?spunde?i </ b> </ h200> - ad?uga un grup R?spunde?i Mapare <br/> ";
-$l['helpPage']['mngradgroupreplydel'] = "
-<h200> <b> Grupului R?spunde?i ?tergere </ b> </ h200> - ?terge?i un grup de R?spunde?i Mapare <br/> ";
-$l['helpPage']['mngradgroupreplylist'] = "
-<h200> <b> Lista R?spunde?i Group </ b> </ h200> - Lista Grupului R?spunde?i map?rile <br/> ";
-$l['helpPage']['mngradgroupreplyedit'] = "
-<h200> <b> Editare grup de R?spunde?i </ b> </ h200> - Edita?i un grup R?spunde?i Mapare <br/> ";
-$l['helpPage']['mngradgroupreplysearch'] = "
-<h200> <b> C?uta?i Grupului R?spunde?i </ b> </ h200> - Cauta un grup R?spunde?i </ Mapare <br/>
-pentru a folosi un wildcard-ar putea s? fie de tip% de caractere, care este cunoscut ?n SQL sau puteti folosi mai multe comune *
-pentru comoditate ?i motive daloRADIUS va traduce ?n% ";
 
 
 $l['helpPage']['mngradippool'] = "

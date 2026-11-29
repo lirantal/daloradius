@@ -19,8 +19,6 @@ include implode(DIRECTORY_SEPARATOR, [ $configValues['OPERATORS_LIBRARY'], 'chec
 
 $attribute_parent_permissions = [
     'mng-new' => 'mng_new',
-    'mng-rad-groupreply-edit' => 'mng_rad_groupreply_edit',
-    'mng-rad-groupcheck-edit' => 'mng_rad_groupcheck_edit',
     'bill-pos-new' => 'bill_pos_new',
     'mng-import-users' => 'mng_import_users',
     'mng-new-quick' => 'mng_new_quick',
@@ -28,8 +26,6 @@ $attribute_parent_permissions = [
     'mng-batch-add' => 'mng_batch_add',
     'mng-rad-profiles-new' => 'mng_rad_profiles_new',
     'mng-rad-profiles-edit' => 'mng_rad_profiles_edit',
-    'mng-rad-groupcheck-new' => 'mng_rad_groupcheck_new',
-    'mng-rad-groupreply-new' => 'mng_rad_groupreply_new',
 ];
 $parent_page = (isset($_GET['parentPage']) && is_string($_GET['parentPage'])) ? trim($_GET['parentPage']) : '';
 if (!isset($attribute_parent_permissions[$parent_page])) {

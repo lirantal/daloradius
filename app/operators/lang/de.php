@@ -576,9 +576,7 @@ $l['Tooltip']['EditProxy'] = "Proxy bearbeiten";
 
 $l['Tooltip']['EditGroup'] = "Gruppe bearbeiten";
 
-$l['FormField']['mngradgroupcheck.php']['ToolTip']['Value'] = "Wenn Sie einen Wert angeben, wird nur der einzelne Datensatz entfernt, der sowohl zum Gruppennamen als auch zum angegebenen Wert passt. Wenn Sie den Wert weglassen, werden alle Datensätze für diesen Gruppennamen entfernt!";
 
-$l['FormField']['mngradgroupreplydel.php']['ToolTip']['Value'] = "Wenn Sie einen Wert angeben, wird nur der einzelne Datensatz entfernt, der sowohl zum Gruppennamen als auch zum angegebenen Wert passt. Wenn Sie den Wert weglassen, werden alle Datensätze für diesen Gruppennamen entfernt!";
 
 $l['FormField']['mngradnasnew.php']['ToolTip']['NasShortname'] = "(beschreibender Name)";
 
@@ -767,17 +765,7 @@ $l['button']['EditProfile'] = "Profil bearbeiten";
 $l['button']['DuplicateProfile'] = "Profil duplizieren";
 $l['button']['RemoveProfile'] = "Profil entfernen";
 
-$l['button']['ListGroupReply'] = "Group-Reply-Mappings auflisten";
-$l['button']['SearchGroupReply'] = "Group-Reply-Mapping suchen";
-$l['button']['NewGroupReply'] = "Neues Group-Reply-Mapping";
-$l['button']['EditGroupReply'] = "Group-Reply-Mapping bearbeiten";
-$l['button']['RemoveGroupReply'] = "Group-Reply-Mapping entfernen";
 
-$l['button']['ListGroupCheck'] = "Group-Check-Mappings auflisten";
-$l['button']['SearchGroupCheck'] = "Group-Check-Mapping suchen";
-$l['button']['NewGroupCheck'] = "Neues Group-Check-Mapping";
-$l['button']['EditGroupCheck'] = "Group-Check-Mapping bearbeiten";
-$l['button']['RemoveGroupCheck'] = "Group-Check-Mapping entfernen";
 
 $l['button']['UserAccounting'] = "Benutzer-Accounting";
 $l['button']['IPAccounting'] = "IP-Accounting";
@@ -1182,19 +1170,8 @@ $l['Intro']['mngradprofilesdel.php'] = "Profile löschen";
 $l['Intro']['mngradprofileslist.php'] = "Profile auflisten";
 $l['Intro']['mngradprofilesnew.php'] = "Neues Profil";
 
-$l['Intro']['mngradgroups.php'] = "Gruppen-Management";
 
-$l['Intro']['mngradgroupreplynew.php'] = "Neues Gruppen-Reply-Mapping";
-$l['Intro']['mngradgroupreplylist.php'] = "Gruppen-Reply-Mappings in der Datenbank";
-$l['Intro']['mngradgroupreplyedit.php'] = "Bearbeite Gruppen-Reply-Mapping für Gruppe:";
-$l['Intro']['mngradgroupreplydel.php'] = "Gruppen-Reply-Mapping entfernen";
-$l['Intro']['mngradgroupreplysearch.php'] = "Gruppen-Reply-Mapping suchen";
 
-$l['Intro']['mngradgroupchecknew.php'] = "Neues Gruppen-Check-Mapping";
-$l['Intro']['mngradgroupchecklist.php'] = "Gruppen-Check-Mappings in der Datenbank";
-$l['Intro']['mngradgroupcheckedit.php'] = "Gruppen-Check-Mapping für Gruppe bearbeiten:";
-$l['Intro']['mngradgroupcheckdel.php'] = "Gruppen-Check-Mapping entfernen";
-$l['Intro']['mngradgroupchecksearch.php'] = "Gruppen-Check-Mapping suchen";
 
 $l['Intro']['configuser.php'] = "Benutzer-Konfiguration";
 $l['Intro']['configmail.php'] = "E-Mail-Konfiguration";
@@ -1339,44 +1316,11 @@ $l['helpPage']['mngradprofiles'] .= $l['helpPage']['mngradprofilesnew'] . $l['he
                                   . $l['helpPage']['mngradprofilesedit'] . $l['helpPage']['mngradprofilesduplicate']
                                   . $l['helpPage']['mngradprofilesdel'];
 
-// group check/reply help pages
-$l['helpPage']['mngradgroupchecknew'] = <<<EOF
-<h2 class="fs-6">Neues Group-Reply/Check-Mapping hinzufügen</h2>
-<p>Erstellen Sie mit der intuitiven Benutzeroberfläche ganz einfach ein neues Group-Reply/Check-Mapping.</p>
-EOF;
-$l['helpPage']['mngradgroupreplynew'] = $l['helpPage']['mngradgroupchecknew'];
 
-$l['helpPage']['mngradgroupchecklist'] = <<<EOF
-<h2 class="fs-6">Group-Reply/Check-Mappings auflisten</h2>
-<p>Zeigen Sie schnell eine Liste aller vorhandenen Group-Reply/Check-Mappings.</p>
-EOF;
-$l['helpPage']['mngradgroupreplylist'] = $l['helpPage']['mngradgroupchecklist'];
 
-$l['helpPage']['mngradgroupchecksearch'] = <<<EOF
-<h2 class="fs-6">Group-Reply/Check-Mappings suchen</h2>
-<p>Suchen Sie nach bestimmten Group-Reply/Check-Mappings mithilfe des Namens, Attributs oder Werts. Ein Platzhalterzeichen (Wildcard) wird automatisch als Suffix an den Suchtext angehängt, um die Suchergebnisse zu verfeinern.</p>
-EOF;
-$l['helpPage']['mngradgroupreplysearch'] = $l['helpPage']['mngradgroupchecksearch'];
 
-$l['helpPage']['mngradgroupcheckedit'] = <<<EOF
-<h2 class="fs-6">Group-Reply/Check-Mappings bearbeiten</h2>
-<p>Nehmen Sie Änderungen an bestehenden Group-Reply/Check-Mappings vor, um sicherzustellen, dass Ihr Netzwerk effizient arbeitet.</p>
-EOF;
-$l['helpPage']['mngradgroupreplyedit'] = $l['helpPage']['mngradgroupcheckedit'];
 
-$l['helpPage']['mngradgroupcheckdel'] = <<<EOF
-<h2 class="fs-6">Group-Reply/Check-Mappings löschen</h2>
-<p>Entfernen Sie unnötige Group-Reply/Check-Mappings, um Ihre Datenbank aktuell und organisiert zu halten.</p>
-EOF;
-$l['helpPage']['mngradgroupreplydel'] = $l['helpPage']['mngradgroupcheckdel'];
 
-$l['helpPage']['mngradgroups'] = <<<EOF
-<h1 class="fs-5">Gruppen-Management</h1>
-<p>Verwalten Sie effizient Group-Reply- und Group-Check-Mappings in den Tabellen radgroupreply und radgroupcheck.</p>
-EOF;
-$l['helpPage']['mngradgroups'] .= $l['helpPage']['mngradgroupreplynew'] . $l['helpPage']['mngradgroupreplylist']
-                                . $l['helpPage']['mngradgroupchecksearch'] . $l['helpPage']['mngradgroupcheckedit']
-                                . $l['helpPage']['mngradgroupcheckdel'];
 
 // ip pool help pages
 $l['helpPage']['mngradippoolnew'] = <<<EOF
