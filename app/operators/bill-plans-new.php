@@ -30,7 +30,6 @@
     include_once("lang/main.php");
     include_once("../common/includes/validation.php");
     include("../common/includes/layout.php");
-    include("include/management/functions.php");
     require_once("../common/includes/pdo_connection.php");
     require_once("library/plan_create.php");
     

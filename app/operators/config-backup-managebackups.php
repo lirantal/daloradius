@@ -34,7 +34,6 @@
     include_once("lang/main.php");
     include("../common/includes/validation.php");
     include("../common/includes/layout.php");
-    include_once("include/management/functions.php");
 
     // validate path
     $backup_path_prefix = $configValues['CONFIG_PATH_DALO_VARIABLE_DATA'] . "/backup";

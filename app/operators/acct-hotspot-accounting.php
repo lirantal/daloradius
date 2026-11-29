@@ -39,8 +39,6 @@
     }
     if (isset($_REQUEST['page']) && !is_string($_REQUEST['page'])) { $_REQUEST['page'] = '1'; }
 
-    include implode(DIRECTORY_SEPARATOR, [ $configValues['OPERATORS_INCLUDE_MANAGEMENT'], 'functions.php' ]);
-
     $hotspot = dalo_accounting_hotspots($_GET);
 
     $hotspot_enc = "";
