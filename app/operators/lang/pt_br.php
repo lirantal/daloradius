@@ -436,9 +436,7 @@ $l['Tooltip']['EditProxy'] = "Editar Proxy";
 
 $l['Tooltip']['EditGroup'] = "Editar Grupo";
 
-$l['FormField']['mngradgroupcheck.php']['ToolTip']['Value'] = "Se você especificar o valor, apenas o registro único que corresponder ao nome do grupo e ao valor específico que você especificou será removido. Se você omitir o valor, todos os registros para esse nome de grupo específico serão removidos!";
 
-$l['FormField']['mngradgroupreplydel.php']['ToolTip']['Value'] = "Se você especificar o valor, apenas o registro único que corresponder ao nome do grupo e ao valor específico que você especificou será removido. Se você omitir o valor, todos os registros para esse nome de grupo específico serão removidos!";
 
 $l['FormField']['mngradnasnew.php']['ToolTip']['NasShortname'] = "(Descrição do nome)";
 
@@ -615,17 +613,7 @@ $l['button']['EditProfile'] = "Editar Perfil";
 $l['button']['DuplicateProfile'] = "Duplicar Perfil";
 $l['button']['RemoveProfile'] = "Remover Perfil";
 
-$l['button']['ListGroupReply'] = "Listar Grupo Reposta Mapeadas";
-$l['button']['SearchGroupReply'] = "Procurar grupo de resposta";
-$l['button']['NewGroupReply'] = "Novo grupo de resposta mapeada";
-$l['button']['EditGroupReply'] = "Editar Grupo Resposta Mapeada";
-$l['button']['RemoveGroupReply'] = "Remover Grupo Resposta Mapeada";
 
-$l['button']['ListGroupCheck'] = "Listar Grupo Checar Mapeados";
-$l['button']['SearchGroupCheck'] = "Procura Grupo Checado";
-$l['button']['NewGroupCheck'] = "Novo Grupo Checado e Mapeado";
-$l['button']['EditGroupCheck'] = "Editar Grupo Checado e Mapeado";
-$l['button']['RemoveGroupCheck'] = "Remover Grupo Checado Mapeado";
 
 $l['button']['UserAccounting'] = "Conta de Usuário ";
 $l['button']['IPAccounting'] = "IP da conta";
@@ -939,19 +927,8 @@ $l['Intro']['mngradprofilesdel.php'] = "Deletar Perfil";
 $l['Intro']['mngradprofileslist.php'] = "Listar Perfil";
 $l['Intro']['mngradprofilesnew.php'] = "Novo Perfil";
 
-$l['Intro']['mngradgroups.php'] = "Configuração do grupo";
 
-$l['Intro']['mngradgroupreplynew.php'] = "Novo Grupo de resposta Mapeada";
-$l['Intro']['mngradgroupreplylist.php'] = "Grupo de resposta mapeado no Banco de dados";
-$l['Intro']['mngradgroupreplyedit.php'] = "Editar resposta do Grupo mapeado para o grupo:";
-$l['Intro']['mngradgroupreplydel.php'] = "Remover grupo de resposta mapeada";
-$l['Intro']['mngradgroupreplysearch.php'] = "Procura grupo de resposta mapeada";
 
-$l['Intro']['mngradgroupchecknew.php'] = "Novo grupo de resposta valida";
-$l['Intro']['mngradgroupchecklist.php'] = "Grupo valiido maṕeado em banco de dados";
-$l['Intro']['mngradgroupcheckedit.php'] = "Editar grupo valido mapeado para grupo:";
-$l['Intro']['mngradgroupcheckdel.php'] = "Remover grupo valido";
-$l['Intro']['mngradgroupchecksearch.php'] = "Procura grupo valido";
 
 $l['Intro']['configdb.php'] = "Configuração Banco de Dados";
 $l['Intro']['configlang.php'] = "Configuração de Linguagem";
@@ -1063,52 +1040,10 @@ $l['helpPage']['mngradprofilesnew'] = "
 <h200><b>Novo Perfil </b></h200> - Adicionar a um perfil <br/>
 ";
 
-$l['helpPage']['mngradgroups'] = "
-<b>Gerenciamento de grupo</b> - Gerenciando Grupo de Resposta  e  Grupos Validos Mapeados (radgroupreply/radgroupcheck tables).<br/>
-<h200><b>Listar Grupos Respostas/Validos </b></h200> - Lista de Grupos De Resposta/Mapeados<br/>
-<h200><b>Procurar Grupo Resposta/Valido </b></h200> - Procurar grupo Mapeado Resposta/Validos <br/>
-<h200><b>Novo  Grupo Resposta/Valido </b></h200> - ADicionar Grupo Respostas/Validos <br/>
-<h200><b>Editar Grupo  Respostas/Valido </b></h200> - Editar Grupo   Respostas/Valido  Mapeado <br/>
-<h200><b>Deletar Grupo  Respostas/Valido  </b></h200> - Deletar Grupo   Respostas/Valido  Mapeado <br/>
-";
 
 
-$l['helpPage']['mngradgroupchecknew'] = "
-<h200><b>Novo Grupo Valido </b></h200> - Adicionar grupo Valido mapeado<br/>
-";
-$l['helpPage']['mngradgroupcheckdel'] = "
-<h200><b>Deletar grupo valido </b></h200> - Deletar  Grupo valido mapeado <br/>
-";
 
-$l['helpPage']['mngradgroupchecklist'] = "
-<h200><b>Listar grupo valido </b></h200> - Listar grupo valido mapeado<br/>
-";
-$l['helpPage']['mngradgroupcheckedit'] = "
-<h200><b>Editar grupo valido </b></h200> - Editar grupo valido mapeado <br/>
-";
-$l['helpPage']['mngradgroupchecksearch'] = "
-<h200><b>Procurar Grupo Valido </b></h200> - Procurar um grupo valido Mapeado <br/>
-Para usar um curinga, você pode digitar o caractere% familiar no SQL ou usar os caracteres mais comuns *
-por razões de conveniência, o daloRADIUS o traduzirá para %
-";
 
-$l['helpPage']['mngradgroupreplynew'] = "
-<h200><b>Novo Grupo de respota </b></h200> - Adicionar um grupo de respota Mapeado <br/>
-";
-$l['helpPage']['mngradgroupreplydel'] = "
-<h200><b>Deletar grupo de respota </b></h200> - Deletar um grupo de respota Mapeado <br/>
-";
-$l['helpPage']['mngradgroupreplylist'] = "
-<h200><b>Listar grupo de respota  </b></h200> - Listar grupo de respota Mapeado<br/>
-";
-$l['helpPage']['mngradgroupreplyedit'] = "
-<h200><b>Editar grupo de respota  </b></h200> - Editar grupo de respota Mapeado <br/>
-";
-$l['helpPage']['mngradgroupreplysearch'] = "
-<h200><b>Procurar grupo de respota  </b></h200> - Procurar grupo de respota </ Mapeado <br/>
-Para usar um curinga, você pode digitar o caractere% familiar no SQL ou usar os caracteres mais comuns *
-por razões de conveniência, o daloRADIUS o traduzirá para %
-";
 
 
 $l['helpPage']['mngradippool'] = "

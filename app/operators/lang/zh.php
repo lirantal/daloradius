@@ -601,9 +601,7 @@ $l['Tooltip']['EditProxy'] = "编辑代理";
 
 $l['Tooltip']['EditGroup'] = "编辑组";
 
-$l['FormField']['mngradgroupcheck.php']['ToolTip']['Value'] = "如果指定的值，然后只有单一的记录都同组名称和指定值匹配，指定值将被移除。如果省略了值，然后所有那些特定组名称的记录将被移除！";
 
-$l['FormField']['mngradgroupreplydel.php']['ToolTip']['Value'] = "如果指定的值，然后只有单一的记录都同组名称和指定值匹配，指定值将被移除。如果省略了值，然后所有那些特定组名称的记录将被移除！";
 
 $l['FormField']['mngradnasnew.php']['ToolTip']['NasShortname'] = "（描述名称）";
 
@@ -818,17 +816,7 @@ $l['button']['EditProfile'] = "编辑配置文件";
 $l['button']['DuplicateProfile'] = "复制配置文件";
 $l['button']['RemoveProfile'] = "删除配置文件";
 
-$l['button']['ListGroupReply'] = "显示组回复";
-$l['button']['SearchGroupReply'] = "搜索组回复";
-$l['button']['NewGroupReply'] = "新建组回复";
-$l['button']['EditGroupReply'] = "编辑组回复";
-$l['button']['RemoveGroupReply'] = "移除组回复";
 
-$l['button']['ListGroupCheck'] = "显示组检查";
-$l['button']['SearchGroupCheck'] = "搜索组检查";
-$l['button']['NewGroupCheck'] = "新建组检查";
-$l['button']['EditGroupCheck'] = "编辑组检查";
-$l['button']['RemoveGroupCheck'] = "移除组检查";
 
 $l['button']['UserAccounting'] = "用户账单";
 $l['button']['IPAccounting'] = "IP账单";
@@ -1233,19 +1221,8 @@ $l['Intro']['mngradprofilesdel.php'] = "删除组配置";
 $l['Intro']['mngradprofileslist.php'] = "显示组配置";
 $l['Intro']['mngradprofilesnew.php'] = "新建组配置";
 
-$l['Intro']['mngradgroups.php'] = "配置组";
 
-$l['Intro']['mngradgroupreplynew.php'] = "新建组回复绘图";
-$l['Intro']['mngradgroupreplylist.php'] = "数据库组回复绘图";
-$l['Intro']['mngradgroupreplyedit.php'] = "编辑组回复绘图";
-$l['Intro']['mngradgroupreplydel.php'] = "移除组回复绘图";
-$l['Intro']['mngradgroupreplysearch.php'] = "搜索组回复绘图";
 
-$l['Intro']['mngradgroupchecknew.php'] = "新建组检查绘图";
-$l['Intro']['mngradgroupchecklist.php'] = "数据库组检查绘图";
-$l['Intro']['mngradgroupcheckedit.php'] = "编辑组检查绘图";
-$l['Intro']['mngradgroupcheckdel.php'] = "移除组检查绘图";
-$l['Intro']['mngradgroupchecksearch.php'] = "搜索组检查绘图";
 
 $l['Intro']['configuser.php'] = "配置用户";
 $l['Intro']['configmail.php'] = "配置邮件";
@@ -1383,52 +1360,10 @@ $l['helpPage']['mngradprofilesnew'] = "
 <h200><b>新建配置文件</b></h200> - 添加一个配置文件 <br/>
 ";
 
-$l['helpPage']['mngradgroups'] = "
-<b>组织管理</b> - 管理组织回复和组织检查(radgroupreply/radgroupcheck tables).<br/>
-<h200><b>回复/查看列表组 </b></h200> - 回复/查看表组<br/>
-<h200><b>搜索组回复/查看 </b></h200> - 搜索一组回复/查看(你可以使用通配符) <br/>
-<h200><b>新组回复/查看 </b></h200> - 添加一组回复/检查 <br/>
-<h200><b>编辑组回复/查看 </b></h200> - 编辑一组回复/查看地图<br/>
-<h200><b>删除组回复/查看 </b></h200> - 删除一个回复/查看地图 <br/>
-";
 
 
-$l['helpPage']['mngradgroupchecknew'] = "
-<h200><b>新组检查 </b></h200> - 添加一个检查组 <br/>
-";
-$l['helpPage']['mngradgroupcheckdel'] = "
-<h200><b>删除组检查 </b></h200> - 删除一组检查 <br/>
-";
 
-$l['helpPage']['mngradgroupchecklist'] = "
-<h200><b>组织检查列表 </b></h200> - 组列表检查 <br/>
-";
-$l['helpPage']['mngradgroupcheckedit'] = "
-<h200><b>编辑组检查 </b></h200> - 编辑检查组 <br/>
-";
-$l['helpPage']['mngradgroupchecksearch'] = "
-<h200><b>搜索组检查 </b></h200> - 搜索一组检查 <br/>
-使用通配符，你既可以键入 ‘％’ 字符是在熟悉SQL，或者您可以使用更常见‘*’
-为方便起见，并daloRADIUS将它翻译成‘％’
-";
 
-$l['helpPage']['mngradgroupreplynew'] = "
-<h200><b>新组回复 </b></h200> - 添加一组回答的 <br/>
-";
-$l['helpPage']['mngradgroupreplydel'] = "
-<h200><b>删除组回复</b></h200> - 删除一组回答的 <br/>
-";
-$l['helpPage']['mngradgroupreplylist'] = "
-<h200><b>列表组回复</b></h200> - 组回复列表<br/>
-";
-$l['helpPage']['mngradgroupreplyedit'] = "
-<h200><b>编辑组回答 </b></h200> - 编辑回答一组 <br/>
-";
-$l['helpPage']['mngradgroupreplysearch'] = "
-<h200><b>搜索组的回复</b></h200> - 搜索组应答</ 绘图 <br/>
-使用通配符，你既可以键入 ‘％’ 字符是在熟悉SQL，或者您可以使用更常见‘*’
-为方便起见，并daloRADIUS将它翻译成‘％’
-";
 
 
 $l['helpPage']['mngradippool'] = "

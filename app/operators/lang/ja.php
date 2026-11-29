@@ -673,9 +673,7 @@ $l['Tooltip']['EditProxy'] = "プロキシ編集";
 
 $l['Tooltip']['EditGroup'] = "グループ編集";
 
-$l['FormField']['mngradgroupcheck.php']['ToolTip']['Value'] = "値を指定すれば、グループ名と指定した値の両方がマッチしたひとつのレコードだけが削除されます。その値を省略した場合、特定のグループ名のすべてのレコードが削除されます。";
 
-$l['FormField']['mngradgroupreplydel.php']['ToolTip']['Value'] = "値を指定すれば、グループ名と指定した値の両方がマッチしたひとつのレコードだけが削除されます。その値を省略した場合、特定のグループ名のすべてのレコードが削除されます。";
 
 $l['FormField']['mngradnasnew.php']['ToolTip']['NasShortname'] = "(記載名)";
 
@@ -902,16 +900,6 @@ $l['button']['DuplicateProfile'] = "プロファイル複製";
 $l['button']['RemoveProfile'] = "プロファイル削除";
 
 
-$l['button']['ListGroupReply'] = "グループリプライマッピング一覧";
-$l['button']['SearchGroupReply'] = "グループリプライの検索";
-$l['button']['NewGroupReply'] = "グループリプライマッピング登録";
-$l['button']['EditGroupReply'] = "グループリプライマッピング編集";
-$l['button']['RemoveGroupReply'] = "グループリプライマッピング削除";
-$l['button']['ListGroupCheck'] = "グループチェックマッピング一覧";
-$l['button']['SearchGroupCheck'] = "グループチェック検索";
-$l['button']['NewGroupCheck'] = "グループチェックマッピング登録";
-$l['button']['EditGroupCheck'] = "グループチェックマッピング編集";
-$l['button']['RemoveGroupCheck'] = "グループチェックマッピング削除";
 
 
 $l['button']['UserAccounting'] = "ユーザアカウンティング";
@@ -1355,27 +1343,16 @@ $l['Intro']['mngradprofilesdel.php'] = "プロファイル削除";
 $l['Intro']['mngradprofileslist.php'] = "プロファイル一覧";
 $l['Intro']['mngradprofilesnew.php'] = "プロファイル登録";
 
-$l['Intro']['mngradgroups.php'] = "グループ設定";
 
-$l['Intro']['mngradgroupreplynew.php'] = "新しいグループリプライマッピング";
 
-$l['Intro']['mngradgroupreplylist.php'] = "データベースのグループリプライマッピング";
 
-$l['Intro']['mngradgroupreplyedit.php'] = "グループのグループリプライマッピングの編集:";
 
-$l['Intro']['mngradgroupreplydel.php'] = "グループリプライマッピングの削除";
 
-$l['Intro']['mngradgroupreplysearch.php'] = "グループリプライマッピングの検索";
 
-$l['Intro']['mngradgroupchecknew.php'] = "新しいグループチェックマッピング";
 
-$l['Intro']['mngradgroupchecklist.php'] = "データベースのグループチェックマッピング";
 
-$l['Intro']['mngradgroupcheckedit.php'] = "グループのグループチェックマッピング:";
 
-$l['Intro']['mngradgroupcheckdel.php'] = "グループチェックマッピングの削除";
 
-$l['Intro']['mngradgroupchecksearch.php'] = "グループチェックマッピングの検索";
 
 $l['Intro']['configuser.php'] = "ユーザ設定";
 $l['Intro']['configmail.php'] = "メール設定";
@@ -1525,58 +1502,17 @@ $l['helpPage']['mngradprofilesnew'] = "
 <h200><b>プロファイル登録 </b></h200> - プロファイルを追加します <br/>
 ";
 
-$l['helpPage']['mngradgroups'] = "
-<b>グループ管理</b> - グループリプライ、グループチェックのマッピング (RADIUSグループリプライ/RADIUSグループチェック テーブル)を管理します。<br/>
-<h200><b>グループ リプライ/チェック 一覧</b></h200> - グループ リプライ/チェック マッピングを一覧表示します<br/>
-<h200><b>グループ リプライ/チェック 検索</b></h200> - グループ リプライ/チェック
-マッピングを検索します(ワイルドカード使用可能) <br/>
-<h200><b>グループ リプライ/チェック 登録</b></h200> - グループ リプライ/チェック マッピングを追加します <br/>
-<h200><b>グループ リプライ/チェック 編集</b></h200> - グループ リプライ/チェック マッピングを編集します <br/>
-<h200><b>グループ リプライ/チェック 削除</b></h200> - グループ リプライ/チェック マッピングを削除します <br/>
-";
 
 
-$l['helpPage']['mngradgroupchecknew'] = "
-<h200><b>グループチェック登録 </b></h200> - グループチェックマッピングを追加します<br/>
-";
 
-$l['helpPage']['mngradgroupcheckdel'] = "
-<h200><b>グループチェック削除</b></h200> - グループチェックマッピングを削除します<br/>
-";
 
-$l['helpPage']['mngradgroupchecklist'] = "
-<h200><b>グループチェック一覧</b></h200> - グループチェックマッピングを一覧表示します<br/>
-";
 
-$l['helpPage']['mngradgroupcheckedit'] = "
-<h200><b>グループチェック編集</b></h200> - グループチェックマッピングを編集します <br/>
-";
 
-$l['helpPage']['mngradgroupchecksearch'] = "
-<h200><b>グループチェック検索</b></h200> - グループチェックマッピングを検索します <br/>
-ワイルドカードには、「%」または「*」文字が利用可能です。 「%」はSQLとしてよく知られたワイルドカードです。「*」はより広く知られたワイルドカードで、daloRADIUSはこれを「%」に置換します。
-";
 
-$l['helpPage']['mngradgroupreplynew'] = "
-<h200><b>グループリプライ登録</b></h200> - グループリプライマッピングを追加します <br/>
-";
 
-$l['helpPage']['mngradgroupreplydel'] = "
-<h200><b>グループリプライ削除</b></h200> - グループリプライマッピングを削除します<br/>
-";
 
-$l['helpPage']['mngradgroupreplylist'] = "
-<h200><b>グループリプライ一覧</b></h200> - グループリプライマッピングを一覧表示します<br/>
-";
 
-$l['helpPage']['mngradgroupreplyedit'] = "
-<h200><b>グループリプライ編集</b></h200> - グループリプライマッピングを編集します<br/>
-";
 
-$l['helpPage']['mngradgroupreplysearch'] = "
-<h200><b>グループリプライ検索</b></h200> - グループリプライマッピングを検索します<br/>
-ワイルドカードには、「%」または「*」文字が利用可能です。 「%」はSQLとしてよく知られたワイルドカードです。「*」はより広く知られたワイルドカードで、daloRADIUSはこれを「%」に置換します。
-";
 
 
 $l['helpPage']['mngradippool'] = "

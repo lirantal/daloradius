@@ -604,9 +604,7 @@ $l['Tooltip']['EditProxy'] = "編輯代理";
 
 $l['Tooltip']['EditGroup'] = "編輯組";
 
-$l['FormField']['mngradgroupcheck.php']['ToolTip']['Value'] = "如果指定的值，然後只有單一的記錄都同組名稱和指定值匹配，指定值將被移除。如果省略了值，然後所有那些特定組名稱的記錄將被移除！";
 
-$l['FormField']['mngradgroupreplydel.php']['ToolTip']['Value'] = "如果指定的值，然後只有單一的記錄都同組名稱和指定值匹配，指定值將被移除。如果省略了值，然後所有那些特定組名稱的記錄將被移除！";
 
 $l['FormField']['mngradnasnew.php']['ToolTip']['NasShortname'] = "（描述名稱）";
 
@@ -821,17 +819,7 @@ $l['button']['EditProfile'] = "編輯設定檔";
 $l['button']['DuplicateProfile'] = "複製設定檔";
 $l['button']['RemoveProfile'] = "刪除設定檔";
 
-$l['button']['ListGroupReply'] = "顯示群組回覆";
-$l['button']['SearchGroupReply'] = "搜尋群組回覆";
-$l['button']['NewGroupReply'] = "新建群組回覆";
-$l['button']['EditGroupReply'] = "編輯群組回覆";
-$l['button']['RemoveGroupReply'] = "移除群組回覆";
 
-$l['button']['ListGroupCheck'] = "顯示群組檢查";
-$l['button']['SearchGroupCheck'] = "搜尋群組檢查";
-$l['button']['NewGroupCheck'] = "新建群組檢查";
-$l['button']['EditGroupCheck'] = "編輯群組檢查";
-$l['button']['RemoveGroupCheck'] = "移除群組檢查";
 
 $l['button']['UserAccounting'] = "使用者帳單";
 $l['button']['IPAccounting'] = "IP帳單";
@@ -1236,19 +1224,8 @@ $l['Intro']['mngradprofilesdel.php'] = "刪除設定檔";
 $l['Intro']['mngradprofileslist.php'] = "設定檔清單";
 $l['Intro']['mngradprofilesnew.php'] = "新增設定檔";
 
-$l['Intro']['mngradgroups.php'] = "設定組";
 
-$l['Intro']['mngradgroupreplynew.php'] = "新建群組回覆對應";
-$l['Intro']['mngradgroupreplylist.php'] = "資料庫群組回覆對應";
-$l['Intro']['mngradgroupreplyedit.php'] = "編輯群組回覆對應";
-$l['Intro']['mngradgroupreplydel.php'] = "移除群組回覆對應";
-$l['Intro']['mngradgroupreplysearch.php'] = "搜尋群組回覆對應";
 
-$l['Intro']['mngradgroupchecknew.php'] = "新建群組檢查對應";
-$l['Intro']['mngradgroupchecklist.php'] = "資料庫群組檢查對應";
-$l['Intro']['mngradgroupcheckedit.php'] = "編輯群組檢查對應";
-$l['Intro']['mngradgroupcheckdel.php'] = "移除群組檢查對應";
-$l['Intro']['mngradgroupchecksearch.php'] = "搜尋群組檢查對應";
 
 $l['Intro']['configuser.php'] = "設定使用者";
 $l['Intro']['configmail.php'] = "設定郵件";
@@ -1410,51 +1387,10 @@ $l['helpPage']['mngradprofilesnew'] = <<<EOF
 <p>使用此功能可以建立新的檔案。您需要指定應與該檔案關聯的回覆(Reply)和檢查(Check)屬性。建立檔案後，系統中的使用者就可以使用它。</p>
 EOF;
 
-$l['helpPage']['mngradgroups'] = <<<EOF
-<h1 class="fs-5">群組管理</h1>
-<p>輕鬆管理 radgroupreply/radgroupcheck 表中的群組回覆和群組檢查對應關係。</p>
-EOF;
 
 
-$l['helpPage']['mngradgroupchecknew'] = <<<EOF
-<h2 class="fs-6">新增群組回覆/檢查對應</h2>
-<p>透過直覺化介面輕鬆建立新的群組回覆/檢查對應。</p>
-EOF;
-$l['helpPage']['mngradgroupcheckdel'] = <<<EOF
-<h2 class="fs-6">刪除群組回覆/檢查對應</h2>
-<p>移除不必要的群組回覆/檢查對應，保持資料庫最新且有條理。</p>
-EOF;
 
-$l['helpPage']['mngradgroupchecklist'] = <<<EOF
-<h2 class="fs-6">列出群組回覆/檢查對應</h2>
-<p>快速查看所有現有的群組回覆/檢查對應。</p>
-EOF;
-$l['helpPage']['mngradgroupcheckedit'] = <<<EOF
-<h2 class="fs-6">編輯群組回覆/檢查對應</h2>
-<p>修改現有的群組回覆/檢查對應，確保您的網路運作順暢。</p>
-EOF;
-$l['helpPage']['mngradgroupchecksearch'] = <<<EOF
-<h2 class="fs-6">搜尋群組回覆/檢查對應</h2>
-<p>使用名稱、屬性或數值搜尋特定的群組回覆/檢查對應。系統會自動在搜尋文字後加上萬用字元，幫您更精準地找到結果。</p>
-EOF;
 
-$l['helpPage']['mngradgroupreplynew'] = "
-<h200><b>新群組回覆 </b></h200> - 新增一組回答的 <br/>
-";
-$l['helpPage']['mngradgroupreplydel'] = "
-<h200><b>刪除群組回覆</b></h200> - 刪除一組回答的 <br/>
-";
-$l['helpPage']['mngradgroupreplylist'] = "
-<h200><b>清單群組回覆</b></h200> - 群組回覆清單<br/>
-";
-$l['helpPage']['mngradgroupreplyedit'] = "
-<h200><b>編輯組回答 </b></h200> - 編輯回答一組 <br/>
-";
-$l['helpPage']['mngradgroupreplysearch'] = "
-<h200><b>搜尋組的回覆</b></h200> - 搜尋群組回覆對應 <br/>
-使用萬用字元，您既可以鍵入 「％」 字元是在熟悉SQL，或者您可以使用更常見「*」
-為方便起見，並daloRADIUS將它翻譯成「％」
-";
 
 
 $l['helpPage']['mngradippool'] = <<<EOF
@@ -1970,8 +1906,6 @@ $l['sidebar']['FilterRADIUSReply'] = "以所選的 RADIUS Reply 篩選紀錄";
 $l['sidebar']['GIS'] = "GIS";
 $l['sidebar']['GISMapping'] = "GIS 地圖";
 $l['sidebar']['GlobalSettings'] = "全域設定";
-$l['sidebar']['GroupCheckManagement'] = "群組 Check 屬性管理";
-$l['sidebar']['GroupReplyManagement'] = "群組 Reply 屬性管理";
 $l['sidebar']['Heartbeat'] = "心跳監控";
 $l['sidebar']['Help'] = "說明";
 $l['sidebar']['Home'] = "首頁";

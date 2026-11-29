@@ -592,9 +592,7 @@ $l['Tooltip']['EditProxy'] = "Edit Proxy";
 
 $l['Tooltip']['EditGroup'] = "Edit Group";
 
-$l['FormField']['mngradgroupcheck.php']['ToolTip']['Value'] = "If you specify value then only the single record that matches both the groupname and the specific value which you have specified will be removed. If you omit the value then all records for that particular groupname will be removed!";
 
-$l['FormField']['mngradgroupreplydel.php']['ToolTip']['Value'] = "If you specify value then only the single record that matches both the groupname and the specific value which you have specified will be removed. If you omit the value then all records for that particular groupname will be removed!";
 
 $l['FormField']['mngradnasnew.php']['ToolTip']['NasShortname'] = "(descriptive name)";
 
@@ -731,17 +729,7 @@ $l['button']['EditProfile'] = "Edit Profile";
 $l['button']['DuplicateProfile'] = "Duplicate Profile";
 $l['button']['RemoveProfile'] = "Remove Profile";
 
-$l['button']['ListGroupReply'] = "List Group Reply Mappings";
-$l['button']['SearchGroupReply'] = "Search Group Reply";
-$l['button']['NewGroupReply'] = "New Group Reply Mapping";
-$l['button']['EditGroupReply'] = "Edit Group Reply Mapping";
-$l['button']['RemoveGroupReply'] = "Remove Group Reply Mapping";
 
-$l['button']['ListGroupCheck'] = "List Group Check Mappings";
-$l['button']['SearchGroupCheck'] = "Search Group Check";
-$l['button']['NewGroupCheck'] = "New Group Check Mapping";
-$l['button']['EditGroupCheck'] = "Edit Group Check Mapping";
-$l['button']['RemoveGroupCheck'] = "Remove Group Check Mapping";
 
 $l['button']['UserAccounting'] = "User Accounting";
 $l['button']['IPAccounting'] = "IP Accounting";
@@ -966,8 +954,6 @@ $l['sidebar']['FilterRADIUSReply'] = "Filter records with the selected RADIUS Re
 $l['sidebar']['GIS'] = "GIS";
 $l['sidebar']['GISMapping'] = "GIS Mapping";
 $l['sidebar']['GlobalSettings'] = "Global Settings";
-$l['sidebar']['GroupCheckManagement'] = "Group Check Management";
-$l['sidebar']['GroupReplyManagement'] = "Group Reply Management";
 $l['sidebar']['Heartbeat'] = "Heartbeat";
 $l['sidebar']['Help'] = "Help";
 $l['sidebar']['Home'] = "Home";
@@ -1316,19 +1302,8 @@ $l['Intro']['mngradprofilesdel.php'] = "Delete Profiles";
 $l['Intro']['mngradprofileslist.php'] = "List Profiles";
 $l['Intro']['mngradprofilesnew.php'] = "New Profile";
 
-$l['Intro']['mngradgroups.php'] = "Groups Configuration";
 
-$l['Intro']['mngradgroupreplynew.php'] = "New Group Reply Mapping";
-$l['Intro']['mngradgroupreplylist.php'] = "Group Reply Mapping in Database";
-$l['Intro']['mngradgroupreplyedit.php'] = "Edit Group Reply Mapping for Group:";
-$l['Intro']['mngradgroupreplydel.php'] = "Remove Group Reply Mapping";
-$l['Intro']['mngradgroupreplysearch.php'] = "Search Group Reply Mapping";
 
-$l['Intro']['mngradgroupchecknew.php'] = "New Group Check Mapping";
-$l['Intro']['mngradgroupchecklist.php'] = "Group Check Mapping in Database";
-$l['Intro']['mngradgroupcheckedit.php'] = "Edit Group Check Mapping for Group:";
-$l['Intro']['mngradgroupcheckdel.php'] = "Remove Group Check Mapping";
-$l['Intro']['mngradgroupchecksearch.php'] = "Search Group Check Mapping";
 
 $l['Intro']['configuser.php'] = "User Configuration";
 $l['Intro']['configmail.php'] = "Mail Configuration";
@@ -1481,44 +1456,11 @@ $l['helpPage']['mngradprofiles'] .= $l['helpPage']['mngradprofilesnew'] . $l['he
                                   . $l['helpPage']['mngradprofilesedit'] . $l['helpPage']['mngradprofilesduplicate']
                                   . $l['helpPage']['mngradprofilesdel'];
 
-// group check/reply help pages
-$l['helpPage']['mngradgroupchecknew'] = <<<EOF
-<h2 class="fs-6">Add a New Group Reply/Check Mapping</h2>
-<p>Create a new Group Reply/Check Mapping with ease using the intuitive interface.</p>
-EOF;
-$l['helpPage']['mngradgroupreplynew'] = $l['helpPage']['mngradgroupchecknew'];
 
-$l['helpPage']['mngradgroupchecklist'] = <<<EOF
-<h2 class="fs-6">List Group Reply/Check Mappings</h2>
-<p>Quickly view a list of all existing Group Reply/Check Mappings.</p>
-EOF;
-$l['helpPage']['mngradgroupreplylist'] = $l['helpPage']['mngradgroupchecklist'];
 
-$l['helpPage']['mngradgroupchecksearch'] = <<<EOF
-<h2 class="fs-6">Search Group Reply/Check Mappings</h2>
-<p>Search for specific Group Reply/Check Mappings using the name, attribute, or value. A wildcard character is automatically added as a suffix to the search text to help refine your search results.</p>
-EOF;
-$l['helpPage']['mngradgroupreplysearch'] = $l['helpPage']['mngradgroupchecksearch'];
 
-$l['helpPage']['mngradgroupcheckedit'] = <<<EOF
-<h2 class="fs-6">Edit Group Reply/Check Mappings</h2>
-<p>Make modifications to existing Group Reply/Check Mappings to ensure that your network is operating efficiently.</p>
-EOF;
-$l['helpPage']['mngradgroupreplyedit'] = $l['helpPage']['mngradgroupcheckedit'];
 
-$l['helpPage']['mngradgroupcheckdel'] = <<<EOF
-<h2 class="fs-6">Delete Group Reply/Check Mappings</h2>
-<p>Remove unnecessary Group Reply/Check Mappings to keep your database up-to-date and organized.</p>
-EOF;
-$l['helpPage']['mngradgroupreplydel'] = $l['helpPage']['mngradgroupcheckdel'];
 
-$l['helpPage']['mngradgroups'] = <<<EOF
-<h1 class="fs-5">Groups Management</h1>
-<p>Efficiently manage Group Reply and Group Check mappings within the radgroupreply/radgroupcheck tables.</p>
-EOF;
-$l['helpPage']['mngradgroups'] .= $l['helpPage']['mngradgroupreplynew'] . $l['helpPage']['mngradgroupreplylist']
-                                . $l['helpPage']['mngradgroupchecksearch'] . $l['helpPage']['mngradgroupcheckedit']
-                                . $l['helpPage']['mngradgroupcheckdel'];
 
 // ip pool help pages
 $l['helpPage']['mngradippoolnew'] = <<<EOF

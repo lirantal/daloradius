@@ -600,9 +600,7 @@ $l['Tooltip']['EditProxy'] = "تحرير بروكسي";
 
 $l['Tooltip']['EditGroup'] = "تحرير مجموعة";
 
-$l['FormField']['mngradgroupcheck.php']['ToolTip']['Value'] = "If you specify value then only the single record that matches both the groupname and the specific value which you have specified will be removed. If you omit the value then all records for that particular groupname will be removed!";
 
-$l['FormField']['mngradgroupreplydel.php']['ToolTip']['Value'] = "If you specify value then only the single record that matches both the groupname and the specific value which you have specified will be removed. If you omit the value then all records for that particular groupname will be removed!";
 
 $l['FormField']['mngradnasnew.php']['ToolTip']['NasShortname'] = "(descriptive name)";
 
@@ -811,17 +809,7 @@ $l['button']['EditProfile'] = "تعديل بروفايل";
 $l['button']['DuplicateProfile'] = "استنساخ بروفايل";
 $l['button']['RemoveProfile'] = "حذف بروفايل";
 
-$l['button']['ListGroupReply'] = "عرض تعيينات مجوعة الرد";
-$l['button']['SearchGroupReply'] = "بحث في مجموعة الرد";
-$l['button']['NewGroupReply'] = "تعيين مجموعة رد جديدة";
-$l['button']['EditGroupReply'] = "تحرير مجموعة رد";
-$l['button']['RemoveGroupReply'] = "حذف تعيين مجموعة رد";
 
-$l['button']['ListGroupCheck'] = "عرض تعيينات مجموعة الفحص";
-$l['button']['SearchGroupCheck'] = "بحث في مجموعة الفحص";
-$l['button']['NewGroupCheck'] = "تعيين مجموعة فحص جديدة";
-$l['button']['EditGroupCheck'] = "تحرير مجموعة فحص";
-$l['button']['RemoveGroupCheck'] = "حذف تعيين مجموعة فحص";
 
 $l['button']['UserAccounting'] = "محاسبة المستخدم";
 $l['button']['IPAccounting'] = "محاسبة IP";
@@ -1226,19 +1214,8 @@ $l['Intro']['mngradprofilesdel.php'] = "حذف بروفايل";
 $l['Intro']['mngradprofileslist.php'] = "عرض بروفايل";
 $l['Intro']['mngradprofilesnew.php'] = "بروفايل جديد";
 
-$l['Intro']['mngradgroups.php'] = "إعدادات البروفايل";
 
-$l['Intro']['mngradgroupreplynew.php'] = "مجموعة رد جديدة";
-$l['Intro']['mngradgroupreplylist.php'] = "مجموعات الرد المخزنة";
-$l['Intro']['mngradgroupreplyedit.php'] = "تعديل مجموعات الرد لمجموعة";
-$l['Intro']['mngradgroupreplydel.php'] = "حذف مجموعة الرد";
-$l['Intro']['mngradgroupreplysearch.php'] = "ابحث عن مجموعة رد";
 
-$l['Intro']['mngradgroupchecknew.php'] = "مجموعة فحص جديدة";
-$l['Intro']['mngradgroupchecklist.php'] = "مجموعات الفحص المخزنة";
-$l['Intro']['mngradgroupcheckedit.php'] = "تعديل مجموعات الفحص لمجموعة";
-$l['Intro']['mngradgroupcheckdel.php'] = "حذف مجموعة الفحص";
-$l['Intro']['mngradgroupchecksearch.php'] = "ابحث عن مجموعة فحص";
 
 $l['Intro']['configuser.php'] = "إعدادات المستخدم";
 $l['Intro']['configmail.php'] = "إعدادات البريد الإلكتروني";
@@ -1359,21 +1336,10 @@ $l['helpPage']['mngradprofilesduplicate'] = "نصخ بروفايل";
 $l['helpPage']['mngradprofileslist'] = "قائمة البروفايلات";
 $l['helpPage']['mngradprofilesnew'] = "بروفايل جديد";
 
-$l['helpPage']['mngradgroups'] = "إدارة المجموعات - مجموعات الفحص ومجموعات الرد في البروفايل";
 
 
-$l['helpPage']['mngradgroupchecknew'] = "تعيين مجموعة فحص جديدة";
-$l['helpPage']['mngradgroupcheckdel'] = "حذف مجموعة فحص";
 
-$l['helpPage']['mngradgroupchecklist'] = "قائمة مجموعات الفحص";
-$l['helpPage']['mngradgroupcheckedit'] = "تعديل مجموعة فحص";
-$l['helpPage']['mngradgroupchecksearch'] = "البحث عن مجموعة فحص";
 
-$l['helpPage']['mngradgroupreplynew'] = "تعيين مجموعة رد جديدة";
-$l['helpPage']['mngradgroupreplydel'] = "حذف مجموعة رد";
-$l['helpPage']['mngradgroupreplylist'] = "قائمة مجموعة رد";
-$l['helpPage']['mngradgroupreplyedit'] = "تعديل مجموعة رد";
-$l['helpPage']['mngradgroupreplysearch'] = "البحث عن مجموعات الرد";
 
 
 $l['helpPage']['mngradippool'] = "إدارة الأيبيهات";

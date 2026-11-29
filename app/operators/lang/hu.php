@@ -439,9 +439,7 @@ $l['Tooltip']['EditProxy'] = "Proxy szerkesztése";
 
 $l['Tooltip']['EditGroup'] = "Csoport szerkesztése";
 
-$l['FormField']['mngradgroupcheck.php']['ToolTip']['Value'] = "If you specify value then only the single record that matches both the groupname and the specific value which you have specified will be removed. If you omit the value then all records for that particular groupname will be removed!";
 
-$l['FormField']['mngradgroupreplydel.php']['ToolTip']['Value'] = "If you specify value then only the single record that matches both the groupname and the specific value which you have specified will be removed. If you omit the value then all records for that particular groupname will be removed!";
 
 $l['FormField']['mngradnasnew.php']['ToolTip']['NasShortname'] = "(descriptive name)";
 
@@ -619,17 +617,7 @@ $l['button']['EditProfile'] = "Profil szerkesztése";
 $l['button']['DuplicateProfile'] = "Profil másolása";
 $l['button']['RemoveProfile'] = "Profil eltávolítása";
 
-$l['button']['ListGroupReply'] = "Csoport válasz lista";
-$l['button']['SearchGroupReply'] = "Csoport válasz lista keresése";
-$l['button']['NewGroupReply'] = "Új csoport válasz";
-$l['button']['EditGroupReply'] = "Csoport válasz szerkeszétse";
-$l['button']['RemoveGroupReply'] = "Csoport válasz eltávolítása";
 
-$l['button']['ListGroupCheck'] = "Csoport lekérdezések listája";
-$l['button']['SearchGroupCheck'] = "Csoport lekérdezés keresése";
-$l['button']['NewGroupCheck'] = "Új csoport lekérdezés";
-$l['button']['EditGroupCheck'] = "Csoport lekérdezés szerkesztése";
-$l['button']['RemoveGroupCheck'] = "Csoport lekérdezés eltávolítása";
 
 $l['button']['UserAccounting'] = "Felhasználói fiók";
 $l['button']['IPAccounting'] = "IP fiók";
@@ -943,19 +931,8 @@ $l['Intro']['mngradprofilesdel.php'] = "Profilok törlése";
 $l['Intro']['mngradprofileslist.php'] = "Profilok listázása";
 $l['Intro']['mngradprofilesnew.php'] = "Új profil";
 
-$l['Intro']['mngradgroups.php'] = "Csoportok konfigurálása";
 
-$l['Intro']['mngradgroupreplynew.php'] = "Új csoport válasz";
-$l['Intro']['mngradgroupreplylist.php'] = "Csoport válaszok listája";
-$l['Intro']['mngradgroupreplyedit.php'] = "Csoport válasz szerkesztése a köv. csoportnál:";
-$l['Intro']['mngradgroupreplydel.php'] = "Csoport válasz eltávolítása";
-$l['Intro']['mngradgroupreplysearch.php'] = "Csoport válasz keresése";
 
-$l['Intro']['mngradgroupchecknew.php'] = "Új csoport ellenőrzés";
-$l['Intro']['mngradgroupchecklist.php'] = "Csoport ellenőrzések listája";
-$l['Intro']['mngradgroupcheckedit.php'] = "Csoport ellenőrzések szerkesztése:";
-$l['Intro']['mngradgroupcheckdel.php'] = "Csoport ellenőrzés eltávolítása";
-$l['Intro']['mngradgroupchecksearch.php'] = "Csoport ellenőrzés keresése";
 
 $l['Intro']['configdb.php'] = "Adatbázis konfiguráció";
 $l['Intro']['configlang.php'] = "Nyelv konfiguráció";
@@ -1067,52 +1044,10 @@ $l['helpPage']['mngradprofilesnew'] = "
 <h200><b>New Profile </b></h200> - Add a Profile <br/>
 ";
 
-$l['helpPage']['mngradgroups'] = "
-<b>Groups Management</b> - Manage Group Reply and Group Check mappings (radgroupreply/radgroupcheck tables).<br/>
-<h200><b>List Group Reply/Check </b></h200> - List Group Reply/Check Mappings<br/>
-<h200><b>Search Group Reply/Check </b></h200> - Search a Group Reply/Check Mapping (you may use wildcards) <br/>
-<h200><b>New Group Reply/Check </b></h200> - Add a Group Reply/Check Mapping <br/>
-<h200><b>Edit Group Reply/Check </b></h200> - Edit a Group Reply/Check Mapping <br/>
-<h200><b>Delete Group Reply/Check </b></h200> - Delete a Group Reply/Check Mapping <br/>
-";
 
 
-$l['helpPage']['mngradgroupchecknew'] = "
-<h200><b>New Group Check </b></h200> - Add a Group Check Mapping <br/>
-";
-$l['helpPage']['mngradgroupcheckdel'] = "
-<h200><b>Delete Group Check </b></h200> - Delete a Group Check Mapping <br/>
-";
 
-$l['helpPage']['mngradgroupchecklist'] = "
-<h200><b>List Group Check </b></h200> - List Group Check Mappings<br/>
-";
-$l['helpPage']['mngradgroupcheckedit'] = "
-<h200><b>Edit Group Check </b></h200> - Edit a Group Check Mapping <br/>
-";
-$l['helpPage']['mngradgroupchecksearch'] = "
-<h200><b>Search Group Check </b></h200> - Search a Group Check Mapping <br/>
-to use a wildcard you may either type the % character which is familiar in SQL or you may use the more common *
-for convenience reasons and daloRADIUS will translate it to %
-";
 
-$l['helpPage']['mngradgroupreplynew'] = "
-<h200><b>New Group Reply </b></h200> - Add a Group Reply Mapping <br/>
-";
-$l['helpPage']['mngradgroupreplydel'] = "
-<h200><b>Delete Group Reply </b></h200> - Delete a Group Reply Mapping <br/>
-";
-$l['helpPage']['mngradgroupreplylist'] = "
-<h200><b>List Group Reply </b></h200> - List Group Reply Mappings<br/>
-";
-$l['helpPage']['mngradgroupreplyedit'] = "
-<h200><b>Edit Group Reply </b></h200> - Edit a Group Reply Mapping <br/>
-";
-$l['helpPage']['mngradgroupreplysearch'] = "
-<h200><b>Search Group Reply </b></h200> - Search a Group Reply </ Mapping <br/>
-to use a wildcard you may either type the % character which is familiar in SQL or you may use the more common *
-for convenience reasons and daloRADIUS will translate it to %
-";
 
 
 $l['helpPage']['mngradippool'] = "
