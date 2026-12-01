@@ -30,28 +30,19 @@ if (strpos($_SERVER['PHP_SELF'], '/library/sessions.php') !== false) {
 
 // this function ("installs" and) returns a csrf token
 function dalo_csrf_token() {
-    
-    $random = (function_exists('random_bytes'))
-            ? random_bytes(32)
-            : ((function_exists('mcrypt_create_iv')) ? mcrypt_create_iv(32, MCRYPT_DEV_URANDOM)
-                                                     : openssl_random_pseudo_bytes(32));
-    $_SESSION['csrf_token'] = bin2hex($random);
-    
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+
     return $_SESSION['csrf_token'];
 }
 
 // this function can be used for verifying if the csrf token is valid
 function dalo_check_csrf_token($token) {
-    if (empty($token) || empty($_SESSION['csrf_token'])) {
+    if (!is_string($token) || $token === '' ||
+        !isset($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token']) || $_SESSION['csrf_token'] === '') {
         return false;
     }
 
-    // this should provide backward compatibility with PHP < 5.6.0
-    $result = (function_exists('hash_equals'))
-            ? hash_equals($_SESSION['csrf_token'], $token)
-            : $_SESSION['csrf_token'] === $token;
-
-    return $result;
+    return hash_equals($_SESSION['csrf_token'], $token);
 }
 
 // daloRADIUS session start function support timestamp management
@@ -93,8 +84,7 @@ function dalo_session_regenerate_id() {
     }
     
     $id = 'daloRADIUS-user';
-    $session_id = (function_exists('session_create_id'))
-        ? session_create_id($id) : uniqid($id);
+    $session_id = session_create_id($id);
     
     $_SESSION['time'] = time();
     
