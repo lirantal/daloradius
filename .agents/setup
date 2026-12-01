@@ -14,8 +14,7 @@ timed() { local start=$SECONDS; "$@"; printf '    (%ss)\n' "$((SECONDS - start))
 # Mirrors the runtime packages in Dockerfile, minus Apache (the PHP built-in
 # server is used for local dev).
 packages=(
-  php-cli php-common php-mysql php-gd php-curl php-ldap php-mbstring
-  php-mail php-mail-mime php-net-smtp
+  php-cli php-common php-mysql php-gd php-curl php-ldap php-mbstring php-xml
   mariadb-server mariadb-client freeradius-utils
 )
 

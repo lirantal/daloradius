@@ -4,7 +4,7 @@
 
 **daloRADIUS** is an advanced RADIUS web management application for managing hotspots and general-purpose ISP deployments. It features user management, graphical reporting, accounting, a billing engine, and integrates with [OpenStreetMap](https://www.openstreetmap.org/copyright) for geolocation. The system is based on [FreeRADIUS](https://freeradius.org/) with which it shares access to the backend database.
 
-**daloRADIUS** is written using [PHP](https://www.php.net/) and uses native [PDO](https://www.php.net/manual/en/book.pdo.php) for database access. The installation paths target **MariaDB with the PDO MySQL driver (`pdo_mysql`)**; existing `mysql` and `mysqli` configuration values both select that PDO driver. PEAR DB is no longer required. **Other database engines have not been validated end-to-end and are not recommended.** PEAR Mail and Mail_Mime remain separate dependencies for notification delivery.
+**daloRADIUS** is written using [PHP](https://www.php.net/) and uses native [PDO](https://www.php.net/manual/en/book.pdo.php) for database access. The installation paths target **MariaDB with the PDO MySQL driver (`pdo_mysql`)**; existing `mysql` and `mysqli` configuration values both select that PDO driver. **Other database engines have not been validated end-to-end and are not recommended.**
 
 ## Installation
 ### quick installation

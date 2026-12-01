@@ -14,10 +14,6 @@ paths.
 - AlmaLinux: install `php-pdo` and `php-mysqlnd` as documented in the installation
   guide, then verify the available PDO driver.
 - Do not install `php-db` or the PEAR `DB` package for this application revision.
-- Keep PEAR Mail and Mail_Mime for notifications. Debian/Docker explicitly install
-  `php-net-smtp` because `--no-install-recommends` otherwise omits the SMTP
-  transport. The AlmaLinux guide uses `pear install --alldeps Mail Mail_Mime` to
-  retain Net_SMTP and its dependencies. Do not remove all PEAR packages.
 
 Check the CLI driver without printing connection settings:
 
@@ -37,15 +33,14 @@ configuration. The installer CLI check alone does not prove the web SAPI works.
    examples' shared PDO provider dependencies. Custom code must use PDO handles;
    the retired common `db_open.php`, `db_close.php` and DB callback are not aliases
    for the new provider.
-3. Install/enable the PDO MySQL extension and retain the mail dependencies above.
+3. Install/enable the PDO MySQL extension.
 4. Docker: rebuild the web image and replace only the web container as appropriate
    to the deployment. Updating source alone does not remove packages from an older
    image. Do not delete database files or volumes.
 5. Classic installs: the new package list stops requesting PEAR DB; it does not
    forcibly uninstall shared system packages from an existing machine. Only after
    verifying that no other application or historical test runtime needs it may an
-   administrator remove `php-db` or uninstall the PEAR DB package. Never remove
-   `php-pear`, Mail or Mail_Mime indiscriminately.
+   administrator remove `php-db` or uninstall the PEAR DB package.
 6. Recheck operator/user routes, scheduled maintenance and notification delivery.
    Apply relevant existing SQL feature migrations normally; removing the database
    client dependency itself introduces no schema/data migration.
