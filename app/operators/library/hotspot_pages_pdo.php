@@ -1,5 +1,5 @@
 <?php
-/** R09: explicit hotspot pages and aggregate readers; PEAR coexistence unchanged. */
+/** Hotspot pages and aggregate PDO readers. */
 if (strpos($_SERVER['PHP_SELF'] ?? '', '/library/hotspot_pages_pdo.php') !== false) {
     http_response_code(404); exit;
 }

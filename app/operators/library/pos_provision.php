@@ -122,7 +122,7 @@ function dalo_pos_provision(PDO $pdo, $config, $username, $planName, $manualProf
         throw new RuntimeException('Could not start POS provisioning');
     }
     try {
-        // Recheck on the write connection. The legacy PEAR read is not a lock.
+        // Recheck and lock on the write connection before inserting.
         foreach (array($checkTable, $userTable, $billingTable) as $table) {
             $check = $pdo->prepare("SELECT id FROM $table WHERE username = :username LIMIT 1 FOR UPDATE");
             $check->execute(array(':username' => $username));

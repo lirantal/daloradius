@@ -1,5 +1,5 @@
 <?php
-/** R13: selected-backend, read-only operator reports; no implicit PEAR switch. */
+/** Read-only PDO helpers for operator reports. */
 if (strpos($_SERVER['PHP_SELF'] ?? '', '/library/operator_reports_pdo.php') !== false) {
     http_response_code(404); exit;
 }

@@ -162,7 +162,7 @@ function dalo_portal_report_rows(PDO $pdo, $sql, $params, $source, $order, $dire
         throw new InvalidArgumentException('Invalid portal pagination');
     }
     $params[':offset'] = (int) $offset; $params[':limit'] = (int) $limit;
-    // SUM(DOUBLE) is wire text in PEAR, a PHP float in PDO: preserve displayed precision.
+    // Cast SUM(DOUBLE) to CHAR to preserve displayed decimal precision.
     if ($source !== 'acct-date') {
         $sql = str_replace(array('COALESCE(e2.totalpayed, 0)', 'COALESCE(d2.totalbilled, 0)'),
             array('CAST(COALESCE(e2.totalpayed, 0) AS CHAR)', 'CAST(COALESCE(d2.totalbilled, 0) AS CHAR)'), $sql);

@@ -11,14 +11,8 @@ The primary `Dockerfile` also supports a web-only container connected to MariaDB
 ## PHP database dependencies
 
 The web image uses native PDO with `pdo_mysql` (provided by `php-mysql`) for
-MariaDB. The build checks that the driver is available and does not install PEAR DB
-(`php-db`). The legacy configuration labels `mysql` and `mysqli` both select PDO
-MySQL; they do not select a PEAR connection.
-
-For an existing deployment, rebuild the web image from this source revision; a
-source-only update does not uninstall packages from an older image. Do not remove
-volumes or database files. A rollback to older PEAR-based application code requires
-its matching older image/dependencies, not just a source checkout.
+MariaDB, and the build checks that the driver is available. Both `mysql` and
+`mysqli` configuration values select PDO MySQL.
 
 ## Full Compose stack
 

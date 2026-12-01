@@ -1,5 +1,5 @@
 <?php
-/* R14 read-only operator widgets. No PEAR opens or implicit provider switch. */
+/* Read-only PDO helpers for operator widgets. */
 if (strpos($_SERVER['PHP_SELF'] ?? '', '/library/widget_reads_pdo.php')!==false) {
     http_response_code(404);exit;
 }
