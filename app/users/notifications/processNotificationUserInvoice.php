@@ -22,10 +22,6 @@
 	//include the dompdf class
 	require_once(__DIR__ . "/../../common/library/dompdf/autoload.inc.php");
 
-	//include the Pear Mail classes for sending out emails
-	@require_once('Mail.php');
-	@require_once('Mail/mime.php');
-	
 	$base = dirname(__FILE__);
 	
 	/**
@@ -45,39 +41,6 @@
 		
 	}
 
-	
-	/**
-	 * emailNotification()
-	 * creates an email message with the pdf and sends it
-	 * 
-	 * @param		string			pdf binary/string stream
-	 * @param		array			customer information array
-	 * @param		array			smtp server information
-	 * @param		string			from email address of the sender identity
-	 */
-	function emailNotification($pdfDocument, $customerInfo, $smtpInfo, $from) {
-
-		global $base;
-		
-		if (empty($customerInfo['customer_email']))
-			return;
-		
-		$headers = array(	"From"	=>	$from, 
-							"Subject"	=>	"Invoice Information",
-							"Reply-To"=> $from
-					);
-				
-		$mime = new Mail_mime();
-		$mime->setTXTBody("Notification letter of service"); 
-		$mime->addAttachment($pdfDocument, "application/pdf", "notification.pdf", false, 'base64');
-		$body = $mime->get();
-		$headers = $mime->headers($headers);
-		$mail =& Mail::factory("smtp", $smtpInfo);
-		$mail->send($customerInfo['customer_email'], $headers, $body);
-	
-	}
-	
-	
 	/**
 	 * prepareNotificationTemplate()
 	 * reads the notification (html) template and returns the formatted (html) notification
