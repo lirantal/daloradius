@@ -1,5 +1,5 @@
 <?php
-/* R06: dictionary pages use native PDO; shared PEAR consumers remain independent. */
+/* Dictionary pages PDO helpers. */
 require_once dirname(__DIR__, 2) . '/common/includes/pdo_connection.php';
 require_once __DIR__ . '/dictionary_import.php';
 

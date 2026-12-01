@@ -65,7 +65,7 @@ function dalo_lock_invoice_item_plans(PDO $pdo, $plansTable, $items) {
     }
 }
 
-/** Return [new id, item count]; never mix PEAR statements into this transaction. */
+/** Create an invoice and its items in a single transaction; returns [new id, item count]. */
 function dalo_create_invoice(PDO $pdo, $config, $invoice, $items) {
     $table = dalo_invoice_table($config, 'CONFIG_DB_TBL_DALOBILLINGINVOICE');
     $itemsTable = dalo_invoice_table($config, 'CONFIG_DB_TBL_DALOBILLINGINVOICEITEMS');

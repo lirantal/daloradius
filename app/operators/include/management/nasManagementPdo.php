@@ -1,5 +1,5 @@
 <?php
-/* Shared PDO operations for NAS create/edit/delete. The lock helpers remain PEAR-compatible. */
+/* Shared PDO operations for NAS create/edit/delete. */
 require_once __DIR__ . '/nasImportExport.php';
 
 function nas_management_table($config) {

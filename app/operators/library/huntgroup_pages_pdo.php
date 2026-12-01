@@ -1,5 +1,5 @@
 <?php
-/** R08: explicit PDO huntgroup pages; no implicit conversion of shared PEAR handles. */
+/** Huntgroup pages PDO helpers. */
 if (strpos($_SERVER['PHP_SELF'] ?? '', '/library/huntgroup_pages_pdo.php') !== false) {
     http_response_code(404);
     exit;
