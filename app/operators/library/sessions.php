@@ -49,6 +49,24 @@ function dalo_check_csrf_token($token=null) {
     return hash_equals($_SESSION['csrf_token'], $token);
 }
 
+// token of the logout form; unlike dalo_csrf_token(), it stays the same for the
+// whole session, so rendering the menu does not invalidate the page's forms
+function dalo_logout_token() {
+    if (!isset($_SESSION['logout_token']) || !is_string($_SESSION['logout_token'])
+        || $_SESSION['logout_token'] === '') {
+        $_SESSION['logout_token'] = bin2hex(random_bytes(32));
+    }
+
+    return $_SESSION['logout_token'];
+}
+
+function dalo_check_logout_token($token) {
+    return is_string($token) && $token !== ''
+        && isset($_SESSION['logout_token']) && is_string($_SESSION['logout_token'])
+        && $_SESSION['logout_token'] !== ''
+        && hash_equals($_SESSION['logout_token'], $token);
+}
+
 /* LDAP MFA must remain bound to the identity authenticated before the OTP
  * prompt. Local/pre-migration sessions do not use this check. */
 function dalo_operator_auth_external_id_matches($storedExternalId, $pendingExternalId) {

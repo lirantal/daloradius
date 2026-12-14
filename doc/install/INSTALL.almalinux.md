@@ -249,7 +249,7 @@ Listen 8000
   # OpenID Connect callback: log the path without its query string, which
   # carries the authorization code and state.
   SetEnvIf Request_URI "/sso-callback\.php$" dalo_oidc_callback
-  LogFormat "%h %l %u %t \"%m %U %H\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" dalo_combined_noquery
+  LogFormat "%h %l %u %t \"%m %U %H\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"" dalo_combined_noquery
   CustomLog /var/log/httpd/daloradius/operators/access.log combined env=!dalo_oidc_callback
   CustomLog /var/log/httpd/daloradius/operators/access.log dalo_combined_noquery env=dalo_oidc_callback
 </VirtualHost>
@@ -370,9 +370,9 @@ verified.
 
 Operators can also sign in through an OpenID Connect provider (Keycloak,
 Microsoft Entra ID, AD FS, ...). SSO is disabled by default and uses the PHP
-`curl` extension included above. Follow
-[`doc/setup/operator-sso-oidc.md`](../setup/operator-sso-oidc.md), serve the
-operators portal over HTTPS, and keep the local break-glass administrator.
+`curl` extension, which the `php-common` package installed above provides.
+Follow [`doc/setup/operator-sso-oidc.md`](../setup/operator-sso-oidc.md), serve
+the operators portal over HTTPS, and keep the local break-glass administrator.
 
 # Testing the Infrastructure
 

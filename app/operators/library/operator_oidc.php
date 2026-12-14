@@ -31,6 +31,7 @@ if (isset($_SERVER['PHP_SELF']) && strpos($_SERVER['PHP_SELF'], '/library/operat
 
 require_once __DIR__ . '/../../common/library/php-jwt/autoload.php';
 require_once __DIR__ . '/operator_auth.php';
+require_once __DIR__ . '/../include/management/operator_identity.php';
 
 use Firebase\JWT\BeforeValidException;
 use Firebase\JWT\ExpiredException;
@@ -461,8 +462,7 @@ final class OperatorOidcClient
             || !hash_equals($nonce, $claims['nonce'])) {
             throw new OperatorOidcException('oidc_nonce_mismatch');
         }
-        if (!isset($claims['sub']) || !is_string($claims['sub']) || $claims['sub'] === ''
-            || strlen($claims['sub']) > 255 || preg_match('/[\x00-\x1F\x7F]/', $claims['sub'])) {
+        if (!operator_oidc_subject_is_valid($claims['sub'] ?? null)) {
             throw new OperatorOidcException('oidc_subject_invalid');
         }
         return $claims;
@@ -707,10 +707,15 @@ final class OperatorOidcClient
         }
 
         $prompt = strtolower(trim((string) ($config['prompt'] ?? '')));
-        foreach (self::stringList($prompt, '/\s+/') as $value) {
+        $promptValues = self::stringList($prompt, '/\s+/');
+        foreach ($promptValues as $value) {
             if (!in_array($value, array('none', 'login', 'consent', 'select_account'), true)) {
                 throw new OperatorOidcException('oidc_configuration_invalid');
             }
+        }
+        // OIDC Core 3.1.2.1: "none" must not be combined with any other value.
+        if (count($promptValues) > 1 && in_array('none', $promptValues, true)) {
+            throw new OperatorOidcException('oidc_configuration_invalid');
         }
 
         $postLogout = is_string($config['post_logout_redirect_uri'] ?? null)
@@ -733,7 +738,7 @@ final class OperatorOidcClient
             'groups_claim' => $groupsClaim === '' ? 'groups' : $groupsClaim,
             'required_acr' => self::stringList($config['required_acr'] ?? array(), '/\s+/'),
             'required_amr' => self::stringList($config['required_amr'] ?? array(), '/[\s,]+/'),
-            'prompt' => implode(' ', self::stringList($prompt, '/\s+/')),
+            'prompt' => implode(' ', $promptValues),
             'timeout' => self::clampInteger($config['timeout'] ?? 5, 5,
                 self::TIMEOUT_MIN_SECONDS, self::TIMEOUT_MAX_SECONDS),
             'clock_skew' => self::clampInteger($config['clock_skew'] ?? 60, 60, 0, self::CLOCK_SKEW_MAX_SECONDS),

@@ -25,9 +25,14 @@ include('library/sessions.php');
 dalo_session_start();
 
 /* Optional OpenID Connect RP-initiated logout: also end the provider session.
- * The local session is destroyed either way. */
+ * It requires the logout form's POST token, so a cross-site link or redirect
+ * cannot sign the operator out of the identity provider. The local session is
+ * destroyed either way. */
 $logoutLocation = 'login.php';
-if (($_SESSION['operator_auth_source'] ?? null) === 'oidc'
+$logoutConfirmed = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
+    && dalo_check_logout_token($_POST['logout_token'] ?? null);
+if ($logoutConfirmed
+    && ($_SESSION['operator_auth_source'] ?? null) === 'oidc'
     && isset($_SESSION['operator_oidc_id_token']) && is_string($_SESSION['operator_oidc_id_token'])) {
     try {
         include_once('../common/includes/config_read.php');

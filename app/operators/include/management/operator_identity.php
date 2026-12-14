@@ -77,6 +77,27 @@ function operator_validate_external_id($externalId)
     return array('ok' => true, 'external_id' => $externalId);
 }
 
+/* An OpenID Connect subject accepted at login: at most 255 bytes and no
+ * control characters. OperatorOidcClient applies the same rule to the ID token
+ * sub claim, so an operator can only be bound to a subject that can sign in. */
+function operator_oidc_subject_is_valid($subject)
+{
+    return is_string($subject) && $subject !== '' && strlen($subject) <= 255
+        && !preg_match('/[\x00-\x1F\x7F]/', $subject);
+}
+
+function operator_validate_oidc_external_id($externalId)
+{
+    if ($externalId === null) {
+        return operator_identity_error('OpenID Connect operators require the provider subject (sub) as external ID');
+    }
+    if (!operator_oidc_subject_is_valid($externalId)) {
+        return operator_identity_error('the OpenID Connect subject (sub) must not exceed 255 bytes or contain control characters');
+    }
+
+    return array('ok' => true);
+}
+
 function operator_identity_state_matches($currentSource, $currentExternalId, $submittedSource, $submittedExternalId)
 {
     $currentSource = operator_normalize_auth_source($currentSource);
@@ -115,8 +136,11 @@ function operator_prepare_create_identity($authSource, $password, $externalId)
 
     // OpenID Connect operators are selected only by the provider's immutable
     // subject, so it must be bound by an administrator before the first login.
-    if ($authSource === 'oidc' && $validatedExternalId['external_id'] === null) {
-        return operator_identity_error('OpenID Connect operators require the provider subject (sub) as external ID');
+    if ($authSource === 'oidc') {
+        $validatedSubject = operator_validate_oidc_external_id($validatedExternalId['external_id']);
+        if (!$validatedSubject['ok']) {
+            return $validatedSubject;
+        }
     }
 
     $passwordHash = null;
@@ -157,8 +181,11 @@ function operator_prepare_update_identity($currentSource, $requestedSource, $pas
         return operator_identity_error('authentication source conversion requires confirmation');
     }
 
-    if ($requestedSource === 'oidc' && $validatedExternalId['external_id'] === null) {
-        return operator_identity_error('OpenID Connect operators require the provider subject (sub) as external ID');
+    if ($requestedSource === 'oidc') {
+        $validatedSubject = operator_validate_oidc_external_id($validatedExternalId['external_id']);
+        if (!$validatedSubject['ok']) {
+            return $validatedSubject;
+        }
     }
 
     if ($requestedSource !== 'local') {

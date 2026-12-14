@@ -60,8 +60,10 @@ A CLI check is useful, although Apache or PHP-FPM may load a different PHP
 configuration:
 
 ```bash
-php -m | grep -Ei '^(curl|openssl)$'
+for ext in curl openssl; do php -m | grep -qix "$ext" || echo "missing: $ext"; done
 ```
+
+The command prints nothing when both extensions are loaded.
 
 ## Registering daloRADIUS at the provider
 
@@ -105,7 +107,7 @@ Docker deployments use the corresponding environment variables.
 | `CONFIG_OPERATOR_AUTH_OIDC_GROUPS_CLAIM` | `DALORADIUS_OIDC_GROUPS_CLAIM` | `groups`; a claim name or a dotted path such as `realm_access.roles`. |
 | `CONFIG_OPERATOR_AUTH_OIDC_REQUIRED_ACR` | `DALORADIUS_OIDC_REQUIRED_ACR` | Optional; sent as `acr_values`, and the ID token `acr` must be one of them. |
 | `CONFIG_OPERATOR_AUTH_OIDC_REQUIRED_AMR` | `DALORADIUS_OIDC_REQUIRED_AMR` | Optional; the ID token `amr` must contain one of them, e.g. `mfa`. |
-| `CONFIG_OPERATOR_AUTH_OIDC_PROMPT` | `DALORADIUS_OIDC_PROMPT` | Optional: `login`, `select_account`, `consent`, or `none`. |
+| `CONFIG_OPERATOR_AUTH_OIDC_PROMPT` | `DALORADIUS_OIDC_PROMPT` | Optional: `login`, `select_account`, `consent`, or `none`; space-separated values are allowed, but `none` must be alone. |
 | `CONFIG_OPERATOR_AUTH_OIDC_TLS_VERIFY` | `DALORADIUS_OIDC_TLS_VERIFY` | `true`; validates the provider certificate. |
 | `CONFIG_OPERATOR_AUTH_OIDC_TLS_CA_FILE` | `DALORADIUS_OIDC_TLS_CA_FILE` | Optional CA file path visible to PHP, for a private CA. |
 | `CONFIG_OPERATOR_AUTH_OIDC_TIMEOUT` | `DALORADIUS_OIDC_TIMEOUT` | `5`; request timeout, clamped to 1–30 seconds. |
@@ -391,11 +393,13 @@ to the username and password form. It becomes the primary action when
 `CONFIG_OPERATOR_AUTH_DEFAULT` is `oidc` or when local and LDAP logins are
 disabled. The location selector applies to SSO as well.
 
-**Logout** always ends the daloRADIUS session. With
+**Log out** always ends the daloRADIUS session. With
 `CONFIG_OPERATOR_AUTH_OIDC_LOGOUT_AT_IDP` enabled, it also ends the provider
 session if the provider publishes an `end_session_endpoint`, then returns to
 `CONFIG_OPERATOR_AUTH_OIDC_POST_LOGOUT_REDIRECT_URI`, which must be registered
-at the provider.
+at the provider. Only the **Log out** button of the menu, which carries a
+session token, ends the provider session: opening `logout.php` directly, for
+example from another site, ends the daloRADIUS session only.
 
 ## Access logs
 
@@ -414,6 +418,10 @@ LogFormat "%h %l %u %t \"%m %U %H\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" d
 CustomLog ${APACHE_LOG_DIR}/daloradius/operators/access.log combined env=!dalo_oidc_callback
 CustomLog ${APACHE_LOG_DIR}/daloradius/operators/access.log dalo_combined_noquery env=dalo_oidc_callback
 ```
+
+This matches the Debian `combined` format. On AlmaLinux, whose `combined`
+format uses `%b`, replace `%O` with `%b` and use the log path from the
+AlmaLinux guide.
 
 A reverse proxy also logs the request line: with nginx, log `$uri` instead of
 `$request` for the callback; with HAProxy, capture `path` instead of the full

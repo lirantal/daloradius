@@ -10,4 +10,5 @@ fetches the JWK Set itself in `app/operators/library/operator_oidc.php`.
 Tests, CI, Composer, and documentation files are intentionally omitted.
 
 Used by the operator OpenID Connect provider to verify ID token signatures
-(RS256/RS384/RS512/ES256/ES384) and the `exp`, `nbf`, and `iat` claims.
+(RS256/RS384/RS512/ES256/ES384, and EdDSA when enabled in the configuration)
+and the `exp`, `nbf`, and `iat` claims.
