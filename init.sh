@@ -47,6 +47,31 @@ function normalize_ldap_timeout {
     printf '%s' "$value"
 }
 
+function normalize_clamped_integer {
+    local value="$1"
+    local min="$2"
+    local max="$3"
+    local name="$4"
+
+    case "$value" in
+        ''|*[!0-9]*)
+            echo "Invalid integer value for ${name}." >&2
+            return 1
+            ;;
+    esac
+    # Canonicalize leading zeros so PHP never reads the value as octal.
+    while [ "${#value}" -gt 1 ] && [ "${value:0:1}" = 0 ]; do
+        value="${value:1}"
+    done
+    if [ "${#value}" -gt 6 ] || [ "$value" -gt "$max" ]; then
+        value="$max"
+    fi
+    if [ "$value" -lt "$min" ]; then
+        value="$min"
+    fi
+    printf '%s' "$value"
+}
+
 PASSWORD_MIN_LENGTH=${PASSWORD_MIN_LENGTH:-}
 PASSWORD_MAX_LENGTH=${PASSWORD_MAX_LENGTH:-}
 DEFAULT_FREERADIUS_SERVER=${DEFAULT_FREERADIUS_SERVER:-radius}
@@ -72,6 +97,26 @@ LDAP_TIMEOUT=$(normalize_ldap_timeout "${DALORADIUS_LDAP_TIMEOUT:-5}")
 LDAP_ALLOWED_GROUPS_JSON=${DALORADIUS_LDAP_ALLOWED_GROUPS:-[]}
 LDAP_GROUP_ATTRIBUTE=${DALORADIUS_LDAP_GROUP_ATTRIBUTE:-memberOf}
 LDAP_GROUP_MATCHING_RULE=${DALORADIUS_LDAP_GROUP_MATCHING_RULE:-}
+OPERATOR_AUTH_OIDC_ENABLED=${DALORADIUS_OPERATOR_AUTH_OIDC_ENABLED:-false}
+OIDC_ISSUER=${DALORADIUS_OIDC_ISSUER:-}
+OIDC_CLIENT_ID=${DALORADIUS_OIDC_CLIENT_ID:-}
+OIDC_TOKEN_AUTH_METHOD=${DALORADIUS_OIDC_TOKEN_AUTH_METHOD:-client_secret_basic}
+OIDC_REDIRECT_URI=${DALORADIUS_OIDC_REDIRECT_URI:-}
+OIDC_SCOPES=${DALORADIUS_OIDC_SCOPES:-openid profile email}
+OIDC_ALLOWED_ALGS_JSON=${DALORADIUS_OIDC_ALLOWED_ALGS:-[\"RS256\",\"RS384\",\"RS512\",\"ES256\",\"ES384\"]}
+OIDC_ALLOWED_GROUPS_JSON=${DALORADIUS_OIDC_ALLOWED_GROUPS:-[]}
+OIDC_GROUPS_CLAIM=${DALORADIUS_OIDC_GROUPS_CLAIM:-groups}
+OIDC_REQUIRED_ACR_JSON=${DALORADIUS_OIDC_REQUIRED_ACR:-[]}
+OIDC_REQUIRED_AMR_JSON=${DALORADIUS_OIDC_REQUIRED_AMR:-[]}
+OIDC_PROMPT=${DALORADIUS_OIDC_PROMPT:-}
+OIDC_TLS_VERIFY=${DALORADIUS_OIDC_TLS_VERIFY:-true}
+OIDC_TLS_CA_FILE=${DALORADIUS_OIDC_TLS_CA_FILE:-}
+OIDC_TIMEOUT=$(normalize_clamped_integer "${DALORADIUS_OIDC_TIMEOUT:-5}" 1 30 CONFIG_OPERATOR_AUTH_OIDC_TIMEOUT)
+OIDC_CLOCK_SKEW=$(normalize_clamped_integer "${DALORADIUS_OIDC_CLOCK_SKEW:-60}" 0 300 CONFIG_OPERATOR_AUTH_OIDC_CLOCK_SKEW)
+OIDC_ALLOW_INSECURE_HTTP=${DALORADIUS_OIDC_ALLOW_INSECURE_HTTP:-false}
+OIDC_BUTTON_LABEL=${DALORADIUS_OIDC_BUTTON_LABEL:-}
+OIDC_LOGOUT_AT_IDP=${DALORADIUS_OIDC_LOGOUT_AT_IDP:-false}
+OIDC_POST_LOGOUT_REDIRECT_URI=${DALORADIUS_OIDC_POST_LOGOUT_REDIRECT_URI:-}
 
 MYSQL_DEFAULTS_FILE=""
 
@@ -151,6 +196,65 @@ function php_config_set_array {
     sed -i "s|\$configValues\['$key'\] = .*;|\$configValues['$key'] = $value;|" "$DALORADIUS_CONF_PATH"
 }
 
+function php_config_ensure {
+    local key="$1"
+    local default_literal="$2"
+
+    # Configuration files created by older releases lack newer keys, and the
+    # setters above only rewrite existing lines. Append the documented default.
+    if ! grep -q "^\$configValues\['$key'\] = " "$DALORADIUS_CONF_PATH"; then
+        printf "\$configValues['%s'] = %s;\n" "$key" "$default_literal" >> "$DALORADIUS_CONF_PATH"
+    fi
+}
+
+function apply_operator_oidc_config {
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_ENABLED" "false"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_ISSUER" "''"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_CLIENT_ID" "''"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_CLIENT_SECRET" "''"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_TOKEN_AUTH_METHOD" "'client_secret_basic'"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_REDIRECT_URI" "''"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_SCOPES" "'openid profile email'"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_ALLOWED_ALGS" "array('RS256', 'RS384', 'RS512', 'ES256', 'ES384')"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_ALLOWED_GROUPS" "array()"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_GROUPS_CLAIM" "'groups'"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_REQUIRED_ACR" "array()"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_REQUIRED_AMR" "array()"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_PROMPT" "''"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_TLS_VERIFY" "true"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_TLS_CA_FILE" "''"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_TIMEOUT" "5"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_CLOCK_SKEW" "60"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_ALLOW_INSECURE_HTTP" "false"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_BUTTON_LABEL" "''"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_LOGOUT_AT_IDP" "false"
+    php_config_ensure "CONFIG_OPERATOR_AUTH_OIDC_POST_LOGOUT_REDIRECT_URI" "''"
+
+    php_config_set_boolean "CONFIG_OPERATOR_AUTH_OIDC_ENABLED" "$OPERATOR_AUTH_OIDC_ENABLED"
+    [ -n "$OIDC_ISSUER" ] && php_config_set "CONFIG_OPERATOR_AUTH_OIDC_ISSUER" "$OIDC_ISSUER"
+    [ -n "$OIDC_CLIENT_ID" ] && php_config_set "CONFIG_OPERATOR_AUTH_OIDC_CLIENT_ID" "$OIDC_CLIENT_ID"
+    php_config_set "CONFIG_OPERATOR_AUTH_OIDC_TOKEN_AUTH_METHOD" "$OIDC_TOKEN_AUTH_METHOD"
+    [ -n "$OIDC_REDIRECT_URI" ] && php_config_set "CONFIG_OPERATOR_AUTH_OIDC_REDIRECT_URI" "$OIDC_REDIRECT_URI"
+    php_config_set "CONFIG_OPERATOR_AUTH_OIDC_SCOPES" "$OIDC_SCOPES"
+    php_config_set_array "CONFIG_OPERATOR_AUTH_OIDC_ALLOWED_ALGS" "$OIDC_ALLOWED_ALGS_JSON"
+    php_config_set_array "CONFIG_OPERATOR_AUTH_OIDC_ALLOWED_GROUPS" "$OIDC_ALLOWED_GROUPS_JSON"
+    php_config_set "CONFIG_OPERATOR_AUTH_OIDC_GROUPS_CLAIM" "$OIDC_GROUPS_CLAIM"
+    php_config_set_array "CONFIG_OPERATOR_AUTH_OIDC_REQUIRED_ACR" "$OIDC_REQUIRED_ACR_JSON"
+    php_config_set_array "CONFIG_OPERATOR_AUTH_OIDC_REQUIRED_AMR" "$OIDC_REQUIRED_AMR_JSON"
+    php_config_set "CONFIG_OPERATOR_AUTH_OIDC_PROMPT" "$OIDC_PROMPT"
+    php_config_set_boolean "CONFIG_OPERATOR_AUTH_OIDC_TLS_VERIFY" "$OIDC_TLS_VERIFY"
+    [ -n "$OIDC_TLS_CA_FILE" ] && php_config_set "CONFIG_OPERATOR_AUTH_OIDC_TLS_CA_FILE" "$OIDC_TLS_CA_FILE"
+    php_config_set_integer "CONFIG_OPERATOR_AUTH_OIDC_TIMEOUT" "$OIDC_TIMEOUT"
+    php_config_set_integer "CONFIG_OPERATOR_AUTH_OIDC_CLOCK_SKEW" "$OIDC_CLOCK_SKEW"
+    php_config_set_boolean "CONFIG_OPERATOR_AUTH_OIDC_ALLOW_INSECURE_HTTP" "$OIDC_ALLOW_INSECURE_HTTP"
+    php_config_set "CONFIG_OPERATOR_AUTH_OIDC_BUTTON_LABEL" "$OIDC_BUTTON_LABEL"
+    php_config_set_boolean "CONFIG_OPERATOR_AUTH_OIDC_LOGOUT_AT_IDP" "$OIDC_LOGOUT_AT_IDP"
+    [ -n "$OIDC_POST_LOGOUT_REDIRECT_URI" ] && php_config_set "CONFIG_OPERATOR_AUTH_OIDC_POST_LOGOUT_REDIRECT_URI" "$OIDC_POST_LOGOUT_REDIRECT_URI"
+    # The client secret is read from DALORADIUS_OIDC_CLIENT_SECRET at runtime
+    # and is intentionally never written to daloradius.conf.php.
+    return 0
+}
+
 function init_daloradius {
 
     if ! test -f "$DALORADIUS_CONF_PATH" || ! test -s "$DALORADIUS_CONF_PATH"; then
@@ -191,6 +295,7 @@ function init_daloradius {
     php_config_set_array "CONFIG_OPERATOR_AUTH_LDAP_ALLOWED_GROUPS" "$LDAP_ALLOWED_GROUPS_JSON"
     php_config_set "CONFIG_OPERATOR_AUTH_LDAP_GROUP_ATTRIBUTE" "$LDAP_GROUP_ATTRIBUTE"
     php_config_set "CONFIG_OPERATOR_AUTH_LDAP_GROUP_MATCHING_RULE" "$LDAP_GROUP_MATCHING_RULE"
+    apply_operator_oidc_config
 
     php_config_set "CONFIG_LOG_FILE" "/var/www/daloradius/var/log/daloradius.log"
 
@@ -223,6 +328,7 @@ function refresh_operator_auth_config {
     php_config_set_array "CONFIG_OPERATOR_AUTH_LDAP_ALLOWED_GROUPS" "$LDAP_ALLOWED_GROUPS_JSON"
     php_config_set "CONFIG_OPERATOR_AUTH_LDAP_GROUP_ATTRIBUTE" "$LDAP_GROUP_ATTRIBUTE"
     [ -n "$LDAP_GROUP_MATCHING_RULE" ] && php_config_set "CONFIG_OPERATOR_AUTH_LDAP_GROUP_MATCHING_RULE" "$LDAP_GROUP_MATCHING_RULE"
+    apply_operator_oidc_config
     chown www-data:www-data "$DALORADIUS_CONF_PATH"
     chmod 0600 "$DALORADIUS_CONF_PATH"
 }

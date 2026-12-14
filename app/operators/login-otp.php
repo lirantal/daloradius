@@ -12,7 +12,8 @@ function dalo_operator_auth_otp_prepare_session(array &$session)
 
 function dalo_operator_auth_otp_identity_matches($authSource, array $row, array $session)
 {
-    if ($authSource !== 'ldap') {
+    // LDAP and OpenID Connect MFA stay bound to the identity proven before the OTP prompt.
+    if ($authSource === 'local') {
         return true;
     }
     return array_key_exists('operator_2fa_external_id', $session)
@@ -111,8 +112,8 @@ dalo_operator_auth_otp_prepare_session($_SESSION);
 
 if (empty($_SESSION['operator_2fa_pending']) || empty($_SESSION['operator_2fa_id'])
     || empty($_SESSION['operator_2fa_user']) || empty($_SESSION['operator_2fa_auth_source'])
-    || !in_array($_SESSION['operator_2fa_auth_source'], array('local', 'ldap'), true)
-    || ($_SESSION['operator_2fa_auth_source'] === 'ldap'
+    || !in_array($_SESSION['operator_2fa_auth_source'], array('local', 'ldap', 'oidc'), true)
+    || ($_SESSION['operator_2fa_auth_source'] !== 'local'
         && (!array_key_exists('operator_2fa_external_id', $_SESSION)
             || !is_string($_SESSION['operator_2fa_external_id'])
             || $_SESSION['operator_2fa_external_id'] === ''))) {

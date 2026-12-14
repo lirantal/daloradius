@@ -11,7 +11,7 @@ daloRADIUS is a PHP web UI for FreeRADIUS. It has no framework, no Composer root
 - `app/operators/`: operators (admin) web root. Each page is a top-level `*.php` file; shared logic lives in `library/` and `include/`; translations live in `lang/` (`en.php` is the fallback).
 - `app/users/`: end-user portal web root.
 - `app/common/includes/`: shared config, PDO connection, validation, layout. `daloradius.conf.php` is generated from `daloradius.conf.php.sample` and is gitignored.
-- `app/common/library/`: vendored third-party PHP (dompdf, htmlpurifier, phpmailer, php-svg-qrcode, totp-php). Do not edit or lint it as first-party code.
+- `app/common/library/`: vendored third-party PHP (dompdf, htmlpurifier, php-jwt, phpmailer, php-svg-qrcode, totp-php). Do not edit or lint it as first-party code.
 - `app/common/static/`: shared JS, CSS, and images. The minified Bootstrap and Chart.js bundles (`*.min.*` and their source maps) and `css/icons/` are vendored; the other JS and CSS files (e.g. `request.js`, `dynamic_attributes.js`, `daloradius-responsive.css`) are first-party.
 - `contrib/db/`: base schemas (`fr3-mariadb-freeradius.sql`, `mariadb-daloradius.sql`, dictionaries) and `migrations/` for upgrades.
 - `init.sh`, `Dockerfile`, `docker-compose.yml`: Docker image and runtime upgrade logic. `setup/install.sh`: bare-metal Debian installer.
@@ -33,6 +33,7 @@ There is no automated test suite or CI in this repository. Verify by:
 - Linting changed PHP: `php -l <file>`, or all first-party code with `find app -name '*.php' -not -path 'app/common/library/*' -print0 | xargs -0 -n1 -P8 sh -c 'php -l "$0" >/dev/null || exit 1'` (prints only errors; exits non-zero if any file fails).
 - Exercising the affected page against the local MariaDB, signed in as an operator. State-changing requests require the `csrf_token` from the form.
 - Checking the PHP server output for warnings and fatals.
+- For operator authentication changes, running `php contrib/tests/operator-sso-oidc-test.php` (no services needed) and, with Docker, `contrib/tests/operator-sso-oidc-e2e/run.sh` (daloRADIUS + MariaDB + Keycloak).
 
 ## Conventions
 

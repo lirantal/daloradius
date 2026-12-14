@@ -11,6 +11,7 @@ function operator_auth_source_options()
     return array(
         'local' => 'Local',
         'ldap' => 'LDAP',
+        'oidc' => 'OpenID Connect (SSO)',
     );
 }
 
@@ -39,7 +40,8 @@ function operator_auth_source_label($source)
     }
 
     if (function_exists('t')) {
-        return t('all', $source === 'ldap' ? 'LDAP' : 'Local');
+        $keys = array('local' => 'Local', 'ldap' => 'LDAP', 'oidc' => 'OpenIDConnect');
+        return t('all', $keys[$source]);
     }
 
     return operator_auth_source_options()[$source];
@@ -111,6 +113,12 @@ function operator_prepare_create_identity($authSource, $password, $externalId)
         return $validatedExternalId;
     }
 
+    // OpenID Connect operators are selected only by the provider's immutable
+    // subject, so it must be bound by an administrator before the first login.
+    if ($authSource === 'oidc' && $validatedExternalId['external_id'] === null) {
+        return operator_identity_error('OpenID Connect operators require the provider subject (sub) as external ID');
+    }
+
     $passwordHash = null;
     if ($authSource === 'local') {
         if (!is_string($password) || trim($password) === '') {
@@ -125,7 +133,7 @@ function operator_prepare_create_identity($authSource, $password, $externalId)
     return array(
         'ok' => true,
         'auth_source' => $authSource,
-        'external_id' => $authSource === 'ldap' ? $validatedExternalId['external_id'] : null,
+        'external_id' => $authSource !== 'local' ? $validatedExternalId['external_id'] : null,
         'password_hash' => $passwordHash,
     );
 }
@@ -149,12 +157,16 @@ function operator_prepare_update_identity($currentSource, $requestedSource, $pas
         return operator_identity_error('authentication source conversion requires confirmation');
     }
 
-    if ($requestedSource === 'ldap') {
-        // LDAP accounts never retain a local password, including on a
-        // same-source edit where a forged password field was submitted.
+    if ($requestedSource === 'oidc' && $validatedExternalId['external_id'] === null) {
+        return operator_identity_error('OpenID Connect operators require the provider subject (sub) as external ID');
+    }
+
+    if ($requestedSource !== 'local') {
+        // LDAP and OpenID Connect accounts never retain a local password,
+        // including on a same-source edit where a forged password field was submitted.
         return array(
             'ok' => true,
-            'auth_source' => 'ldap',
+            'auth_source' => $requestedSource,
             'external_id' => $validatedExternalId['external_id'],
             'password_mode' => 'clear',
         );
@@ -162,7 +174,9 @@ function operator_prepare_update_identity($currentSource, $requestedSource, $pas
 
     if (!is_string($password) || trim($password) === '') {
         if ($sourceChanged) {
-            return operator_identity_error('LDAP to Local conversion requires a new password');
+            return operator_identity_error($currentSource === 'oidc'
+                ? 'OpenID Connect to Local conversion requires a new password'
+                : 'LDAP to Local conversion requires a new password');
         }
 
         return array(

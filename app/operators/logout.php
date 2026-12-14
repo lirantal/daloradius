@@ -23,7 +23,29 @@
 
 include('library/sessions.php');
 dalo_session_start();
+
+/* Optional OpenID Connect RP-initiated logout: also end the provider session.
+ * The local session is destroyed either way. */
+$logoutLocation = 'login.php';
+if (($_SESSION['operator_auth_source'] ?? null) === 'oidc'
+    && isset($_SESSION['operator_oidc_id_token']) && is_string($_SESSION['operator_oidc_id_token'])) {
+    try {
+        include_once('../common/includes/config_read.php');
+        include_once('library/operator_login.php');
+        if (dalo_operator_auth_enabled($configValues, 'oidc')
+            && dalo_operator_config_boolean($configValues, 'CONFIG_OPERATOR_AUTH_OIDC_LOGOUT_AT_IDP', false)) {
+            include_once('library/operator_oidc.php');
+            $client = new OperatorOidcClient(dalo_operator_oidc_provider_config($configValues));
+            $logoutLocation = $client->buildLogoutUrl($_SESSION['operator_oidc_id_token']) ?: 'login.php';
+        }
+    } catch (Throwable $exception) {
+        error_log('Operator OIDC logout failure: ' . ($exception instanceof OperatorOidcException
+            ? $exception->getMessage() : get_class($exception)));
+        $logoutLocation = 'login.php';
+    }
+}
+
 dalo_session_destroy();
-header('Location: login.php');
+header('Location: ' . $logoutLocation);
 
 ?>

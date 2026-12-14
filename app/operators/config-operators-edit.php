@@ -156,7 +156,7 @@
                                         "type" => $hiddenPassword,
                                         "value" => "",
                                         "random" => true,
-                                        "disabled" => $operator_auth_source === 'ldap',
+                                        "disabled" => $operator_auth_source !== 'local',
                                         "required" => false
                                      );
 
@@ -266,9 +266,9 @@
 function operatorAuthSourceChanged(select) {
     var password = document.getElementById('operator_password');
     if (!password) { return; }
-    var isLdap = select && select.value === 'ldap';
-    password.disabled = isLdap;
-    if (isLdap) { password.value = ''; }
+    var isExternal = select && select.value !== 'local';
+    password.disabled = isExternal;
+    if (isExternal) { password.value = ''; }
 }
 document.addEventListener('DOMContentLoaded', function () {
     operatorAuthSourceChanged(document.getElementById('auth_source'));

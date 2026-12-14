@@ -361,6 +361,14 @@ local by default. To configure LDAP safely, follow
 operator until LDAP login, group authorization, and recovery have been
 verified.
 
+# Operator single sign-on (OpenID Connect)
+
+Operators can also sign in through an OpenID Connect provider (Keycloak,
+Microsoft Entra ID, AD FS, ...). SSO is disabled by default and uses the PHP
+`curl` extension included above. Follow
+[`doc/setup/operator-sso-oidc.md`](../setup/operator-sso-oidc.md), serve the
+operators portal over HTTPS, and keep the local break-glass administrator.
+
 # Testing the Infrastructure
 
 To ensure proper functionality of daloRADIUS, follow these steps to access the RADIUS Management and User Portal applications:

@@ -45,7 +45,7 @@ $input_descriptors1[] = array(
                                'selected_value' => $operator_auth_source,
                                'onchange' => 'operatorAuthSourceChanged(this)',
                              );
-$input_descriptors1[] = array( 'name' => 'external_id', 'caption' => 'External ID (optional)', 'type' => 'text',
+$input_descriptors1[] = array( 'name' => 'external_id', 'caption' => 'External ID (LDAP: optional; OpenID Connect: required sub claim)', 'type' => 'text',
                                'value' => $operator_external_id,
                              );
 if (isset($current_auth_source)) {

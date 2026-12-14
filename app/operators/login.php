@@ -26,17 +26,26 @@ function dalo_operator_login_auth_settings(array $config)
         || !in_array(strtolower(trim((string) $config['CONFIG_OPERATOR_AUTH_LOCAL_ENABLED'])), array('', '0', 'false', 'no', 'off'), true);
     $ldapEnabled = array_key_exists('CONFIG_OPERATOR_AUTH_LDAP_ENABLED', $config)
         && !in_array(strtolower(trim((string) $config['CONFIG_OPERATOR_AUTH_LDAP_ENABLED'])), array('', '0', 'false', 'no', 'off'), true);
+    $oidcEnabled = array_key_exists('CONFIG_OPERATOR_AUTH_OIDC_ENABLED', $config)
+        && !in_array(strtolower(trim((string) $config['CONFIG_OPERATOR_AUTH_OIDC_ENABLED'])), array('', '0', 'false', 'no', 'off'), true);
     $default = strtolower(trim((string) ($config['CONFIG_OPERATOR_AUTH_DEFAULT'] ?? 'local')));
-    if (!in_array($default, array('local', 'ldap'), true)
+    if (!in_array($default, array('local', 'ldap', 'oidc'), true)
         || ($default === 'local' && !$localEnabled)
-        || ($default === 'ldap' && !$ldapEnabled)) {
-        $default = $localEnabled ? 'local' : ($ldapEnabled ? 'ldap' : '');
+        || ($default === 'ldap' && !$ldapEnabled)
+        || ($default === 'oidc' && !$oidcEnabled)) {
+        $default = $localEnabled ? 'local' : ($ldapEnabled ? 'ldap' : ($oidcEnabled ? 'oidc' : ''));
     }
+    // The password form's provider list only offers password-based providers.
+    $passwordDefault = in_array($default, array('local', 'ldap'), true)
+        ? $default : ($localEnabled ? 'local' : ($ldapEnabled ? 'ldap' : ''));
     return array(
         'local_enabled' => $localEnabled,
         'ldap_enabled' => $ldapEnabled,
+        'oidc_enabled' => $oidcEnabled,
+        'password_enabled' => $localEnabled || $ldapEnabled,
         'show_source' => $localEnabled && $ldapEnabled,
         'default_source' => $default,
+        'password_default_source' => $passwordDefault,
     );
 }
 
@@ -47,7 +56,19 @@ $authSettings = dalo_operator_login_auth_settings($configValues);
 $localAuthEnabled = $authSettings['local_enabled'];
 $ldapAuthEnabled = $authSettings['ldap_enabled'];
 $showAuthSource = $authSettings['show_source'];
-$configuredAuthSource = $authSettings['default_source'];
+$configuredAuthSource = $authSettings['password_default_source'];
+$oidcAuthEnabled = $authSettings['oidc_enabled'];
+$passwordAuthEnabled = $authSettings['password_enabled'];
+$oidcIsPrimary = $oidcAuthEnabled && ($authSettings['default_source'] === 'oidc' || !$passwordAuthEnabled);
+$oidcButtonLabel = (isset($configValues['CONFIG_OPERATOR_AUTH_OIDC_BUTTON_LABEL'])
+                    && is_string($configValues['CONFIG_OPERATOR_AUTH_OIDC_BUTTON_LABEL'])
+                    && trim($configValues['CONFIG_OPERATOR_AUTH_OIDC_BUTTON_LABEL']) !== '')
+                 ? trim($configValues['CONFIG_OPERATOR_AUTH_OIDC_BUTTON_LABEL'])
+                 : t('text','LoginSSO');
+$oidcUnlinkedSubject = (isset($_SESSION['operator_oidc_unlinked_subject'])
+                        && is_string($_SESSION['operator_oidc_unlinked_subject']))
+                     ? $_SESSION['operator_oidc_unlinked_subject'] : null;
+unset($_SESSION['operator_oidc_unlinked_subject']);
 
 $dir = (strtolower($langCode) === 'ar') ? "rtl" : "ltr";
 ?>
@@ -81,6 +102,14 @@ body { display: flex; align-items: center; padding-top: 40px; padding-bottom: 40
     <img class="mb-4" src="static/images/daloradius_small.png" alt="daloRADIUS" width="135" height="41">
     <h1 class="h3 mb-3 fw-normal"><?= t('text','LoginRequired') ?></h1>
 
+<?php if ($oidcUnlinkedSubject !== null): ?>
+    <div class="alert alert-warning" role="alert">
+        <?= htmlspecialchars(t('messages','oidcnotlinked'), ENT_QUOTES, 'UTF-8') ?>
+        <code class="d-block mt-2 user-select-all text-break"><?= htmlspecialchars($oidcUnlinkedSubject, ENT_QUOTES, 'UTF-8') ?></code>
+    </div>
+<?php endif; ?>
+
+<?php if ($passwordAuthEnabled): ?>
     <div class="form-floating">
     <input type="text" class="form-control" id="operator_user" name="operator_user" placeholder="<?= t('all','Username') ?>" required>
     <label for="operator_user"><?= t('all','Username') ?></label>
@@ -90,6 +119,7 @@ body { display: flex; align-items: center; padding-top: 40px; padding-bottom: 40
     <input type="password" class="form-control" id="operator_pass" name="operator_pass" placeholder="<?= t('all','Password') ?>" required>
     <label for="operator_pass"><?= t('all','Password') ?></label>
     </div>
+<?php endif; ?>
 
 <?php if ($showAuthSource): ?>
     <div class="form-floating">
@@ -119,7 +149,16 @@ body { display: flex; align-items: center; padding-top: 40px; padding-bottom: 40
         <label for="location"><?= t('all','Location') ?></label>
     </div>
 
-    <button class="w-100 btn btn-lg btn-primary" type="submit"><?= t('text','LoginPlease') ?></button>
+<?php if ($passwordAuthEnabled): ?>
+    <button class="w-100 btn btn-lg <?= $oidcIsPrimary ? 'btn-outline-primary' : 'btn-primary' ?>" type="submit"><?= t('text','LoginPlease') ?></button>
+<?php endif; ?>
+<?php if ($oidcAuthEnabled): ?>
+<?php if ($passwordAuthEnabled): ?>
+    <div class="my-2 text-muted text-center"><?= t('text','LoginOr') ?></div>
+<?php endif; ?>
+    <button class="w-100 btn btn-lg <?= $oidcIsPrimary ? 'btn-primary' : 'btn-outline-primary' ?>" type="submit"
+            formaction="sso-start.php" formnovalidate><?= htmlspecialchars($oidcButtonLabel, ENT_QUOTES, 'UTF-8') ?></button>
+<?php endif; ?>
     <small class="my-2 text-muted text-center d-block"><?= t('all','daloRADIUS') ?></small>
     <input name="csrf_token" type="hidden" value="<?= dalo_csrf_token() ?>">
     </form>
