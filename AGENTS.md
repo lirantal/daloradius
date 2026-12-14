@@ -33,7 +33,6 @@ There is no automated test suite or CI in this repository. Verify by:
 - Linting changed PHP: `php -l <file>`, or all first-party code with `find app -name '*.php' -not -path 'app/common/library/*' -print0 | xargs -0 -n1 -P8 sh -c 'php -l "$0" >/dev/null || exit 1'` (prints only errors; exits non-zero if any file fails).
 - Exercising the affected page against the local MariaDB, signed in as an operator. State-changing requests require the `csrf_token` from the form.
 - Checking the PHP server output for warnings and fatals.
-- For operator authentication changes, running `php contrib/tests/operator-sso-oidc-test.php` and `contrib/tests/operator-sso-oidc-init-test.sh` (no services needed) and, with Docker, `contrib/tests/operator-sso-oidc-e2e/run.sh` (daloRADIUS + MariaDB + Keycloak).
 
 ## Conventions
 
