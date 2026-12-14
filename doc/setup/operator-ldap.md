@@ -7,6 +7,9 @@ LDAP authentication is optional and disabled by default. Local and LDAP
 operators can coexist, and daloRADIUS never falls back automatically from one
 provider to the other.
 
+For single sign-on through an OpenID Connect provider, see
+[`operator-sso-oidc.md`](operator-sso-oidc.md).
+
 An LDAP operator still has a local daloRADIUS record for:
 
 - ACLs and locations;

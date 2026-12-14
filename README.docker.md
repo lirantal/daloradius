@@ -86,6 +86,13 @@ StartTLS, private CA mounts, Active Directory and OpenLDAP examples, operator
 provisioning, and rollout guidance, is documented in
 [`doc/setup/operator-ldap.md`](doc/setup/operator-ldap.md#docker-compose).
 
+## Operator single sign-on (OpenID Connect)
+
+Operator SSO through Keycloak, Microsoft Entra ID, AD FS, or another OpenID
+Connect provider, including all `DALORADIUS_OIDC_*` environment variables,
+identity binding, MFA recommendations, and troubleshooting, is documented in
+[`doc/setup/operator-sso-oidc.md`](doc/setup/operator-sso-oidc.md#docker-compose).
+
 ## Database migrations for upgrades
 
 For current releases, use the [upgrade guide](doc/setup/upgrade.md). It covers

@@ -80,6 +80,7 @@
 - [#775](https://github.com/lirantal/daloradius/pull/775) - Adds hashed Users Portal passwords.
 - [#776](https://github.com/lirantal/daloradius/pull/776) - Adds open-session maintenance.
 - [#783](https://github.com/lirantal/daloradius/pull/783) - Adds optional LDAP operator authentication alongside local accounts and TOTP MFA.
+- Adds optional OpenID Connect single sign-on for operators ([guide](doc/setup/operator-sso-oidc.md)).
 
 ## release 2.3 - 22 May 2026
 

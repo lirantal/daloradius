@@ -11,7 +11,7 @@ daloRADIUS is a PHP web UI for FreeRADIUS. It has no framework, no Composer root
 - `app/operators/`: operators (admin) web root. Each page is a top-level `*.php` file; shared logic lives in `library/` and `include/`; translations live in `lang/` (`en.php` is the fallback).
 - `app/users/`: end-user portal web root.
 - `app/common/includes/`: shared config, PDO connection, validation, layout. `daloradius.conf.php` is generated from `daloradius.conf.php.sample` and is gitignored.
-- `app/common/library/`: vendored third-party PHP (dompdf, htmlpurifier, phpmailer, php-svg-qrcode, totp-php). Do not edit or lint it as first-party code.
+- `app/common/library/`: vendored third-party PHP (dompdf, htmlpurifier, php-jwt, phpmailer, php-svg-qrcode, totp-php). Do not edit or lint it as first-party code.
 - `app/common/static/`: shared JS, CSS, and images. The minified Bootstrap and Chart.js bundles (`*.min.*` and their source maps) and `css/icons/` are vendored; the other JS and CSS files (e.g. `request.js`, `dynamic_attributes.js`, `daloradius-responsive.css`) are first-party.
 - `contrib/db/`: base schemas (`fr3-mariadb-freeradius.sql`, `mariadb-daloradius.sql`, dictionaries) and `migrations/` for upgrades.
 - `init.sh`, `Dockerfile`, `docker-compose.yml`: Docker image and runtime upgrade logic. `setup/install.sh`: bare-metal Debian installer.

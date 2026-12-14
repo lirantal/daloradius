@@ -11,38 +11,11 @@ include_once implode(DIRECTORY_SEPARATOR, [ __DIR__, '..', 'common', 'includes',
 include implode(DIRECTORY_SEPARATOR, [ $configValues['OPERATORS_LIBRARY'], 'sessions.php' ]);
 include implode(DIRECTORY_SEPARATOR, [ $configValues['OPERATORS_LIBRARY'], 'totp.php' ]);
 include_once implode(DIRECTORY_SEPARATOR, [ $configValues['OPERATORS_LIBRARY'], 'operator_auth.php' ]);
+include_once implode(DIRECTORY_SEPARATOR, [ $configValues['OPERATORS_LIBRARY'], 'operator_login.php' ]);
 
-function dalo_operator_config_boolean(array $config, $key, $default = false)
-{
-    if (!array_key_exists($key, $config)) {
-        return (bool) $default;
-    }
-    $value = $config[$key];
-    if (is_string($value)) {
-        return !in_array(strtolower(trim($value)), array('', '0', 'false', 'no', 'off'), true);
-    }
-    return (bool) $value;
-}
-
-function dalo_operator_auth_enabled(array $config, $source)
-{
-    if ($source === 'local') {
-        return dalo_operator_config_boolean($config, 'CONFIG_OPERATOR_AUTH_LOCAL_ENABLED', true);
-    }
-    if ($source === 'ldap') {
-        return dalo_operator_config_boolean($config, 'CONFIG_OPERATOR_AUTH_LDAP_ENABLED', false);
-    }
-    return false;
-}
-
-function dalo_operator_auth_row_source(array $row)
-{
-    return array_key_exists('auth_source', $row) && is_string($row['auth_source'])
-        ? $row['auth_source'] : 'local';
-}
-
-/* A missing source is backward-compatible only when one provider is enabled.
- * With both providers enabled the browser must submit its explicit choice. */
+/* A missing source is backward-compatible only when one password provider is
+ * enabled. With both enabled the browser must submit its explicit choice.
+ * OpenID Connect never authenticates here: it uses sso-start.php instead. */
 function dalo_operator_auth_select_source(array $config, array $post)
 {
     $local = dalo_operator_auth_enabled($config, 'local');
@@ -99,34 +72,10 @@ function dalo_operator_ldap_provider_config(array $config)
     return $providerConfig;
 }
 
-function dalo_operator_auth_safe_reason($reason)
-{
-    $reason = preg_replace('/[^A-Za-z0-9_.-]/', '_', (string) $reason);
-    return substr($reason === '' ? 'unknown' : $reason, 0, 80);
-}
-
 /* Link an LDAP identity without allowing a concurrent different identity to
  * take over the operator row. A zero-row conditional update is resolved by a
  * fresh read, so a concurrent link of the same identity is accepted while a
  * different identity fails closed. */
-function dalo_operator_auth_table(array $config)
-{
-    $name = $config['CONFIG_DB_TBL_DALOOPERATORS'] ?? null;
-    if (!is_string($name) || !preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/D', $name)) {
-        throw new InvalidArgumentException('Invalid operator table');
-    }
-    return '`' . $name . '`';
-}
-
-function dalo_operator_auth_innodb(PDO $pdo, $table)
-{
-    $check = $pdo->prepare('SELECT ENGINE FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=?');
-    $check->execute(array(trim($table, '`')));
-    if (strcasecmp((string) $check->fetchColumn(), 'InnoDB') !== 0) {
-        throw new RuntimeException('Operator authentication requires a transactional table');
-    }
-}
-
 function dalo_operator_ldap_link_external_id(PDO $pdo, $operatorsTable, $operatorId, $externalId)
 {
     // A successful concurrent link of the same identity is harmless, while a
@@ -158,79 +107,6 @@ function dalo_operator_auth_rehash(PDO $pdo, $table, array $row, $username, $new
     return $update->rowCount() === 1;
 }
 
-/** Recheck the authenticated identity under lock before opening a session. */
-function dalo_operator_auth_finalize(PDO $pdo, $table, array $row, $source, $externalId)
-{
-    if (!$pdo->beginTransaction()) {
-        return false;
-    }
-    try {
-        $select = $pdo->prepare("SELECT * FROM $table WHERE id=? AND username=? FOR UPDATE");
-        if (!$select->execute(array((int) $row['id'], $row['username']))) {
-            throw new RuntimeException('Operator identity lookup failed');
-        }
-        $locked = $select->fetchAll(PDO::FETCH_ASSOC);
-        if (count($locked) !== 1 || !hash_equals($source, dalo_operator_auth_row_source($locked[0]))) {
-            $pdo->rollBack();
-            return false;
-        }
-        $current = $locked[0];
-        if ($source === 'local') {
-            $valid = isset($current['password'], $row['password'])
-                && hash_equals((string) $row['password'], (string) $current['password']);
-        } else {
-            $valid = dalo_operator_auth_external_id_matches($current['external_id'] ?? null, $externalId);
-        }
-        if (!$valid) {
-            $pdo->rollBack();
-            return false;
-        }
-        $mfa = !empty($current['totp_enabled']) && !empty($current['totp_secret']);
-        if (!$mfa) {
-            $update = $pdo->prepare("UPDATE $table SET lastlogin=? WHERE id=? AND username=?");
-            if (!$update->execute(array(date('Y-m-d H:i:s'), (int) $row['id'], $row['username']))) {
-                throw new RuntimeException('Operator login timestamp update failed');
-            }
-            // A repeated login in the same second can affect zero changed rows.
-            // The locked identity above proves existence; execute must succeed.
-        }
-        if (!$pdo->commit()) {
-            throw new RuntimeException('Operator authentication commit failed');
-        }
-        return array('mfa' => $mfa);
-    } catch (Throwable $exception) {
-        if ($pdo->inTransaction()) {
-            $pdo->rollBack();
-        }
-        throw $exception;
-    }
-}
-
-function dalo_operator_auth_set_pending(array &$session, $operatorId, $operatorUser, $source, $externalId = null)
-{
-    $session['operator_2fa_pending'] = true;
-    $session['operator_2fa_id'] = (int) $operatorId;
-    $session['operator_2fa_user'] = (string) $operatorUser;
-    $session['operator_2fa_auth_source'] = (string) $source;
-    $session['operator_2fa_attempts'] = 0;
-    if ($source === 'ldap') {
-        $session['operator_2fa_external_id'] = (string) $externalId;
-    } else {
-        unset($session['operator_2fa_external_id']);
-    }
-    unset($session['operator_pass'], $session['operator_password'], $session['operator_2fa_password']);
-}
-
-function dalo_operator_auth_set_authenticated(array &$session, $operatorId, $operatorUser, $source)
-{
-    $session['daloradius_logged_in'] = true;
-    $session['operator_user'] = (string) $operatorUser;
-    $session['operator_id'] = (int) $operatorId;
-    $session['operator_auth_source'] = (string) $source;
-    unset($session['operator_2fa_external_id']);
-    unset($session['operator_pass'], $session['operator_password'], $session['operator_2fa_password']);
-}
-
 /* Tests can load these pure helpers without executing the request handler. */
 if (defined('DALORADIUS_OPERATOR_LOGIN_TEST_ONLY')) {
     return;
@@ -239,23 +115,10 @@ if (defined('DALORADIUS_OPERATOR_LOGIN_TEST_ONLY')) {
 require_once implode(DIRECTORY_SEPARATOR, [ __DIR__, '..', 'common', 'includes', 'pdo_connection.php' ]);
 dalo_session_start();
 
-unset(
-    $_SESSION['operator_2fa_pending'],
-    $_SESSION['operator_2fa_id'],
-    $_SESSION['operator_2fa_user'],
-    $_SESSION['operator_2fa_auth_source'],
-    $_SESSION['operator_2fa_external_id'],
-    $_SESSION['operator_2fa_attempts'],
-    $_SESSION['operator_auth_source'],
-    $_SESSION['location_name']
-);
-$_SESSION['daloradius_logged_in'] = false;
+dalo_operator_auth_reset_login_state($_SESSION);
 
-$locationName = isset($_POST['location']) && is_string($_POST['location']) ? $_POST['location'] : 'default';
-if (!isset($configValues['CONFIG_LOCATIONS']) || !is_array($configValues['CONFIG_LOCATIONS'])
-    || !$configValues['CONFIG_LOCATIONS'] || !array_key_exists($locationName, $configValues['CONFIG_LOCATIONS'])) {
-    $locationName = 'default';
-}
+$locationName = dalo_operator_auth_location($configValues,
+    isset($_POST['location']) && is_string($_POST['location']) ? $_POST['location'] : 'default');
 
 $authenticationFailure = 'invalid_credentials';
 $authenticated = false;

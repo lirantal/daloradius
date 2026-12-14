@@ -184,6 +184,7 @@ $l['all']['AuthenticationProvider'] = "Authentication provider";
 $l['all']['LocalDatabase'] = "Local database";
 $l['all']['Local'] = "Local";
 $l['all']['LDAP'] = "LDAP";
+$l['all']['OpenIDConnect'] = "OpenID Connect (SSO)";
 $l['all']['Linked'] = "Linked";
 $l['all']['NotLinked'] = "Not linked";
 $l['all']['Unknown'] = "Unknown";
@@ -451,6 +452,8 @@ $l['all']['NotAvailable'] = '<abbr title="not available">(n/a)</abbr>';
 
 $l['text']['LoginRequired'] = "Login Required";
 $l['text']['LoginPlease'] = "Login Please";
+$l['text']['LoginSSO'] = "Sign in with SSO";
+$l['text']['LoginOr'] = "or";
 
 /* **********************************************************************************
  * Tooltips and form-field hints
@@ -1116,6 +1119,7 @@ $l['messages']['gismain1'] = "Successfully updated GoogleMaps API Registration c
 $l['messages']['gismain2'] = "error: could not open the file for writing:";
 $l['messages']['gismain3'] = "Check file permissions. The file should be writable by the webserver's user/group";
 $l['messages']['gisviewwelcome'] = "Welcome to Enginx Visual Maps";
+$l['messages']['oidcnotlinked'] = "Your single sign-on identity is not linked to a daloRADIUS operator. Ask an administrator to create or update your operator with this OpenID Connect subject as External ID:";
 
 $l['messages']['loginerror'] = <<<EOF
 <h1 class="fs-5">Cannot log in.</h1>

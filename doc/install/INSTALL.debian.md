@@ -294,7 +294,12 @@ cat <<EOF > /etc/apache2/sites-available/operators.conf
   </Directory>
 
   ErrorLog \${APACHE_LOG_DIR}/daloradius/operators/error.log
-  CustomLog \${APACHE_LOG_DIR}/daloradius/operators/access.log combined
+  # OpenID Connect callback: log the path without its query string, which
+  # carries the authorization code and state.
+  SetEnvIf Request_URI "/sso-callback\.php\$" dalo_oidc_callback
+  LogFormat "%h %l %u %t \"%m %U %H\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" dalo_combined_noquery
+  CustomLog \${APACHE_LOG_DIR}/daloradius/operators/access.log combined env=!dalo_oidc_callback
+  CustomLog \${APACHE_LOG_DIR}/daloradius/operators/access.log dalo_combined_noquery env=dalo_oidc_callback
 </VirtualHost>
 EOF
 ```
@@ -394,6 +399,14 @@ local by default. To configure LDAP safely, follow
 `CONFIG_OPERATOR_AUTH_LOCAL_ENABLED=true` and a tested local break-glass
 operator until LDAP login, group authorization, and recovery have been
 verified.
+
+# Operator single sign-on (OpenID Connect)
+
+Operators can also sign in through an OpenID Connect provider (Keycloak,
+Microsoft Entra ID, AD FS, ...). SSO is disabled by default and uses the PHP
+`curl` extension included above. Follow
+[`doc/setup/operator-sso-oidc.md`](../setup/operator-sso-oidc.md), serve the
+operators portal over HTTPS, and keep the local break-glass administrator.
 
 # Testing the Infrastructure
 

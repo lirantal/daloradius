@@ -112,7 +112,12 @@ Edit each virtual host to enable SSL and point to your certificate files.
   </Directory>
 
   ErrorLog ${APACHE_LOG_DIR}/daloradius/operators/error.log
-  CustomLog ${APACHE_LOG_DIR}/daloradius/operators/access.log combined
+  # OpenID Connect callback: log the path without its query string, which
+  # carries the authorization code and state.
+  SetEnvIf Request_URI "/sso-callback\.php$" dalo_oidc_callback
+  LogFormat "%h %l %u %t \"%m %U %H\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" dalo_combined_noquery
+  CustomLog ${APACHE_LOG_DIR}/daloradius/operators/access.log combined env=!dalo_oidc_callback
+  CustomLog ${APACHE_LOG_DIR}/daloradius/operators/access.log dalo_combined_noquery env=dalo_oidc_callback
 </VirtualHost>
 ```
 

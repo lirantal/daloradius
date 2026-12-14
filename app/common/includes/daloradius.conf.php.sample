@@ -142,6 +142,32 @@ $configValues['CONFIG_OPERATOR_AUTH_LDAP_GROUP_MATCHING_RULE'] = '';
 // protected DALORADIUS_LDAP_BIND_PASSWORD environment value is applied only
 // by the login path and is intentionally not loaded into $configValues.
 
+// Operator single sign-on with OpenID Connect (see doc/setup/operator-sso-oidc.md).
+// CONFIG_OPERATOR_AUTH_DEFAULT may also be 'oidc'. The redirect URI registered
+// at the provider must be the public URL of sso-callback.php. A protected
+// DALORADIUS_OIDC_CLIENT_SECRET environment value overrides the client secret.
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_ENABLED'] = false;
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_ISSUER'] = '';
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_CLIENT_ID'] = '';
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_CLIENT_SECRET'] = '';
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_TOKEN_AUTH_METHOD'] = 'client_secret_basic';
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_REDIRECT_URI'] = '';
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_SCOPES'] = 'openid profile email';
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_ALLOWED_ALGS'] = array('RS256', 'RS384', 'RS512', 'ES256', 'ES384');
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_ALLOWED_GROUPS'] = array();
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_GROUPS_CLAIM'] = 'groups';
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_REQUIRED_ACR'] = array();
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_REQUIRED_AMR'] = array();
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_PROMPT'] = '';
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_TLS_VERIFY'] = true;
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_TLS_CA_FILE'] = '';
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_TIMEOUT'] = 5;
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_CLOCK_SKEW'] = 60;
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_ALLOW_INSECURE_HTTP'] = false;
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_BUTTON_LABEL'] = '';
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_LOGOUT_AT_IDP'] = false;
+$configValues['CONFIG_OPERATOR_AUTH_OIDC_POST_LOGOUT_REDIRECT_URI'] = '';
+
 
 
 // invoice templates - optional

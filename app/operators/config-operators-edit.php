@@ -94,6 +94,8 @@
         $operator_auth_source = operator_normalize_auth_source($operatorRow['auth_source']) ?? 'local';
         $current_auth_source = $operator_auth_source;
         $current_external_id = operator_normalize_external_id($operatorRow['external_id']);
+        // Prefill the visible field so an unchanged save keeps the stored identity.
+        $operator_external_id = $current_external_id;
         foreach (array('firstname','lastname','title','department','company','phone1','phone2',
                        'email1','email2','messenger1','messenger2','notes', 'lastlogin',
                        'creationdate','creationby','updatedate','updateby','totp_enabled',
@@ -156,7 +158,7 @@
                                         "type" => $hiddenPassword,
                                         "value" => "",
                                         "random" => true,
-                                        "disabled" => $operator_auth_source === 'ldap',
+                                        "disabled" => $operator_auth_source !== 'local',
                                         "required" => false
                                      );
 
@@ -266,9 +268,9 @@
 function operatorAuthSourceChanged(select) {
     var password = document.getElementById('operator_password');
     if (!password) { return; }
-    var isLdap = select && select.value === 'ldap';
-    password.disabled = isLdap;
-    if (isLdap) { password.value = ''; }
+    var isExternal = select && select.value !== 'local';
+    password.disabled = isExternal;
+    if (isExternal) { password.value = ''; }
 }
 document.addEventListener('DOMContentLoaded', function () {
     operatorAuthSourceChanged(document.getElementById('auth_source'));

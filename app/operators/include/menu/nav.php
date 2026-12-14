@@ -102,7 +102,16 @@ if (!in_array($detect_category, array_keys($nav))) {
                         </span>
                     </li>
                     <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="logout.php">Log out</a></li>
+                    <li>
+<?php if (function_exists('dalo_logout_token')): ?>
+                        <form method="post" action="logout.php" class="m-0">
+                            <input type="hidden" name="logout_token" value="<?= htmlspecialchars(dalo_logout_token(), ENT_QUOTES, 'UTF-8') ?>">
+                            <button type="submit" class="dropdown-item">Log out</button>
+                        </form>
+<?php else: ?>
+                        <a class="dropdown-item" href="logout.php">Log out</a>
+<?php endif; ?>
+                    </li>
                 </ul>
             </div><!-- -dropdown text-end -->
         </div>
