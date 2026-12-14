@@ -175,6 +175,68 @@ function create_operator(Browser $admin, array $fields)
     return $admin->post(WEB . '/config-operators-new.php', $form);
 }
 
+/** Collect the fields a browser would submit for the form containing $marker. */
+function browser_form_fields($html, $marker)
+{
+    $dom = new DOMDocument();
+    libxml_use_internal_errors(true);
+    $dom->loadHTML('<?xml encoding="UTF-8">' . $html);
+    libxml_clear_errors();
+    foreach ($dom->getElementsByTagName('form') as $form) {
+        $xpath = new DOMXPath($dom);
+        if ($xpath->query('.//*[@name="' . $marker . '"]', $form)->length === 0) {
+            continue;
+        }
+        $fields = array();
+        $submitted = false;
+        foreach ($xpath->query('.//input|.//select|.//textarea', $form) as $element) {
+            $name = $element->getAttribute('name');
+            if ($name === '' || $element->hasAttribute('disabled')) {
+                continue;
+            }
+            $tag = strtolower($element->nodeName);
+            $type = strtolower($element->getAttribute('type'));
+            if ($tag === 'select') {
+                $value = null;
+                foreach ($xpath->query('.//option', $element) as $option) {
+                    $optionValue = $option->hasAttribute('value') ? $option->getAttribute('value') : $option->textContent;
+                    if ($value === null || $option->hasAttribute('selected')) {
+                        $value = $optionValue;
+                        if ($option->hasAttribute('selected')) {
+                            break;
+                        }
+                    }
+                }
+                $fields[$name] = (string) $value;
+            } elseif ($tag === 'textarea') {
+                $fields[$name] = $element->textContent;
+            } elseif (in_array($type, array('checkbox', 'radio'), true)) {
+                if ($element->hasAttribute('checked')) {
+                    $fields[$name] = $element->hasAttribute('value') ? $element->getAttribute('value') : 'on';
+                }
+            } elseif (in_array($type, array('submit', 'button', 'image', 'reset'), true)) {
+                if ($type === 'submit' && !$submitted) {
+                    $fields[$name] = $element->getAttribute('value');
+                    $submitted = true;
+                }
+            } else {
+                $fields[$name] = $element->getAttribute('value');
+            }
+        }
+        return $fields;
+    }
+    throw new RuntimeException('No form containing ' . $marker);
+}
+
+/** Open an operator's edit page and save it as a browser would, with optional overrides. */
+function edit_operator_unchanged(Browser $admin, $username, array $overrides = array())
+{
+    $page = $admin->get(WEB . '/config-operators-edit.php?operator_username=' . rawurlencode($username));
+    $fields = browser_form_fields($page['body'], 'identity_operator_id');
+    $response = $admin->post(WEB . '/config-operators-edit.php', array_merge($fields, $overrides));
+    return array($fields, $response);
+}
+
 $pdo = new PDO('mysql:host=dalo-sso-e2e-db;dbname=radius;charset=utf8mb4', 'radius', 'radpass',
     array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
 $operatorRow = function ($username) use ($pdo) {
@@ -230,6 +292,29 @@ check('an OIDC operator is created with its subject', is_array($row) && $row['au
 check('an OIDC operator stores no local password', is_array($row) && $row['password'] === null);
 $response = create_operator($admin, array('operator_username' => 'dave-op', 'auth_source' => 'oidc', 'external_id' => SUB_DAVE));
 check('a second OIDC operator is created', is_array($operatorRow('dave-op')));
+section('Editing existing external operators keeps their identity');
+list($fields, $response) = edit_operator_unchanged($admin, 'alice-op', array('firstname' => 'Alicia'));
+check('the edit form is prefilled with the stored subject', ($fields['external_id'] ?? null) === SUB_ALICE,
+    json_encode($fields['external_id'] ?? null));
+check('saving an OIDC operator without touching External ID succeeds',
+    strpos($response['body'], 'Updated settings for') !== false
+    && strpos($response['body'], 'require the provider subject') === false);
+$row = $operatorRow('alice-op');
+check('the subject and source are preserved, the edit is applied', is_array($row) && $row['external_id'] === SUB_ALICE
+    && $row['auth_source'] === 'oidc' && $row['firstname'] === 'Alicia' && $row['password'] === null);
+list($fields, $response) = edit_operator_unchanged($admin, 'alice-op', array('external_id' => ''));
+check('clearing the subject of an OIDC operator is refused', strpos($response['body'], 'require the provider subject') !== false
+    && $operatorRow('alice-op')['external_id'] === SUB_ALICE);
+$ldapDn = 'uid=ldap-op,ou=people,dc=example,dc=test';
+create_operator($admin, array('operator_username' => 'ldap-op', 'auth_source' => 'ldap', 'external_id' => $ldapDn));
+check('an LDAP operator with External ID is created', is_array($operatorRow('ldap-op'))
+    && $operatorRow('ldap-op')['external_id'] === $ldapDn);
+list($fields, $response) = edit_operator_unchanged($admin, 'ldap-op', array('lastname' => 'Directory'));
+$row = $operatorRow('ldap-op');
+check('saving an LDAP operator unchanged keeps its External ID', ($fields['external_id'] ?? null) === $ldapDn
+    && strpos($response['body'], 'Updated settings for') !== false
+    && is_array($row) && $row['external_id'] === $ldapDn && $row['lastname'] === 'Directory');
+
 $pdo->prepare("UPDATE operators SET totp_enabled=1, totp_secret=?, totp_confirmed_at=NOW() WHERE username='dave-op'")
     ->execute(array(TOTP_SECRET));
 

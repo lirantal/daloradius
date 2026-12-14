@@ -196,6 +196,22 @@ function php_config_set_array {
     sed -i "s|\$configValues\['$key'\] = .*;|\$configValues['$key'] = $value;|" "$DALORADIUS_CONF_PATH"
 }
 
+function php_config_set_string_list {
+    local key="$1"
+    local json="$2"
+    local value
+
+    # Security restrictions (groups, ACR, AMR, algorithms) must not be weakened
+    # by a typo: only a JSON list of non-empty strings or integers is accepted,
+    # and integers such as an ACR level of 2 are stored as strings. [] disables.
+    value=$(php -r '$v = json_decode($argv[1], true); if (json_last_error() !== JSON_ERROR_NONE || !is_array($v) || ($v && array_keys($v) !== range(0, count($v) - 1))) { exit(1); } foreach ($v as $i => $item) { if (is_int($item)) { $item = (string) $item; } if (!is_string($item) || trim($item) === "") { exit(1); } $v[$i] = trim($item); } echo var_export($v, true);' "$json" | tr -d '\n') || {
+        echo "Invalid value for ${key}: expected a JSON list of non-empty strings, e.g. [\"value\"] or []." >&2
+        exit 1
+    }
+    value=$(escape_sed_replacement "$value")
+    sed -i "s|\$configValues\['$key'\] = .*;|\$configValues['$key'] = $value;|" "$DALORADIUS_CONF_PATH"
+}
+
 function php_config_ensure {
     local key="$1"
     local default_literal="$2"
@@ -236,11 +252,11 @@ function apply_operator_oidc_config {
     php_config_set "CONFIG_OPERATOR_AUTH_OIDC_TOKEN_AUTH_METHOD" "$OIDC_TOKEN_AUTH_METHOD"
     [ -n "$OIDC_REDIRECT_URI" ] && php_config_set "CONFIG_OPERATOR_AUTH_OIDC_REDIRECT_URI" "$OIDC_REDIRECT_URI"
     php_config_set "CONFIG_OPERATOR_AUTH_OIDC_SCOPES" "$OIDC_SCOPES"
-    php_config_set_array "CONFIG_OPERATOR_AUTH_OIDC_ALLOWED_ALGS" "$OIDC_ALLOWED_ALGS_JSON"
-    php_config_set_array "CONFIG_OPERATOR_AUTH_OIDC_ALLOWED_GROUPS" "$OIDC_ALLOWED_GROUPS_JSON"
+    php_config_set_string_list "CONFIG_OPERATOR_AUTH_OIDC_ALLOWED_ALGS" "$OIDC_ALLOWED_ALGS_JSON"
+    php_config_set_string_list "CONFIG_OPERATOR_AUTH_OIDC_ALLOWED_GROUPS" "$OIDC_ALLOWED_GROUPS_JSON"
     php_config_set "CONFIG_OPERATOR_AUTH_OIDC_GROUPS_CLAIM" "$OIDC_GROUPS_CLAIM"
-    php_config_set_array "CONFIG_OPERATOR_AUTH_OIDC_REQUIRED_ACR" "$OIDC_REQUIRED_ACR_JSON"
-    php_config_set_array "CONFIG_OPERATOR_AUTH_OIDC_REQUIRED_AMR" "$OIDC_REQUIRED_AMR_JSON"
+    php_config_set_string_list "CONFIG_OPERATOR_AUTH_OIDC_REQUIRED_ACR" "$OIDC_REQUIRED_ACR_JSON"
+    php_config_set_string_list "CONFIG_OPERATOR_AUTH_OIDC_REQUIRED_AMR" "$OIDC_REQUIRED_AMR_JSON"
     php_config_set "CONFIG_OPERATOR_AUTH_OIDC_PROMPT" "$OIDC_PROMPT"
     php_config_set_boolean "CONFIG_OPERATOR_AUTH_OIDC_TLS_VERIFY" "$OIDC_TLS_VERIFY"
     [ -n "$OIDC_TLS_CA_FILE" ] && php_config_set "CONFIG_OPERATOR_AUTH_OIDC_TLS_CA_FILE" "$OIDC_TLS_CA_FILE"

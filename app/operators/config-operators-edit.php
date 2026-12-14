@@ -94,6 +94,8 @@
         $operator_auth_source = operator_normalize_auth_source($operatorRow['auth_source']) ?? 'local';
         $current_auth_source = $operator_auth_source;
         $current_external_id = operator_normalize_external_id($operatorRow['external_id']);
+        // Prefill the visible field so an unchanged save keeps the stored identity.
+        $operator_external_id = $current_external_id;
         foreach (array('firstname','lastname','title','department','company','phone1','phone2',
                        'email1','email2','messenger1','messenger2','notes', 'lastlogin',
                        'creationdate','creationby','updatedate','updateby','totp_enabled',

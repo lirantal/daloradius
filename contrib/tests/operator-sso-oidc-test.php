@@ -264,6 +264,22 @@ check('unknown token auth method is rejected', config_error(array('token_auth_me
 check('symmetric HS256 cannot be allowed', config_error(array('allowed_algs' => array('HS256'))) === 'oidc_configuration_invalid');
 check('alg "none" cannot be allowed', config_error(array('allowed_algs' => array('none'))) === 'oidc_configuration_invalid');
 check('invalid prompt is rejected', config_error(array('prompt' => 'always')) === 'oidc_configuration_invalid');
+foreach (array('allowed_groups', 'required_acr', 'required_amr', 'allowed_algs') as $listKey) {
+    foreach (array('a non-string entry' => array(true), 'a null entry' => array(null), 'a nested array' => array(array('x')),
+                   'an empty entry' => array(''), 'a blank entry' => array('  '), 'a float' => array(2.5),
+                   'a boolean value' => true, 'an object' => new stdClass()) as $label => $value) {
+        check("$listKey with $label fails closed",
+            config_error(array($listKey => $value)) === 'oidc_configuration_invalid');
+    }
+}
+foreach (array('allowed_groups', 'required_acr', 'required_amr') as $listKey) {
+    check("$listKey [] is an explicit empty list",
+        OperatorOidcClient::normalizeConfig(array_merge(base_config(), array($listKey => array())))[$listKey] === array());
+}
+check('a numeric ACR level is kept as a restriction', OperatorOidcClient::normalizeConfig(
+    array_merge(base_config(), array('required_acr' => array(2))))['required_acr'] === array('2'));
+check('a scalar numeric ACR level is kept as a restriction', OperatorOidcClient::normalizeConfig(
+    array_merge(base_config(), array('required_acr' => 2)))['required_acr'] === array('2'));
 $normalized = OperatorOidcClient::normalizeConfig(array_merge(base_config(),
     array('scopes' => 'profile,email', 'timeout' => '99', 'clock_skew' => '1000', 'tls_verify' => '')));
 check('openid scope is always requested', $normalized['scopes'][0] === 'openid');
@@ -434,6 +450,9 @@ expect_failure('azp for another client is rejected', array('claims' => array('az
 expect_failure('expired token is rejected', array('claims' => array('exp' => time() - 120)), 'oidc_id_token_expired');
 expect_failure('token not yet valid is rejected', array('claims' => array('nbf' => time() + 600)), 'oidc_id_token_not_yet_valid');
 expect_failure('token issued in the future is rejected', array('claims' => array('iat' => time() + 600)), 'oidc_id_token_not_yet_valid');
+expect_failure('future iat is rejected even when nbf is valid', array('claims' => array('iat' => time() + 600, 'nbf' => time() - 10)),
+    'oidc_id_token_not_yet_valid');
+expect_success('iat within the clock skew is accepted', array('claims' => array('iat' => time() + 30, 'nbf' => time() - 10)));
 expect_failure('missing exp is rejected', array('unset_claims' => array('exp')), 'oidc_id_token_invalid');
 expect_failure('missing iat is rejected', array('unset_claims' => array('iat')), 'oidc_id_token_invalid');
 expect_failure('nonce mismatch is rejected (replay)', array('claims' => array('nonce' => 'other')), 'oidc_nonce_mismatch');
@@ -461,6 +480,10 @@ expect_failure('required AMR value absent is rejected', array('config' => array(
 expect_failure('missing amr claim is rejected when AMR is required', array('config' => array('required_amr' => array('mfa')),
     'unset_claims' => array('amr')), 'oidc_amr_not_satisfied');
 expect_success('required ACR value present is accepted', array('config' => array('required_acr' => array('gold'))));
+expect_failure('numeric ACR requirement is enforced (not dropped)', array('config' => array('required_acr' => array(2)),
+    'claims' => array('acr' => '1')), 'oidc_acr_not_satisfied');
+expect_success('numeric ACR requirement accepts the matching level', array('config' => array('required_acr' => array(2)),
+    'claims' => array('acr' => '2')));
 expect_failure('insufficient ACR is rejected', array('config' => array('required_acr' => array('gold')),
     'claims' => array('acr' => 'silver')), 'oidc_acr_not_satisfied');
 

@@ -453,6 +453,10 @@ final class OperatorOidcClient
             || !isset($claims['iat']) || !is_numeric($claims['iat'])) {
             throw new OperatorOidcException('oidc_id_token_invalid');
         }
+        // php-jwt skips its iat check whenever nbf is present: check it here as well.
+        if ((float) $claims['iat'] > $this->now() + $this->config['clock_skew']) {
+            throw new OperatorOidcException('oidc_id_token_not_yet_valid');
+        }
         if (!isset($claims['nonce']) || !is_string($claims['nonce']) || $nonce === ''
             || !hash_equals($nonce, $claims['nonce'])) {
             throw new OperatorOidcException('oidc_nonce_mismatch');
@@ -740,19 +744,35 @@ final class OperatorOidcClient
         );
     }
 
+    /**
+     * Canonicalize a configured list. A string is split on $separator; an
+     * array may hold non-empty strings or integers (e.g. an ACR level of 2).
+     * Any other type, or an empty entry, makes the whole configuration invalid
+     * rather than silently dropping a restriction (fail closed). An empty
+     * string, an empty array, or null is an explicit empty list.
+     */
     private static function stringList($value, $separator)
     {
+        if ($value === null) {
+            return array();
+        }
         if (is_string($value)) {
             $value = preg_split($separator, $value, -1, PREG_SPLIT_NO_EMPTY);
+        } elseif (is_int($value)) {
+            $value = array($value);
         }
         if (!is_array($value)) {
-            return array();
+            throw new OperatorOidcException('oidc_configuration_invalid');
         }
         $result = array();
         foreach ($value as $item) {
-            if (is_string($item) && trim($item) !== '') {
-                $result[] = trim($item);
+            if (is_int($item)) {
+                $item = (string) $item;
             }
+            if (!is_string($item) || trim($item) === '') {
+                throw new OperatorOidcException('oidc_configuration_invalid');
+            }
+            $result[] = trim($item);
         }
         return array_values(array_unique($result));
     }

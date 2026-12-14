@@ -197,7 +197,8 @@ $configValues['CONFIG_OPERATOR_AUTH_OIDC_BUTTON_LABEL'] = 'Sign in with Corporat
 
 The Keycloak `sub` is the user ID shown in **Users > (user) > Details**. To
 require MFA, configure a step-up flow with an ACR level (for example `2`)
-and set `CONFIG_OPERATOR_AUTH_OIDC_REQUIRED_ACR` to that value, or add the
+and set `CONFIG_OPERATOR_AUTH_OIDC_REQUIRED_ACR` to that value (`array('2')`,
+or `["2"]` in Docker), or add the
 **Authentication Method Reference (AMR)** mapper and require the reference
 configured on your OTP/WebAuthn authenticators.
 
@@ -279,7 +280,13 @@ DALORADIUS_OIDC_REQUIRED_AMR=[]
 DALORADIUS_OIDC_BUTTON_LABEL=Sign in with Corporate SSO
 ```
 
-Algorithm, group, ACR, and AMR lists must be valid single-line JSON arrays.
+Algorithm, group, ACR, and AMR lists must be valid single-line JSON arrays of
+non-empty strings; `[]` disables a restriction. Integers such as an ACR level
+of `2` are accepted and compared as strings. Any other entry (an empty string,
+`true`, `null`, a nested array, or an object) stops the container at startup
+instead of silently dropping the restriction. The same rule applies to
+`daloradius.conf.php`: an invalid list makes SSO fail with
+`oidc_configuration_invalid` rather than ignore the requirement.
 The client secret is read from the environment at login time and is not
 written to `daloradius.conf.php`.
 
@@ -411,10 +418,14 @@ authorization. Create one local operator record for each SSO operator:
    SSO**.
 
 The local password field is disabled for SSO operators, and converting an
-operator to **Local** requires setting a new password. To revoke SSO access
-immediately, change the authentication source, clear or change the External
-ID, or delete the operator; disabling the account at the provider takes effect
-at the next login.
+operator to **Local** requires setting a new password.
+
+To prevent future SSO logins, change the operator's authentication source,
+replace its External ID, or delete the operator. Existing authenticated
+daloRADIUS sessions remain valid until logout or session expiration.
+Disabling an account at the identity provider prevents subsequent
+authentication but does not automatically terminate existing daloRADIUS
+sessions.
 
 ## Login page and logout
 
@@ -486,6 +497,33 @@ Other checks:
 Never log or share client secrets, authorization codes, ID tokens, TOTP
 values, or recovery codes. Apply login rate limiting at the reverse proxy or
 WAF and retain a tested local administrator account for recovery.
+
+## Access logs
+
+The provider returns the authorization code and `state` in the query string
+of `sso-callback.php`. The code is single-use, bound to the PKCE verifier,
+and useless without the client secret, but it must still stay out of access
+logs, especially when they are shipped to a central collector.
+
+The Apache virtual hosts shipped with daloRADIUS (Docker image,
+`setup/install.sh`, and the Debian, AlmaLinux, and SSL guides) log the
+callback with its path only, keeping the client address, method, status, and
+date:
+
+```apache
+SetEnvIf Request_URI "/sso-callback\.php$" dalo_oidc_callback
+LogFormat "%h %l %u %t \"%m %U %H\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" dalo_combined_noquery
+CustomLog ${APACHE_LOG_DIR}/daloradius/operators/access.log combined env=!dalo_oidc_callback
+CustomLog ${APACHE_LOG_DIR}/daloradius/operators/access.log dalo_combined_noquery env=dalo_oidc_callback
+```
+
+Apply the same change to an existing operators virtual host created by an
+older release. A reverse proxy in front of daloRADIUS logs the request line
+too: with nginx, use a `log_format` based on `$uri` instead of `$request`
+for the callback location, and with HAProxy capture `path` instead of the
+full request. `sso-start.php` and `sso-callback.php` send
+`Referrer-Policy: no-referrer` so the callback URL is not passed on as a
+`Referer`.
 
 ## Automated tests
 
