@@ -15,6 +15,8 @@
 # Set KEEP=1 to leave this run's resources in place for inspection.
 # Uses plain HTTP and DALORADIUS_OIDC_ALLOW_INSECURE_HTTP=true: test use only.
 set -euo pipefail
+# Git Bash on Windows would rewrite container paths such as /tmp/... .
+export MSYS_NO_PATHCONV=1
 
 cd "$(dirname "$0")/../../.."
 RUN_ID=${RUN_ID:-$(date +%s)-$$}

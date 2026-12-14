@@ -283,8 +283,9 @@ DALORADIUS_OIDC_BUTTON_LABEL=Sign in with Corporate SSO
 Algorithm, group, ACR, and AMR lists must be valid single-line JSON arrays of
 non-empty strings; `[]` disables a restriction. Integers such as an ACR level
 of `2` are accepted and compared as strings. Any other entry (an empty string,
-`true`, `null`, a nested array, or an object) stops the container at startup
-instead of silently dropping the restriction. The same rule applies to
+`true`, `null`, or a nested array) stops the container at startup instead of
+silently dropping the restriction, and so does a JSON object, even `{}`: only
+`[]` means "no restriction". The same rule applies to
 `daloradius.conf.php`: an invalid list makes SSO fail with
 `oidc_configuration_invalid` rather than ignore the requirement.
 The client secret is read from the environment at login time and is not
@@ -458,7 +459,7 @@ server error log records the internal reason as
 | Reason | Meaning and fix |
 | --- | --- |
 | `provider_not_enabled` | `CONFIG_OPERATOR_AUTH_OIDC_ENABLED` is false. |
-| `oidc_configuration_invalid` | Issuer, client ID, redirect URI, algorithm, or prompt is missing or invalid; provider URLs must be `https://`. |
+| `oidc_configuration_invalid` | Issuer, client ID, redirect URI, algorithm, prompt, or a group, ACR, or AMR list is missing or invalid; provider URLs must be `https://`. |
 | `oidc_client_secret_missing` | No client secret for `client_secret_basic`/`client_secret_post`; check `DALORADIUS_OIDC_CLIENT_SECRET` reaches PHP. |
 | `oidc_curl_unavailable` | The PHP `curl` extension is not loaded in the web runtime. |
 | `oidc_start_csrf_invalid` | `sso-start.php` was opened without the login form (direct GET, expired page, or forged request); reload the login page. |
@@ -531,6 +532,7 @@ Provider-independent tests (no database, web server, or provider needed):
 
 ```bash
 php contrib/tests/operator-sso-oidc-test.php
+contrib/tests/operator-sso-oidc-init-test.sh
 ```
 
 Full browser-level test with the daloRADIUS Docker image, MariaDB, and a

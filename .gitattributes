@@ -11,3 +11,4 @@ contrib/db/migrations/*.php text eol=lf
 contrib/scripts/maintenance/migrate-db.php text eol=lf
 setup/upgrade.sh text eol=lf
 contrib/tests/operator-sso-oidc-e2e/run.sh text eol=lf
+contrib/tests/operator-sso-oidc-init-test.sh text eol=lf
