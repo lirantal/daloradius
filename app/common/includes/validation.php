@@ -424,6 +424,7 @@ $operators_valid_languages = array(
                                     "de" => "German",
                                     "en" => "English",
                                     "es_ve" => "Spanish - Venezuelan",
+                                    "fr" => "French",
                                     "hu" => "Hungarian",
                                     "it" => "Italian",
                                     "ja" => "Japanese",
