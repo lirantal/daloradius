@@ -29,9 +29,14 @@ if (strpos($_SERVER['PHP_SELF'], '/lang/fr.php') !== false) {
     exit;
 }
 
+
+/* **********************************************************************************
+ * General strings
+ ***********************************************************************************/
+
 $l['all']['daloRADIUS'] = sprintf("daloRADIUS %s", $configValues['DALORADIUS_VERSION']);
 $l['all']['daloRADIUSVersion'] = sprintf("version %s ", $configValues['DALORADIUS_VERSION']);
-$l['all']['copyright1'] = 'RADIUS Management, Reporting, Accounting and Billing by <a target="_blank" href="https://github.com/lirantal/daloradius">Liran Tal</a>';
+$l['all']['copyright1'] = 'Gestion, rapports, comptabilité et facturation RADIUS par <a target="_blank" href="https://github.com/lirantal/daloradius">Liran Tal</a>';
 $l['all']['copyright2'] = 'daloRADIUS - Copyright &copy; 2007-' . date('Y') . <<<EOF
  <span class="d-inline-block" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-content="Follow @filippolauria on GitHub">
   <a target="_blank" href="https://github.com/filippolauria">Filippo Lauria</a>
@@ -39,15 +44,13 @@ $l['all']['copyright2'] = 'daloRADIUS - Copyright &copy; 2007-' . date('Y') . <<
 EOF;
 
 $l['all']['ID'] = "ID";
-$l['all']['PoolName'] = "Pool Name";
+$l['all']['PoolName'] = "Nom du pool";
 $l['all']['CalledStationId'] = "CalledStationId";
 $l['all']['CallingStationID'] = "CallingStationID";
-$l['all']['ExpiryTime'] = "Expiry Time";
-$l['all']['PoolKey'] = "Pool Key";
+$l['all']['ExpiryTime'] = "Date d'expiration";
+$l['all']['PoolKey'] = "Clé du pool";
 
-/********************************************************************************/
-/* Vendor Attributes related translation                                        */
-/********************************************************************************/
+// Vendor Attributes related translation
 $l['all']['Dictionary'] = "Dictionnaire";
 $l['all']['VendorID'] = "ID Vendeur";
 $l['all']['VendorName'] = "Nom du Vendeur";
@@ -56,22 +59,22 @@ $l['all']['RecommendedOP'] = "Opérateur Recommandé (OP)";
 $l['all']['RecommendedTable'] = "Table Recommandée";
 $l['all']['RecommendedTooltip'] = "Info-bulle Recommandée";
 $l['all']['RecommendedHelper'] = "Assistant Recommandé";
-/********************************************************************************/
 
-$l['all']['CSVData'] = "CSV-formatted data";
+$l['all']['CSVData'] = "Données au format CSV";
+$l['all']['GeneratePassword'] = "Générer le mot de passe";
+$l['all']['GeneratedPasswords'] = "Mots de passe générés";
+$l['all']['Yes'] = "oui";
+$l['all']['No'] = "non";
 
 $l['all']['CPU'] = "CPU";
 
-/* radius related text */
+// radius related text
 $l['all']['RADIUSDictionaryPath'] = "Chemin du Dictionnaire RADIUS";
-
 
 $l['all']['DashboardSecretKey'] = "Clé Secrète du Tableau de Bord";
 $l['all']['DashboardDebug'] = "Débogage";
 $l['all']['DashboardDelaySoft'] = "Temps en minutes pour considérer une limite de délai 'souple'";
 $l['all']['DashboardDelayHard'] = "Temps en minutes pour considérer une limite de délai 'stricte'";
-
-
 
 $l['all']['SendWelcomeNotification'] = "Envoyer une Notification de Bienvenue";
 $l['all']['SMTPServerAddress'] = "Adresse du Serveur SMTP";
@@ -89,7 +92,6 @@ $l['all']['Users'] = "Utilisateurs";
 
 $l['all']['Compare'] = "Comparer";
 $l['all']['Never'] = "Jamais";
-
 
 $l['all']['Section'] = "Section";
 $l['all']['Item'] = "Élément";
@@ -129,8 +131,6 @@ $l['all']['DeadTime'] = "Temps de Mort (Dead Time)";
 $l['all']['RetryDelay'] = "Délai de Réessai";
 $l['all']['RetryCount'] = "Nombre de Réessais";
 $l['all']['DefaultFallback'] = "Secours par Défaut (Fallback)";
-
-
 
 $l['all']['Firmware'] = "Firmware (Microprogramme)";
 $l['all']['NASMAC'] = "Adresse MAC du NAS";
@@ -178,6 +178,18 @@ $l['all']['HotSpotName'] = "Nom du Hotspot";
 $l['all']['Name'] = "Nom";
 $l['all']['Username'] = "Nom d'utilisateur";
 $l['all']['Password'] = "Mot de passe";
+$l['all']['AuthenticationSource'] = "Source d'authentification";
+$l['all']['ExternalIdentity'] = "Identité externe";
+$l['all']['AuthenticationProvider'] = "Fournisseur d'authentification";
+$l['all']['LocalDatabase'] = "Base de données locale";
+$l['all']['Local'] = "Local";
+$l['all']['LDAP'] = "LDAP";
+$l['all']['OpenIDConnect'] = "OpenID Connect (SSO)";
+$l['all']['Linked'] = "Lié";
+$l['all']['NotLinked'] = "Non lié";
+$l['all']['Unknown'] = "Inconnu";
+$l['all']['Location'] = "Emplacement";
+$l['all']['Default'] = "par défaut";
 $l['all']['PasswordType'] = "Type de mot de passe";
 $l['all']['IPAddress'] = "Adresse IP";
 $l['all']['Profile'] = "Profil";
@@ -230,8 +242,8 @@ $l['all']['ActiveUsers'] = "Utilisateurs Actifs";
 $l['all']['TotalBilled'] = "Total Facturé";
 $l['all']['TotalPayed'] = "Total Payé";
 $l['all']['Balance'] = "Solde";
-$l['all']['CardBank'] = "Banque de Cartes";
 $l['all']['Type'] = "Type";
+$l['all']['CardBank'] = "Banque de Cartes";
 $l['all']['MACAddress'] = "Adresse MAC";
 $l['all']['Geocode'] = "Géocode";
 $l['all']['PINCode'] = "Code PIN";
@@ -239,7 +251,6 @@ $l['all']['CreationDate'] = "Date de création";
 $l['all']['CreationBy'] = "Créé par";
 $l['all']['UpdateDate'] = "Date de mise à jour";
 $l['all']['UpdateBy'] = "Mis à jour par";
-
 
 $l['all']['Discount'] = "Remise / Réduction";
 $l['all']['BillAmount'] = "Montant Facturé";
@@ -269,7 +280,6 @@ $l['all']['Accounting'] = "Comptabilité (Accounting)";
 $l['all']['RADIUSReply'] = "Réponse RADIUS (Reply)";
 
 $l['all']['Disconnect'] = "Déconnecter de force";
-
 
 $l['all']['Debug'] = "Débogage";
 $l['all']['Timeout'] = "Délai d'attente (Timeout)";
@@ -314,7 +324,6 @@ $l['all']['MaxAllSession'] = "Session Totale Maximale (Max-All-Session)";
 $l['all']['SessionTimeout'] = "Temps de Session Limite (Session-Timeout)";
 $l['all']['IdleTimeout'] = "Temps d'Inactivité Limite (Idle-Timeout)";
 
-
 $l['all']['DBEngine'] = "Moteur de BDD";
 $l['all']['radcheck'] = "radcheck (Vérifications)";
 $l['all']['radreply'] = "radreply (Réponses)";
@@ -342,7 +351,6 @@ $l['all']['billingplans'] = "Plans de Facturation";
 $l['all']['billinghistory'] = "Historique de Facturation";
 $l['all']['billinginfo'] = "Infos Facturation Utilisateur";
 
-
 $l['all']['CreateIncrementingUsers'] = "Créer des Utilisateurs Incrémentaux";
 $l['all']['CreateRandomUsers'] = "Créer des Utilisateurs Aléatoires (Tickets)";
 $l['all']['StartingIndex'] = "Index de Début";
@@ -355,7 +363,6 @@ $l['all']['BandwidthDown'] = "Bande Passante Descendante (Download)";
 
 $l['all']['BatchCost'] = "Coût du Lot (Batch)";
 
-$l['all']['PaymentDate'] = "Date du Paiement";
 $l['all']['PaymentStatus'] = "Statut du Paiement";
 $l['all']['FirstName'] = "Prénom";
 $l['all']['LastName'] = "Nom de Famille";
@@ -388,7 +395,6 @@ $l['all']['PlanId'] = "ID du Forfait";
 
 $l['all']['UserId'] = "ID de l'Utilisateur";
 
-
 $l['all']['Invoice'] = "Facture";
 $l['all']['InvoiceID'] = "ID de la Facture";
 $l['all']['InvoiceItems'] = "Éléments de la Facture";
@@ -409,7 +415,6 @@ $l['all']['PaymentAmount'] = "Montant";
 $l['all']['PaymentDate'] = "Date";
 $l['all']['PaymentType'] = "Type de Paiement";
 $l['all']['PaymentNotes'] = "Notes de Paiement";
-
 
 $l['all']['Quantity'] = "Quantité";
 $l['all']['ReceiverEmail'] = "E-mail du Destinataire";
@@ -438,14 +443,25 @@ $l['all']['DBPasswordEncryption'] = "Type de Chiffrement du Mot de Passe en BDD"
 $l['all']['Calling Station ID'] = "Calling Station ID (MAC / Téléphone)";
 $l['all']['Framed IP Address'] = "Framed IP Address (Adresse IP Fixe)";
 
+$l['all']['NotDefined'] = '<abbr title="non défini">(n/d)</abbr>';
+$l['all']['NotAvailable'] = '<abbr title="non disponible">(n/d)</abbr>';
 
 /* **********************************************************************************
- * Tooltips
- * Helper information such as tooltip text for mouseover events and popup tooltips
- ************************************************************************************/
+ * Login page text
+ ***********************************************************************************/
+
+$l['text']['LoginRequired'] = "Connexion Requise";
+$l['text']['LoginPlease'] = "Veuillez vous connecter";
+$l['text']['LoginSSO'] = "Se connecter avec le SSO";
+$l['text']['LoginOr'] = "ou";
+
+/* **********************************************************************************
+ * Tooltips and form-field hints
+ ***********************************************************************************/
 
 $l['Tooltip']['batchNameTooltip'] = "Fournir un nom d'identifiant pour la création de ce lot (batch)";
 $l['Tooltip']['batchDescriptionTooltip'] = "Fournir une description générale concernant la création de ce lot";
+$l['Tooltip']['portalPasswordKeepTooltip'] = "Pour un utilisateur existant, laissez ce champ vide pour conserver le mot de passe actuel du portail.";
 
 $l['Tooltip']['hotspotTooltip'] = "Choisir le nom du hotspot auquel cette instance de lot est associée";
 
@@ -466,12 +482,12 @@ $l['Tooltip']['EditPayType'] = "Modifier le Type de Paiement";
 $l['Tooltip']['RemovePayType'] = "Supprimer le Type de Paiement";
 $l['Tooltip']['paymentTypeTooltip'] = "Le nom convivial du type de paiement,<br/>pour décrire l'objet du paiement";
 $l['Tooltip']['paymentTypeNotesTooltip'] = "La description du type de paiement, pour décrire<br/>le fonctionnement de ce type de paiement";
+$l['Tooltip']['generatePasswordTooltip'] = "Si « oui » est sélectionné, un mot de passe aléatoire de 8 caractères est généré lorsque le champ mot de passe du CSV est vide.";
+$l['Tooltip']['CSVDataGeneratePasswordHint'] = "Laissez le champ mot de passe vide pour en générer un lorsque Générer le mot de passe est réglé sur oui.";
 $l['Tooltip']['EditPayment'] = "Modifier le Paiement";
 $l['Tooltip']['PaymentId'] = "L'ID du Paiement";
 $l['Tooltip']['RemovePayment'] = "Supprimer le Paiement";
 $l['Tooltip']['paymentInvoiceTooltip'] = "La facture associée à ce paiement";
-
-
 
 $l['Tooltip']['Username'] = "Saisir le nom d'utilisateur";
 $l['Tooltip']['BatchName'] = "Saisir le nom du lot";
@@ -545,8 +561,6 @@ $l['Tooltip']['realmNostripTooltip'] = "Indique s'il faut supprimer ou non le su
 $l['Tooltip']['realmHintsTooltip'] = "";
 $l['Tooltip']['realmNotrealmTooltip'] = "";
 
-
-
 $l['Tooltip']['vendorNameTooltip'] = "Le nom du vendeur (ex : Cisco, Mikrotik, etc.).";
 $l['Tooltip']['typeTooltip'] = "Le type de données de cet attribut (ex : string, integer, date, ipaddr, etc.).";
 $l['Tooltip']['attributeTooltip'] = "Le nom de l'attribut (ex : Framed-IP-Address, Expiration, etc.).";
@@ -555,8 +569,6 @@ $l['Tooltip']['RecommendedOPTooltip'] = "L'opérateur recommandé pour cet attri
 $l['Tooltip']['RecommendedTableTooltip'] = "La table cible recommandée pour cet attribut (check ou reply).";
 $l['Tooltip']['RecommendedTooltipTooltip'] = "Le texte à afficher sous forme d'info-bulle lors du choix de cet attribut (ex : l'adresse IP de l'utilisateur, etc.).";
 $l['Tooltip']['RecommendedHelperTooltip'] = "La fonction d'assistance qui sera disponible lors du choix de cet attribut.";
-
-
 
 $l['Tooltip']['AttributeEdit'] = "Modifier l'Attribut";
 
@@ -582,9 +594,7 @@ $l['Tooltip']['EditProxy'] = "Modifier le Proxy";
 
 $l['Tooltip']['EditGroup'] = "Modifier le Groupe";
 
-$l['FormField']['mngradgroupcheck.php']['ToolTip']['Value'] = "Si vous spécifiez une valeur, seul l'enregistrement correspondant à la fois au nom de groupe et à la valeur spécifique saisie sera supprimé. Si vous omettez la valeur, tous les enregistrements de ce nom de groupe particulier seront supprimés !";
 
-$l['FormField']['mngradgroupreplydel.php']['ToolTip']['Value'] = "Si vous spécifiez une valeur, seul l'enregistrement correspondant à la fois au nom de groupe et à la valeur spécifique saisie sera supprimé. Si vous omettez la valeur, tous les enregistrements de ce nom de groupe particulier seront supprimés !";
 
 $l['FormField']['mngradnasnew.php']['ToolTip']['NasShortname'] = "(nom descriptif)";
 
@@ -606,18 +616,11 @@ $l['Tooltip']['geocodeTooltip'] = "Exemple : -1.002,-2.201. Ce sont les coordonn
 
 $l['Tooltip']['reassignplanprofiles'] = "Si activé, lors de l'application des informations de l'utilisateur,<br/>les profils listés dans l'onglet Profils seront ignorés et<br/>les profils seront réassignés sur la base de l'association de profil des Forfaits";
 
-
-/* ********************************************************************************** */
-
-
-
-
 /* **********************************************************************************
- * Links and Buttons
- ************************************************************************************/
+ * Links and buttons
+ ***********************************************************************************/
 
 $l['button']['DashboardSettings'] = "Paramètres du Tableau de Bord";
-
 
 $l['button']['GenerateReport'] = "Générer le Rapport";
 
@@ -633,7 +636,9 @@ $l['button']['RemovePayment'] = "Supprimer le Paiement";
 $l['button']['NewUsers'] = "Nouveaux Utilisateurs";
 
 $l['button']['ClearSessions'] = "Vider les Sessions";
+$l['button']['CSVExport'] = "Export CSV";
 $l['button']['Dashboard'] = "Tableau de Bord";
+$l['button']['BackToDashboard'] = "Retour au tableau de bord";
 $l['button']['MailSettings'] = "Paramètres de Messagerie";
 
 $l['button']['Batch'] = "Lot (Batch)";
@@ -671,7 +676,6 @@ $l['button']['EditVendorAttribute'] = "Modifier l'Attribut de Vendeur";
 $l['button']['SearchVendorAttribute'] = "Rechercher l'Attribut";
 $l['button']['RemoveVendorAttribute'] = "Supprimer l'Attribut de Vendeur";
 $l['button']['ImportVendorDictionary'] = "Importer un Dictionnaire de Vendeur";
-
 
 $l['button']['BetweenDates'] = "Entre les Dates :";
 $l['button']['Where'] = "Où (Condition)";
@@ -723,18 +727,7 @@ $l['button']['EditProfile'] = "Modifier le Profil";
 $l['button']['DuplicateProfile'] = "Dupliquer le Profil";
 $l['button']['RemoveProfile'] = "Supprimer le Profil";
 
-$l['button']['ListGroupReply'] = "Lister les Attributs Reply de Groupe";
-$l['button']['SearchGroupReply'] = "Rechercher les Attributs Reply de Groupe";
-$l['button']['NewGroupReply'] = "Nouvel Attribut Reply de Groupe";
-$l['button']['EditGroupReply'] = "Modifier l'Attribut Reply de Groupe";
-$l['button']['RemoveGroupReply'] = "Supprimer l'Attribut Reply de Groupe";
 
-
-$l['button']['ListGroupCheck'] = "Lister les Attributs Check de Groupe";
-$l['button']['SearchGroupCheck'] = "Rechercher les Attributs Check de Groupe";
-$l['button']['NewGroupCheck'] = "Nouvel Attribut Check de Groupe";
-$l['button']['EditGroupCheck'] = "Modifier l'Attribut Check de Groupe";
-$l['button']['RemoveGroupCheck'] = "Supprimer l'Attribut Check de Groupe";
 
 $l['button']['UserAccounting'] = "Comptabilité Utilisateur";
 $l['button']['IPAccounting'] = "Comptabilité par IP";
@@ -791,18 +784,19 @@ $l['button']['RemoveOperator'] = "Supprimer l'Opérateur / Admin";
 
 $l['button']['ProcessQuery'] = "Exécuter la Requête";
 
+/* **********************************************************************************
+ * Form action buttons
+ ***********************************************************************************/
 
-
-/* ********************************************************************************** */
-
+$l['buttons']['savesettings'] = "Enregistrer les paramètres";
+$l['buttons']['apply'] = "Appliquer";
+$l['buttons']['downloadGeneratedPasswordsCSV'] = "Télécharger le CSV des mots de passe générés";
 
 /* **********************************************************************************
- * Titles
- * The text related to all the title headers in captions,tables and tabbed layout text
- ************************************************************************************/
+ * Titles (fieldsets, tables, tabs)
+ ***********************************************************************************/
 
 $l['title']['ImportUsers'] = "Importer des Utilisateurs";
-
 
 $l['title']['Dashboard'] = "Tableau de Bord";
 $l['title']['DashboardAlerts'] = "Alertes";
@@ -815,7 +809,6 @@ $l['title']['Items'] = "Éléments";
 
 $l['title']['PayTypeInfo'] = "Informations sur le Type de Paiement";
 $l['title']['PaymentInfo'] = "Informations sur le Paiement";
-
 
 $l['title']['RateInfo'] = "Informations sur le Tarif";
 $l['title']['PlanInfo'] = "Informations sur le Forfait";
@@ -836,7 +829,6 @@ $l['title']['BusinessInfo'] = "Informations sur l'Entreprise";
 $l['title']['CleanupRecordsByUsername'] = "Par Nom d'Utilisateur";
 $l['title']['CleanupRecordsByDate'] = "Par Date";
 $l['title']['DeleteRecords'] = "Supprimer les Enregistrements";
-
 
 $l['title']['RealmInfo'] = "Informations sur le Royaume (Realm)";
 
@@ -882,13 +874,155 @@ $l['title']['AdvancedSettings'] = "Paramètres Avancés";
 $l['title']['Advanced'] = "Avancé";
 $l['title']['Optional'] = "Optionnel";
 
+/* **********************************************************************************
+ * Captions
+ ***********************************************************************************/
 
-/* ********************************************************************************** */
+$l['captions']['providebillratetodel'] = "Indiquer le type de tarif que vous souhaitez supprimer";
+$l['captions']['detailsofnewrate'] = "Vous pouvez renseigner ci-dessous les détails du nouveau tarif";
+$l['captions']['filldetailsofnewrate'] = "Remplir ci-dessous les détails pour la nouvelle entrée de tarif";
+
+/* **********************************************************************************
+ * Top navigation
+ ***********************************************************************************/
+
+$l['menu']['Home'] = "Accueil";
+$l['menu']['Managment'] = "Gestion";
+$l['menu']['Reports'] = "Rapports";
+$l['menu']['Accounting'] = "Comptabilité";
+$l['menu']['Billing'] = "Facturation";
+$l['menu']['Gis'] = "SIG";
+$l['menu']['Graphs'] = "Graphiques";
+$l['menu']['Config'] = "Configuration";
+$l['menu']['Help'] = "Aide";
+
+/* **********************************************************************************
+ * Sub navigation
+ ***********************************************************************************/
+
+$l['submenu']['General'] = "Général";
+$l['submenu']['Reporting'] = "Rapports";
+$l['submenu']['Maintenance'] = "Maintenance";
+$l['submenu']['Operators'] = "Opérateurs";
+$l['submenu']['Backup'] = "Sauvegarde";
+$l['submenu']['Logs'] = "Journaux";
+$l['submenu']['Status'] = "État";
+$l['submenu']['Batch Users'] = "Utilisateurs en lot";
+$l['submenu']['Dashboard'] = "Tableau de bord";
+$l['submenu']['Users'] = "Utilisateurs";
+$l['submenu']['Hotspots'] = "Hotspots";
+$l['submenu']['Nas'] = "NAS";
+$l['submenu']['User-Groups'] = "Groupes d'utilisateurs";
+$l['submenu']['Profiles'] = "Profils";
+$l['submenu']['HuntGroups'] = "Groupes de recherche";
+$l['submenu']['Attributes'] = "Attributs";
+$l['submenu']['Realm/Proxy'] = "Realm/Proxy";
+$l['submenu']['IP-Pool'] = "Pool d'adresses IP";
+$l['submenu']['POS'] = "POS";
+$l['submenu']['Plans'] = "Forfaits";
+$l['submenu']['Rates'] = "Tarifs";
+$l['submenu']['Merchant-Transactions'] = "Transactions commerçant";
+$l['submenu']['Billing-History'] = "Historique de facturation";
+$l['submenu']['Invoices'] = "Factures";
+$l['submenu']['Payments'] = "Paiements";
+$l['submenu']['Custom'] = "Personnalisé";
+$l['submenu']['Hotspot'] = "Hotspot";
+$l['submenu']['Mail'] = "E-mail";
+
+/* **********************************************************************************
+ * Sidebar
+ ***********************************************************************************/
+
+// sidebar menu titles, section headings, link labels and form captions
+// (see app/operators/include/menu/sidebar/)
+$l['sidebar']['Accounting'] = "Comptabilité";
+$l['sidebar']['AttributesManagement'] = "Gestion des attributs";
+$l['sidebar']['BackupSettings'] = "Paramètres de sauvegarde";
+$l['sidebar']['BatchManagement'] = "Gestion des lots";
+$l['sidebar']['BatchUsers'] = "Utilisateurs par lot";
+$l['sidebar']['Billing'] = "Facturation";
+$l['sidebar']['CRONStatus'] = "État de CRON";
+$l['sidebar']['Charts'] = "Graphiques";
+$l['sidebar']['Configuration'] = "Configuration";
+$l['sidebar']['CustomQuery'] = "Requête personnalisée";
+$l['sidebar']['ExtendedCapabilities'] = "Fonctionnalités étendues";
+$l['sidebar']['ExtendedPeripherals'] = "Périphériques étendus";
+$l['sidebar']['Filter'] = "Filtre";
+$l['sidebar']['FilterRADIUSReply'] = "Filtrer les enregistrements avec la réponse RADIUS sélectionnée";
+$l['sidebar']['GIS'] = "SIG";
+$l['sidebar']['GISMapping'] = "Cartographie SIG";
+$l['sidebar']['GlobalSettings'] = "Paramètres globaux";
+$l['sidebar']['Heartbeat'] = "Heartbeat";
+$l['sidebar']['Help'] = "Aide";
+$l['sidebar']['Home'] = "Accueil";
+$l['sidebar']['HotspotsAccounting'] = "Comptabilité des hotspots";
+$l['sidebar']['HotspotsManagement'] = "Gestion des hotspots";
+$l['sidebar']['Huntgroup'] = "Huntgroup";
+$l['sidebar']['HuntgroupsManagement'] = "Gestion des huntgroups";
+$l['sidebar']['IPPoolsManagement'] = "Gestion des pools IP";
+$l['sidebar']['InvoiceManagement'] = "Gestion des factures";
+$l['sidebar']['InvoiceReport'] = "Rapport des factures";
+$l['sidebar']['LinesCount'] = "Nombre de lignes";
+$l['sidebar']['List'] = "Liste";
+$l['sidebar']['LogFiles'] = "Fichiers journaux";
+$l['sidebar']['Logs'] = "Journaux";
+$l['sidebar']['Mail'] = "E-mail";
+$l['sidebar']['Maintenance'] = "Maintenance";
+$l['sidebar']['Management'] = "Gestion";
+$l['sidebar']['MessageSettings'] = "Paramètres des messages";
+$l['sidebar']['NASManagement'] = "Gestion des NAS";
+$l['sidebar']['OperatorsManagement'] = "Gestion des opérateurs";
+$l['sidebar']['OrderResultsBy'] = "Vous pouvez trier les résultats par : %s";
+$l['sidebar']['OrderType'] = "Type de tri";
+$l['sidebar']['OtherReports'] = "Autres rapports";
+$l['sidebar']['PaymentsManagement'] = "Gestion des paiements";
+$l['sidebar']['PaymentsTypesManagement'] = "Gestion des types de paiement";
+$l['sidebar']['PlanAccounting'] = "Comptabilité des forfaits";
+$l['sidebar']['PlansManagement'] = "Gestion des forfaits";
+$l['sidebar']['PleaseInsertAValid'] = "Veuillez saisir un(e) %s valide";
+$l['sidebar']['PleaseSelectA'] = "Veuillez sélectionner un(e) %s";
+$l['sidebar']['PleaseSelectOneOrMultiple'] = "Veuillez sélectionner un ou plusieurs %s";
+$l['sidebar']['PointOfSalesManagement'] = "Gestion des points de vente";
+$l['sidebar']['ProfilesManagement'] = "Gestion des profils";
+$l['sidebar']['ProxiesManagement'] = "Gestion des proxys";
+$l['sidebar']['RAIDStatus'] = "État du RAID";
+$l['sidebar']['RatesManagement'] = "Gestion des tarifs";
+$l['sidebar']['ReadMore'] = "En savoir plus";
+$l['sidebar']['RealmsManagement'] = "Gestion des realms";
+$l['sidebar']['RecurringTasksSettings'] = "Paramètres des tâches récurrentes";
+$l['sidebar']['ReportingSettings'] = "Paramètres des rapports";
+$l['sidebar']['Reports'] = "Rapports";
+$l['sidebar']['ShowOnlySelectedLines'] = "Afficher uniquement le nombre de lignes sélectionné";
+$l['sidebar']['Status'] = "État";
+$l['sidebar']['Support'] = "Support";
+$l['sidebar']['TestEmail'] = "E-mail de test";
+$l['sidebar']['TrackBillingHistory'] = "Suivi de l'historique de facturation";
+$l['sidebar']['TrackMerchantTransactions'] = "Suivi des transactions marchandes";
+$l['sidebar']['TrackRates'] = "Suivi des tarifs";
+$l['sidebar']['TwoFactorAuthentication'] = "Authentification à deux facteurs";
+$l['sidebar']['UPSStatus'] = "État de l'onduleur";
+$l['sidebar']['UserCharts'] = "Graphiques utilisateur";
+$l['sidebar']['UserGroupManagement'] = "Gestion utilisateur-groupe";
+$l['sidebar']['UserReports'] = "Rapports utilisateur";
+$l['sidebar']['UsersAccounting'] = "Comptabilité des utilisateurs";
+$l['sidebar']['UsersManagement'] = "Gestion des utilisateurs";
+
+/* **********************************************************************************
+ * Operator dashboard
+ ***********************************************************************************/
+
+// operator dashboard strings (see app/operators/home-main.php)
+$l['dashboard']['CurrentlyOnline'] = "Actuellement en ligne";
+$l['dashboard']['GoToHotspotsList'] = "Aller à la liste des hotspots";
+$l['dashboard']['GoToNASList'] = "Aller à la liste des NAS";
+$l['dashboard']['GoToUsersList'] = "Aller à la liste des utilisateurs";
+$l['dashboard']['LastMonthTopUsers'] = "Meilleurs utilisateurs du mois dernier";
+$l['dashboard']['OnlineSince'] = "En ligne depuis";
 
 /* **********************************************************************************
  * Graphs
- * General graphing text
- ************************************************************************************/
+ ***********************************************************************************/
+
 $l['graphs']['Day'] = "Jour";
 $l['graphs']['Month'] = "Mois";
 $l['graphs']['Year'] = "Année";
@@ -905,27 +1039,9 @@ $l['graphs']['Oct'] = "Octobre";
 $l['graphs']['Nov'] = "Novembre";
 $l['graphs']['Dec'] = "Décembre";
 
-
-
-/* ********************************************************************************** */
-
 /* **********************************************************************************
- * Text
- * General text information that is used through-out the pages
- ************************************************************************************/
-
-$l['text']['LoginRequired'] = "Connexion Requise";
-$l['text']['LoginPlease'] = "Veuillez vous connecter";
-
-
-/* ********************************************************************************** */
-
-
-
-/* **********************************************************************************
- * Contact Info
- * Related to all contact info text, user info, hotspot owner contact information etc
- ************************************************************************************/
+ * Contact info
+ ***********************************************************************************/
 
 $l['ContactInfo']['FirstName'] = "Prénom";
 $l['ContactInfo']['LastName'] = "Nom de Famille";
@@ -968,18 +1084,62 @@ $l['ContactInfo']['CreditCardVerificationNumber'] = "Code de Vérification de la
 $l['ContactInfo']['CreditCardType'] = "Type de Carte de Crédit";
 $l['ContactInfo']['CreditCardExpiration'] = "Date d'Expiration de la Carte";
 
+/* **********************************************************************************
+ * Messages and alerts
+ ***********************************************************************************/
 
-/* ********************************************************************************** */
+$l['messages']['generatedPasswordsExportNotice'] = "Téléchargez maintenant les identifiants générés. Ce téléchargement CSV à usage unique expire après %d minutes et ne contient que les mots de passe générés lors de cette importation.";
+$l['messages']['noCheckAttributesForUser'] = "Cet utilisateur n'a aucun attribut de vérification qui lui est associé";
+$l['messages']['noReplyAttributesForUser'] = "Cet utilisateur n'a aucun attribut de réponse qui lui est associé";
+
+$l['messages']['noCheckAttributesForGroup'] = "Ce groupe n'a aucun attribut de vérification qui lui est associé";
+$l['messages']['noReplyAttributesForGroup'] = "Ce groupe n'a aucun attribut de réponse qui lui est associé";
+
+$l['messages']['nogroupdefinedforuser'] = "Cet utilisateur n'est associé à aucun groupe";
+$l['messages']['wouldyouliketocreategroup'] = "Souhaitez-vous en créer un ?";
+
+$l['messages']['missingratetype'] = "erreur : type de tarif manquant pour la suppression";
+$l['messages']['missingtype'] = "erreur : type manquant";
+$l['messages']['missingcardbank'] = "erreur : cardbank manquant";
+$l['messages']['missingrate'] = "erreur : tarif manquant";
+$l['messages']['success'] = "succès";
+$l['messages']['gisedit1'] = "Bienvenue, vous êtes actuellement en mode Édition";
+$l['messages']['gisedit2'] = "Supprimer le marqueur actuel de la carte et de la base de données ?";
+$l['messages']['gisedit3'] = "Veuillez saisir le nom du HotSpot";
+$l['messages']['gisedit4'] = "Ajouter le marqueur actuel à la base de données ?";
+$l['messages']['gisedit5'] = "Veuillez saisir le nom du HotSpot";
+$l['messages']['gisedit6'] = "Veuillez saisir l'adresse MAC du Hotspot";
+
+$l['messages']['gismain1'] = "Le code d'enregistrement de l'API Google Maps a été mis à jour avec succès";
+$l['messages']['gismain2'] = "erreur : impossible d'ouvrir le fichier en écriture :";
+$l['messages']['gismain3'] = "Vérifiez les permissions du fichier. Le fichier doit être accessible en écriture par l'utilisateur/groupe du serveur web";
+$l['messages']['gisviewwelcome'] = "Bienvenue dans Enginx Visual Maps";
+$l['messages']['oidcnotlinked'] = "Votre identité d'authentification unique (SSO) n'est liée à aucun opérateur daloRADIUS. Demandez à un administrateur de créer ou de mettre à jour votre opérateur avec ce sujet OpenID Connect comme ID externe :";
+
+$l['messages']['loginerror'] = <<<EOF
+
+<h1 class="fs-5">Impossible de se connecter.</h1>
+<p>Cela se produit généralement pour l'une des raisons suivantes :
+    <ul>
+        <li>nom d'utilisateur et/ou mot de passe incorrect ;</li>
+        <li>un administrateur est déjà connecté<br>(une seule instance est autorisée) ;</li>
+        <li>il semble y avoir plusieurs utilisateurs « administrator » dans la base de données.</li>
+    </ul>
+</p>
+EOF;
+$l['messages']['noDataToShow'] = "aucune donnée à afficher";
+
+/* **********************************************************************************
+ * Help-page headers
+ ***********************************************************************************/
 
 $l['Intro']['configdashboard.php'] = "Paramètres du Tableau de Bord";
-
-
 
 $l['Intro']['paymenttypesmain.php'] = "Page des Types de Paiement";
 $l['Intro']['paymenttypesdel.php'] = "Supprimer une entrée de type de paiement";
 $l['Intro']['paymenttypesedit.php'] = "Modifier les détails du type de paiement";
-$l['Intro']['paymenttypeslist.php'] = "Tableau des Types de Paiement";
 $l['Intro']['paymenttypesnew.php'] = "Nouvelle entrée de type de paiement";
+$l['Intro']['paymenttypeslist.php'] = "Tableau des Types de Paiement";
 $l['Intro']['paymentslist.php'] = "Tableau des Paiements";
 $l['Intro']['paymentsmain.php'] = "Page des Paiements";
 $l['Intro']['paymentsdel.php'] = "Supprimer une entrée de paiement";
@@ -1011,7 +1171,6 @@ $l['Intro']['mngradattributessearch.php'] = "Rechercher des Attributs";
 $l['Intro']['mngradattributesdel.php'] = "Supprimer les Attributs de Vendeurs";
 $l['Intro']['mngradattributesimport.php'] = "Importer un Dictionnaire de Vendeur";
 $l['Intro']['mngimportusers.php'] = "Importer des Utilisateurs";
-
 
 $l['Intro']['acctactive.php'] = "Comptabilité des Sessions Actives";
 $l['Intro']['acctall.php'] = "Comptabilité de Tous les Utilisateurs";
@@ -1065,7 +1224,6 @@ $l['Intro']['giseditmap.php'] = "Mode Modification de Carte";
 $l['Intro']['gismain.php'] = "Cartographie GIS";
 $l['Intro']['gisviewmap.php'] = "Mode Visualisation de Carte";
 
-
 $l['Intro']['graphmain.php'] = "Graphiques d'Utilisation";
 $l['Intro']['graphsalltimetrafficcompare.php'] = "Comparaison du Trafic Total Utilisé";
 $l['Intro']['graphsalltimelogins.php'] = "Total des Connexions";
@@ -1095,15 +1253,14 @@ $l['Intro']['rephsall.php'] = "Liste des Hotspots";
 $l['Intro']['repmain.php'] = "Page des Rapports";
 $l['Intro']['repstatus.php'] = "Page de Statut";
 $l['Intro']['reptopusers.php'] = "Top Utilisateurs";
-$l['Intro']['repusername.php'] = "Liste des Utilisateurs";
 
-$l['Intro']['mngbatch.php'] = "Création d'utilisateurs en masse (Lots)";
 $l['Intro']['mngbatchdel.php'] = "Supprimer des sessions de lots";
 
 $l['Intro']['mngdel.php'] = "Supprimer l'Utilisateur";
 $l['Intro']['mngedit.php'] = "Modifier les Détails de l'Utilisateur";
 $l['Intro']['mnglistall.php'] = "Liste des Utilisateurs";
 $l['Intro']['mngmain.php'] = "Gestion des Utilisateurs et des Hotspots";
+$l['Intro']['mngbatch.php'] = "Création d'utilisateurs en masse (Lots)";
 $l['Intro']['mngnew.php'] = "Nouvel Utilisateur";
 $l['Intro']['mngnewquick.php'] = "Ajout Rapide d'Utilisateur";
 $l['Intro']['mngsearch.php'] = "Recherche d'Utilisateur";
@@ -1116,7 +1273,7 @@ $l['Intro']['mnghsnew.php'] = "Nouveau Hotspot";
 $l['Intro']['mngradusergroupdel.php'] = "Supprimer l'Association Utilisateur-Groupe";
 $l['Intro']['mngradusergroup.php'] = "Configuration des Groupes Utilisateurs";
 $l['Intro']['mngradusergroupnew.php'] = "Nouvelle Association Utilisateur-Groupe";
-$l['Intro']['mngradusergroupline'] = "Associations Utilisateur-Groupe en Base de Données";
+$l['Intro']['mngradusergrouplist'] = "Associations utilisateur-groupe en base de données";
 $l['Intro']['mngradusergrouplistuser'] = "Associations Utilisateur-Groupe en Base de Données";
 $l['Intro']['mngradusergroupedit'] = "Modifier l'Association Utilisateur-Groupe pour :";
 
@@ -1145,20 +1302,8 @@ $l['Intro']['mngradprofilesdel.php'] = "Supprimer les Profils";
 $l['Intro']['mngradprofileslist.php'] = "Lister les Profils";
 $l['Intro']['mngradprofilesnew.php'] = "Nouveau Profil";
 
-$l['Intro']['mngradgroups.php'] = "Configuration des Groupes";
 
 
-$l['Intro']['mngradgroupreplynew.php'] = "Nouvelle Association d'Attribut Reply de Groupe";
-$l['Intro']['mngradgroupreplylist.php'] = "Associations d'Attributs Reply de Groupe en Base de Données";
-$l['Intro']['mngradgroupreplyedit.php'] = "Modifier l'Association d'Attribut Reply pour le Groupe :";
-$l['Intro']['mngradgroupreplydel.php'] = "Supprimer l'Association d'Attribut Reply de Groupe";
-$l['Intro']['mngradgroupreplysearch.php'] = "Rechercher une Association d'Attribut Reply de Groupe";
-
-$l['Intro']['mngradgroupchecknew.php'] = "Nouvelle Association d'Attribut Check de Groupe";
-$l['Intro']['mngradgroupchecklist.php'] = "Associations d'Attributs Check de Groupe en Base de Données";
-$l['Intro']['mngradgroupcheckedit.php'] = "Modifier l'Association d'Attribut Check pour le Groupe :";
-$l['Intro']['mngradgroupcheckdel.php'] = "Supprimer l'Association d'Attribut Check de Groupe";
-$l['Intro']['mngradgroupchecksearch.php'] = "Rechercher une Association d'Attribut Check de Groupe";
 
 $l['Intro']['configuser.php'] = "Configuration Utilisateur";
 $l['Intro']['configmail.php'] = "Configuration de la Messagerie";
@@ -1185,28 +1330,18 @@ $l['Intro']['configoperatorslist.php'] = "Liste des Opérateurs / Admins";
 
 $l['Intro']['login.php'] = "Connexion";
 
-$l['captions']['providebillratetodel'] = "Indiquer le type de tarif que vous souhaitez supprimer";
-$l['captions']['detailsofnewrate'] = "Vous pouvez renseigner ci-dessous les détails du nouveau tarif";
-$l['captions']['filldetailsofnewrate'] = "Remplir ci-dessous les détails pour la nouvelle entrée de tarif";
-
 /* **********************************************************************************
- * Help Pages Info
- * Each page has a header which is the Intro class, when clicking on the header
- * it will reveal/hide a helpPage div content which is a description of a specific
- * page, basically your expanded tool-tip.
- ************************************************************************************/
+ * Help-page content
+ ***********************************************************************************/
 
 $l['helpPage']['configdashboard'] = "Paramètres du Tableau de Bord";
-
 
 $l['helpPage']['repnewusers'] = "Le tableau suivant répertorie les nouveaux utilisateurs créés chaque mois.";
 
 $l['helpPage']['login'] = "";
 
-
 $l['helpPage']['billpaypaltransactions'] = "Lister toutes les transactions PayPal";
 $l['helpPage']['billhistoryquery'] = "Lister tout l'historique de facturation pour un ou plusieurs utilisateurs";
-
 
 $l['helpPage']['billinvoicereport'] = "";
 
@@ -1262,13 +1397,27 @@ $l['helpPage']['mngradattributesedit'] = "";
 $l['helpPage']['mngradattributessearch'] = "";
 $l['helpPage']['mngradattributesdel'] = "";
 $l['helpPage']['mngradattributesimport'] = "";
-$l['helpPage']['mngimportusers'] = "";
+$l['helpPage']['mngimportusers'] = <<<EOF
+<h1 class="fs-5">Importer des utilisateurs</h1>
+<p>Utilisez cette page pour créer plusieurs utilisateurs RADIUS à partir de données au format CSV. Vous pouvez sélectionner le type d'authentification, affecter les utilisateurs importés à des groupes et, éventuellement, les associer à un forfait de facturation.</p>
+
+<h2 class="fs-6">Import par nom d'utilisateur et mot de passe</h2>
+<p>Pour <strong>Basé sur le nom d'utilisateur et le mot de passe</strong>, chaque ligne CSV doit contenir au moins ces cinq champs :</p>
+<pre><code>username,password,email,firstname,lastname</code></pre>
+<p>Des champs optionnels supplémentaires peuvent être ajoutés après les cinq premiers, comme décrit dans le champ Données CSV.</p>
+
+<h2 class="fs-6">Générer le mot de passe</h2>
+<p>Réglez <strong>Générer le mot de passe</strong> sur <strong>oui</strong> pour générer un mot de passe aléatoire de 8 caractères lorsque le champ mot de passe d'une ligne CSV est vide. Si un mot de passe est déjà fourni, il est conservé. Lorsque cette option est réglée sur <strong>non</strong>, les lignes sans mot de passe sont rejetées.</p>
+<p>Pour demander un mot de passe généré, laissez vide le deuxième champ CSV :</p>
+<pre><code>user001,,user001@example.com,John,Doe</code></pre>
+<p>Après une importation réussie, utilisez <strong>Télécharger le CSV des mots de passe générés</strong> pour récupérer les identifiants générés lors de cette importation. Les mots de passe fournis dans le CSV d'origine ne sont pas inclus. Le téléchargement n'est disponible qu'une seule fois et expire après cinq minutes.</p>
+<p>La valeur générée est stockée selon le type de mot de passe sélectionné. Avec un type de mot de passe haché à sens unique, l'original ne peut plus être récupéré à partir de l'attribut RADIUS stocké. Lorsque la connexion au portail est désactivée, l'original n'est pas copié dans la fiche d'informations de l'utilisateur ; lorsqu'elle est activée, il est également enregistré comme mot de passe de connexion au portail.</p>
+EOF;
 
 $l['helpPage']['msgerrorpermissions'] = "Désolé, vous ne disposez pas des permissions nécessaires pour accéder à cette zone.<br>Veuillez contacter l'administrateur système.";
 
 $l['helpPage']['mngradusergroup'] = "";
 $l['helpPage']['mngradusergroupdel'] = "Pour supprimer une entrée utilisateur de la base de données, vous devez fournir le nom d'utilisateur du compte";
-
 $l['helpPage']['mngradusergroupnew'] = "";
 $l['helpPage']['mngradusergrouplist'] = "";
 $l['helpPage']['mngradusergrouplistuser'] = "";
@@ -1307,45 +1456,11 @@ $l['helpPage']['mngradprofiles'] .= $l['helpPage']['mngradprofilesnew'] . $l['he
                                   . $l['helpPage']['mngradprofilesedit'] . $l['helpPage']['mngradprofilesduplicate']
                                   . $l['helpPage']['mngradprofilesdel'];
 
-// group check/reply help pages
-$l['helpPage']['mngradgroupchecknew'] = <<<EOF
-<h2 class="fs-6">Ajouter une nouvelle association Group Reply/Check</h2>
-<p>Créez facilement une nouvelle association Group Reply/Check en utilisant cette interface intuitive.</p>
-EOF;
-$l['helpPage']['mngradgroupreplynew'] = $l['helpPage']['mngradgroupchecknew'];
 
 
-$l['helpPage']['mngradgroupchecklist'] = <<<EOF
-<h2 class="fs-6">Lister les associations Group Reply/Check</h2>
-<p>Visualisez rapidement la liste de toutes les associations Group Reply/Check existantes.</p>
-EOF;
-$l['helpPage']['mngradgroupreplylist'] = $l['helpPage']['mngradgroupchecklist'];
 
-$l['helpPage']['mngradgroupchecksearch'] = <<<EOF
-<h2 class="fs-6">Rechercher des associations Group Reply/Check</h2>
-<p>Recherchez des associations Group Reply/Check spécifiques en utilisant le nom, l'attribut ou la valeur. Un caractère générique (wildcard) est automatiquement ajouté en suffixe au texte recherché pour vous aider à affiner vos résultats de recherche.</p>
-EOF;
-$l['helpPage']['mngradgroupreplysearch'] = $l['helpPage']['mngradgroupchecksearch'];
 
-$l['helpPage']['mngradgroupcheckedit'] = <<<EOF
-<h2 class="fs-6">Modifier les associations Group Reply/Check</h2>
-<p>Appliquez des modifications aux associations Group Reply/Check existantes pour garantir le fonctionnement efficace de votre réseau.</p>
-EOF;
-$l['helpPage']['mngradgroupreplyedit'] = $l['helpPage']['mngradgroupcheckedit'];
 
-$l['helpPage']['mngradgroupcheckdel'] = <<<EOF
-<h2 class="fs-6">Supprimer les associations Group Reply/Check</h2>
-<p>Supprimez les associations Group Reply/Check inutiles afin de maintenir votre base de données à jour et organisée.</p>
-EOF;
-$l['helpPage']['mngradgroupreplydel'] = $l['helpPage']['mngradgroupcheckdel'];
-
-$l['helpPage']['mngradgroups'] = <<<EOF
-<h1 class="fs-5">Gestion des Groupes</h1>
-<p>Gérez efficacement les associations Group Reply et Group Check au sein des tables radgroupreply/radgroupcheck.</p>
-EOF;
-$l['helpPage']['mngradgroups'] .= $l['helpPage']['mngradgroupreplynew'] . $l['helpPage']['mngradgroupreplylist']
-                                . $l['helpPage']['mngradgroupchecksearch'] . $l['helpPage']['mngradgroupcheckedit']
-                                . $l['helpPage']['mngradgroupcheckdel'];
 
 // ip pool help pages
 $l['helpPage']['mngradippoolnew'] = <<<EOF
@@ -1369,7 +1484,6 @@ $l['helpPage']['mngradippool'] = <<<EOF
 <h1 class="fs-5">Gestion des Pools d'IP</h1>
 <p>Les pools d'IP sont des groupes d'adresses IP qui peuvent être attribués à divers équipements, machines virtuelles ou applications au sein d'un réseau. La gestion des pools d'IP est importante pour s'assurer que suffisamment d'adresses IP sont disponibles pour tous les équipements qui en ont besoin, tout en évitant l'utilisation d'adresses IP dupliquées ou invalides.</p>
 EOF;
-
 
 $l['helpPage']['mngradippool'] .= $l['helpPage']['mngradippoolnew'] . $l['helpPage']['mngradippoollist']
                                 . $l['helpPage']['mngradippooledit'] . $l['helpPage']['mngradippooldel'];
@@ -1398,9 +1512,7 @@ update request {
 <p><i>Cette opération effectue une recherche dans la table radhuntgroup en utilisant l'adresse IP comme clé pour retourner le nom du groupe de chasse (huntgroup). Elle ajoute ensuite une paire attribut/valeur à la requête, où le nom de l'attribut est Huntgroup-Name et sa valeur correspond à ce qui a été retourné par la requête SQL. Si la requête ne trouve rien, la valeur sera une chaîne vide.</i></p>
 EOF;
 
-
 $l['helpPage']['mngradhuntdel'] = "Pour supprimer une entrée de huntgroup de la base de données, vous devez fournir l'IP/Hôte et l'ID de port du huntgroup";
-
 $l['helpPage']['mngradhuntnew'] = "";
 $l['helpPage']['mngradhuntlist'] = "";
 $l['helpPage']['mngradhuntedit'] = "";
@@ -1410,7 +1522,6 @@ $l['helpPage']['mnghsdel'] = "Pour supprimer un hotspot de la base de données, 
 $l['helpPage']['mnghsedit'] = "Vous pouvez modifier ci-dessous les détails du hotspot<br/>";
 $l['helpPage']['mnghsnew'] = "Vous pouvez renseigner ci-dessous les détails pour ajouter un nouveau hotspot dans la base de données";
 $l['helpPage']['mnghslist'] = "Liste de tous les hotspots de la base de données. Vous pouvez utiliser les liens rapides pour modifier ou supprimer un hotspot de la base de données.";
-
 
 $l['helpPage']['configuser'] = <<<EOF
 <h2 class="fs-6">Paramètres Utilisateur</h2>
@@ -1466,7 +1577,6 @@ $l['helpPage']['configlogging'] = <<<EOF
         Par exemple : <code>/var/log/boot.log</code></li>
 </ul>
 EOF;
-
 
 $l['helpPage']['configinterface'] = <<<EOF
 <h2 class="fs-6">Paramètres de l'Interface</h2>
@@ -1543,7 +1653,6 @@ $l['helpPage']['configmainttestuser'] = <<<EOF
 </ul>
 EOF;
 
-
 $l['helpPage']['configmaintdisconnectuser'] = <<<EOF
 <h1 class="fs-5">Déconnecter un Utilisateur</h1>
 <p>Envoyez des paquets PoD (Packet of Disconnect) ou CoA (Change of Authority) au serveur NAS (MikroTik) pour déconnecter un utilisateur de force et mettre fin à sa session sur un NAS donné.</p>
@@ -1618,7 +1727,6 @@ $l['helpPage']['graphmain'] = '<h1 class="fs-5">Graphiques</h1>'
                             . $l['helpPage']['graphsoverallupload'] . $l['helpPage']['graphsoveralllogins']
                             . $l['helpPage']['graphsalltimetrafficcompare'] . $l['helpPage']['graphsloggedusers'];
 
-
 $l['helpPage']['rephistory'] = "Liste toutes les activités effectuées sur les éléments de gestion et fournit des informations sur <br/>
 la date de création, l'auteur de la création ainsi que l'historique des dates et des auteurs de mise à jour";
 $l['helpPage']['replastconnect'] = "Liste toutes les tentatives de connexion au serveur RADIUS, qu'elles soient réussies ou échouées";
@@ -1626,7 +1734,6 @@ $l['helpPage']['replogsboot'] = <<<EOF
 Le <strong>{$l['Intro']['replogsboot.php']}</strong> vous permet de surveiller le journal de démarrage du système d'exploitation, ce qui équivaut à exécuter la commande <kbd>dmesg</kbd>.
 Vous pouvez personnaliser votre affichage en spécifiant le nombre de lignes et en appliquant des filtres pour affiner les résultats.
 EOF;
-
 $l['helpPage']['replogsdaloradius'] = <<<EOF
 La <strong>{$l['Intro']['replogsdaloradius.php']}</strong> vous permet de surveiller les journaux d'activité de daloRADIUS.
 Personnalisez le nombre de lignes et filtrez les logs par requêtes (queries), notifications (notices), insertions (inserts) ou sélections (selects).
@@ -1635,19 +1742,17 @@ $l['helpPage']['replogsradius'] = <<<EOF
 La <strong>{$l['Intro']['replogsradius.php']}</strong> vous permet de surveiller les journaux d'événements de freeRADIUS,
 avec un nombre de lignes personnalisable et des filtres disponibles pour les types de messages tels que 'Auth', 'Info' ou 'Error'.
 EOF;
-
 $l['helpPage']['replogssystem'] = <<<EOF
 La <strong>{$l['Intro']['replogssystem.php']}</strong> vous permet de surveiller les journaux système, tels que syslog et messages,
 avec un nombre de lignes personnalisable et des filtres optionnels pour affiner votre affichage.
 EOF;
-
 $l['helpPage']['rephb'] = "";
 $l['helpPage']['rephbdashboard'] = "";
 $l['helpPage']['repbatch'] = "";
 $l['helpPage']['repbatchlist'] = "";
 $l['helpPage']['mngbatchlist'] = "";
 $l['helpPage']['mngbatchdel'] = "";
-$l['helpPage']['repbatchdetails'] = "Provides details on a specific batch";
+$l['helpPage']['repbatchdetails'] = "Fournit les détails d'un lot spécifique";
 
 $l['helpPage']['replogs'] = <<<EOF
 <h1 class="fs-5">Logs</h1>
@@ -1681,9 +1786,7 @@ $l['helpPage']['repstatus'] = <<<EOF
 <p>Affiche des informations générales sur le démon FreeRADIUS et le serveur de base de données MySQL.</p>
 EOF;
 $l['helpPage']['reptopusers'] = "Enregistrements des meilleurs utilisateurs. Ceux listés ci-dessous ont obtenu la plus forte consommation de temps de session ou d'utilisation de bande passante. Liste des utilisateurs de la catégorie : ";
-$l['helpPage']['repusername'] = "Enregistrements trouvés pour l'utilisateur :";
 $l['helpPage']['reponline'] = "Le tableau suivant répertorie les utilisateurs qui sont actuellement connectés au système. Il est fort possible qu'il y ait des connexions figées (stale), ce qui signifie que les utilisateurs ont été déconnectés mais que le NAS n'a pas envoyé ou n'a pas pu envoyer de paquet d'accounting STOP au serveur RADIUS.";
-
 
 $l['helpPage']['mnglistall'] = "Liste des utilisateurs dans la base de données";
 $l['helpPage']['mngsearch'] = "Recherche de l'utilisateur : ";
@@ -1729,7 +1832,6 @@ $l['helpPage']['acctcustom_short'] = <<<EOF
 <p>Fournit la requête personnalisée la plus flexible à exécuter sur la base de données. Vous pouvez ajuster à votre convenance les paramètres de la requête dans la barre latérale gauche.</p>
 EOF;
 
-
 $l['helpPage']['acctcustom'] = <<<EOF
 
 <h2 class="fs-6">Requête personnalisée</h2>
@@ -1757,12 +1859,12 @@ $l['helpPage']['acctmain'] = '<h1 class="fs-5">Comptabilité générale</h1>'
 <p>Fournit des informations sur les différents hotspots gérés, des comparaisons ainsi que d'autres informations utiles.</p>
 EOF;
 
-// section de comptabilité des hotspots
-$l['helpPage']['accthotspotaccounting'] = "
-Fournit des informations complètes sur la comptabilité de toutes les sessions provenant de ce hotspot spécifique.
-Cette liste est calculée en ne répertoriant que les enregistrements de la table radacct dont le champ CalledStationId
-correspond à l'adresse MAC d'un hotspot enregistrée dans la base de données de gestion des hotspots. <br/>
-";
+// accounting hotspot section
+$l['helpPage']['accthotspotaccounting'] = <<<EOF
+    Fournit des informations complètes sur la comptabilité de toutes les sessions provenant de ce hotspot spécifique.
+    Cette liste est calculée en ne répertoriant que les enregistrements de la table radacct dont le champ CalledStationId
+    correspond à l'adresse MAC d'un hotspot enregistrée dans la base de données de gestion des hotspots.
+EOF;
 $l['helpPage']['accthotspotcompare'] = <<<EOF
 
 <h1 class="fs-5">Comparaison des hotspots</h1>
@@ -1786,15 +1888,12 @@ Cette section fournit des comparaisons graphiques entre les différents hotspots
 </ul>
 </p>
 EOF;
-$l['helpPage']['accthotspot'] = "
-<h200><b>Comptabilité des hotspots</b></h200> -
-    Fournit des informations complètes sur la comptabilité de toutes les sessions provenant de ce hotspot spécifique.
-<br/>
-<h200><b>Comparaison des hotspots</b></h200> -
-    Fournit des informations comptables de base permettant de comparer tous les hotspots actifs trouvés dans la base de données.
-    Fournit un graphique présentant les différentes comparaisons effectuées.
-<br/>
-";
+$l['helpPage']['accthotspot'] = <<<EOF
+<h1 class="fs-5">Comptabilité des hotspots</h1>
+<p>Fournit des informations complètes sur la comptabilité de toutes les sessions provenant de ce hotspot spécifique.</p>
+<h1 class="fs-5">Comparaison des hotspots</h1>
+<p>Fournit des informations comptables de base permettant de comparer tous les hotspots actifs trouvés dans la base de données. Fournit un graphique présentant les différentes comparaisons effectuées.</p>
+EOF;
 
 $l['helpPage']['acctmaintenance'] = <<<EOF
 
@@ -1830,6 +1929,57 @@ $l['helpPage']['gisviewmap'] = <<<EOF
 <p>En cliquant sur un hotspot, vous pouvez accéder à des informations plus détaillées le concernant, notamment ses coordonnées de contact et d'autres informations pertinentes.</p>
 EOF;
 
+// Open-only maintenance uses new keys so legacy stale-session translations cannot change its meaning.
+$l['maintenance'] = [
+    'title' => 'Maintenance des sessions ouvertes',
+    'history' => 'Supprimer l\'historique de comptabilité (tous les enregistrements)',
+    'help' => <<<'HTML'
+    <h2 class="fs-6">Avant de commencer</h2><p>Un enregistrement de comptabilité ouvert n'est pas forcément obsolète. Cet outil ne vérifie ni l'activité de l'utilisateur ni la connectivité du NAS.</p><h2 class="fs-6">Actions</h2><ul><li><strong>Fermer les sessions</strong> conserve la consommation enregistrée et marque les lignes sélectionnées comme fermées avec <code>Admin-Reset</code>. Les utilisateurs ne sont pas déconnectés du NAS.</li><li><strong>Supprimer les enregistrements</strong> supprime définitivement les lignes ouvertes sélectionnées ainsi que leurs données de consommation.</li></ul><h2 class="fs-6">Portée et confirmation</h2><p>La correspondance du nom d'utilisateur est exacte, selon la collation de la base de données. Une date correspond aux sessions démarrées strictement avant minuit à cette date, dans le fuseau horaire de la base de données de comptabilité / du serveur.</p><p>Prévisualisez chaque opération avant de la confirmer. Un aperçu contient au maximum 100 lignes, expire après 10 minutes et ne peut être utilisé qu'une seule fois. Les lignes modifiées ou devenues inéligibles sont ignorées.</p>
+    HTML,
+    'close' => 'Fermer les sessions',
+    'delete' => 'Supprimer les enregistrements',
+    'details' => 'Détails',
+    'openWarning' => 'Les sessions ouvertes peuvent être encore actives.',
+    'openHelp' => 'Seuls les enregistrements dont l\'heure d\'arrêt est absente ou à zéro (ancien format) sont éligibles. Aucune détection d\'inactivité n\'est effectuée.',
+    'dateHelp' => 'La portée par date signifie que la session a DÉMARRÉ AVANT la date sélectionnée, exclusivement à 00:00:00 dans le fuseau horaire de la base de données de comptabilité / du serveur (et non celui de votre navigateur). Il ne s\'agit pas d\'un seuil de dernière activité.',
+    'selectTitle' => 'Sélectionner les sessions',
+    'closeSummary' => 'Conserver les données de comptabilité et marquer les sessions sélectionnées comme fermées.',
+    'deleteSummary' => 'Supprimer définitivement les enregistrements de comptabilité ouverts sélectionnés.',
+    'closeHelp' => 'Les enregistrements sont fermés maintenant avec la cause de fin manuelle Admin-Reset. Les utilisateurs ne sont pas déconnectés du NAS. La durée et les compteurs de trafic enregistrés sont conservés tels quels ; les futures mises à jour de comptabilité ne sont pas garanties.',
+    'deleteHelp' => 'La suppression est irréversible. La consommation enregistrée est définitivement supprimée et les rapports ou totaux de consommation peuvent changer. L\'historique des sessions fermées n\'est pas supprimé par cet outil.',
+    'scope' => 'Sélectionner la portée',
+    'username' => 'Nom d\'utilisateur',
+    'date' => 'Début de session avant la date',
+    'value' => 'Nom d\'utilisateur ou date (AAAA-MM-JJ)',
+    'filterHelp' => 'Modifier ce filtre nécessite un nouvel aperçu.',
+    'filterDetails' => 'La correspondance du nom d\'utilisateur suit la collation de la base de données de comptabilité ; la recherche par caractères génériques n\'est pas prise en charge.',
+    'preview' => 'Prévisualiser les enregistrements correspondants',
+    'previewTitle' => 'Aperçu',
+    'previewDetails' => 'Détails de l\'aperçu',
+    'count' => '%d enregistrements correspondants au moment du comptage ; %d enregistrements dans cet aperçu. Maximum %d par opération, triés par ID de comptabilité. Seuls les enregistrements affichés peuvent être modifiés. Relancez l\'aperçu pour un autre lot ; le nombre peut changer pendant les mises à jour de comptabilité.',
+    'concurrency' => 'La confirmation expire après 10 minutes et est à usage unique. Les enregistrements modifiés par des mises à jour Interim/Stop ou devenus inéligibles sont ignorés. Les nouveaux enregistrements correspondants ne sont jamais ajoutés à cette opération.',
+    'id' => 'ID de comptabilité',
+    'nas' => 'Adresse du NAS',
+    'start' => 'Début de session',
+    'activity' => 'Heure de mise à jour enregistrée',
+    'seconds' => 'Secondes enregistrées',
+    'input' => 'Octets entrants enregistrés',
+    'output' => 'Octets sortants enregistrés',
+    'activityHelp' => 'L\'heure de mise à jour n\'est affichée que si le schéma de comptabilité fournit acctupdatetime. Les valeurs manquantes sont affichées par un tiret. Ces valeurs de la base de données ne prouvent ni l\'inactivité ni la connectivité du NAS.',
+    'closeSelectionOne' => '%d session sélectionnée',
+    'closeSelectionMany' => '%d sessions sélectionnées',
+    'deleteSelectionOne' => '%d enregistrement sélectionné',
+    'deleteSelectionMany' => '%d enregistrements sélectionnés',
+    'closeConfirmOne' => 'Fermer %d session',
+    'closeConfirmMany' => 'Fermer %d sessions',
+    'deleteConfirmOne' => 'Supprimer définitivement %d enregistrement',
+    'deleteConfirmMany' => 'Supprimer définitivement %d enregistrements',
+    'empty' => 'Aucun enregistrement ouvert correspondant. Rien n\'a été modifié.',
+    'result' => '%s : %d réellement affectés, %d enregistrements modifiés ou inéligibles ignorés, %d en échec. Relancez l\'aperçu avant toute autre opération.',
+    'invalid' => 'Requête, filtre, jeton CSRF invalide ou confirmation expirée. Rien n\'a été modifié. Créez un nouvel aperçu.',
+    'error' => 'Impossible de lire les enregistrements de comptabilité. Aucune opération n\'a été effectuée.',
+];
+
 $l['helpPage']['gismain'] = <<<EOF
 
 <p>La <strong>fonctionnalité SIG</strong> fournit une représentation cartographique des emplacements des hotspots à travers le monde.</p>
@@ -1841,85 +1991,69 @@ $l['helpPage']['gismain'] = <<<EOF
 </ul>
 EOF;
 
-/* ********************************************************************************** */
 
-$l['messages']['noCheckAttributesForUser'] = "Cet utilisateur n'a aucun attribut de vérification qui lui est associé";
-$l['messages']['noReplyAttributesForUser'] = "Cet utilisateur n'a aucun attribut de réponse qui lui est associé";
-
-$l['messages']['noCheckAttributesForGroup'] = "Ce groupe n'a aucun attribut de vérification qui lui est associé";
-$l['messages']['noReplyAttributesForGroup'] = "Ce groupe n'a aucun attribut de réponse qui lui est associé";
-
-$l['messages']['nogroupdefinedforuser'] = "Cet utilisateur n'est associé à aucun groupe";
-$l['messages']['wouldyouliketocreategroup'] = "Souhaitez-vous en créer un ?";
-
-$l['messages']['missingratetype'] = "erreur : type de tarif manquant pour la suppression";
-$l['messages']['missingtype'] = "erreur : type manquant";
-$l['messages']['missingcardbank'] = "erreur : cardbank manquant";
-$l['messages']['missingrate'] = "erreur : tarif manquant";
-$l['messages']['success'] = "succès";
-$l['messages']['gisedit1'] = "Bienvenue, vous êtes actuellement en mode Édition";
-$l['messages']['gisedit2'] = "Supprimer le marqueur actuel de la carte et de la base de données ?";
-$l['messages']['gisedit3'] = "Veuillez saisir le nom du HotSpot";
-$l['messages']['gisedit4'] = "Ajouter le marqueur actuel à la base de données ?";
-$l['messages']['gisedit5'] = "Veuillez saisir le nom du HotSpot";
-$l['messages']['gisedit6'] = "Veuillez saisir l'adresse MAC du Hotspot";
-
-$l['messages']['gismain1'] = "Le code d'enregistrement de l'API Google Maps a été mis à jour avec succès";
-$l['messages']['gismain2'] = "erreur : impossible d'ouvrir le fichier en écriture :";
-$l['messages']['gismain3'] = "Vérifiez les permissions du fichier. Le fichier doit être accessible en écriture par l'utilisateur/groupe du serveur web";
-$l['messages']['gisviewwelcome'] = "Bienvenue dans Enginx Visual Maps";
-
-$l['messages']['loginerror'] = <<<EOF
-
-<h1 class="fs-5">Impossible de se connecter.</h1>
-<p>Cela se produit généralement pour l'une des raisons suivantes :
-    <ul>
-        <li>nom d'utilisateur et/ou mot de passe incorrect ;</li>
-        <li>un administrateur est déjà connecté<br>(une seule instance est autorisée) ;</li>
-        <li>il semble y avoir plusieurs utilisateurs « administrator » dans la base de données.</li>
-    </ul>
-</p>
-EOF;
-
-$l['buttons']['savesettings'] = "Enregistrer les paramètres";
-$l['buttons']['apply'] = "Appliquer";
-
-$l['menu']['Home'] = "Accueil";
-$l['menu']['Managment'] = "Gestion";
-$l['menu']['Reports'] = "Rapports";
-$l['menu']['Accounting'] = "Comptabilité";
-$l['menu']['Billing'] = "Facturation";
-$l['menu']['Gis'] = "SIG";
-$l['menu']['Graphs'] = "Graphiques";
-$l['menu']['Config'] = "Configuration";
-$l['menu']['Help'] = "Aide";
-
-$l['submenu']['General'] = "Général";
-$l['submenu']['Reporting'] = "Rapports";
-$l['submenu']['Maintenance'] = "Maintenance";
-$l['submenu']['Operators'] = "Opérateurs";
-$l['submenu']['Backup'] = "Sauvegarde";
-$l['submenu']['Logs'] = "Journaux";
-$l['submenu']['Status'] = "État";
-$l['submenu']['Batch Users'] = "Utilisateurs en lot";
-$l['submenu']['Dashboard'] = "Tableau de bord";
-$l['submenu']['Users'] = "Utilisateurs";
-$l['submenu']['Hotspots'] = "Hotspots";
-$l['submenu']['Nas'] = "NAS";
-$l['submenu']['User-Groups'] = "Groupes d'utilisateurs";
-$l['submenu']['Profiles'] = "Profils";
-$l['submenu']['HuntGroups'] = "Groupes de recherche";
-$l['submenu']['Attributes'] = "Attributs";
-$l['submenu']['Realm/Proxy'] = "Realm/Proxy";
-$l['submenu']['IP-Pool'] = "Pool d'adresses IP";
-$l['submenu']['POS'] = "POS";
-$l['submenu']['Plans'] = "Forfaits";
-$l['submenu']['Rates'] = "Tarifs";
-$l['submenu']['Merchant-Transactions'] = "Transactions commerçant";
-$l['submenu']['Billing-History'] = "Historique de facturation";
-$l['submenu']['Invoices'] = "Factures";
-$l['submenu']['Payments'] = "Paiements";
-$l['submenu']['Custom'] = "Personnalisé";
-$l['submenu']['Hotspot'] = "Hotspot";
-$l['submenu']['Mail'] = "E-mail";
-
+// Server Status page (rep-stat-server.php)
+$l['serverStatus'] = [
+    'refresh' => 'Actualiser',
+    'notAvailable' => 'N/D',
+    'cpuLoad' => 'Charge CPU',
+    'load1m' => '1 min',
+    'load5m' => '5 min',
+    'load15m' => '15 min',
+    'cores' => 'cœurs',
+    'core' => 'cœur',
+    'statusNormal' => 'Normale',
+    'statusElevated' => 'Élevée',
+    'statusHigh' => 'Haute',
+    'memoryRam' => 'Mémoire (RAM)',
+    'available' => 'Disponible',
+    'rootDisk' => 'Disque racine (/)',
+    'freeOf' => '%s libres sur %s',
+    'systemUptime' => 'Temps de fonctionnement du système',
+    'systemAndEnvironment' => 'Système et environnement',
+    'hostname' => 'Nom d\'hôte',
+    'operatingSystem' => 'Système d\'exploitation',
+    'kernelAndArch' => 'Noyau / Architecture',
+    'processor' => 'Processeur',
+    'serverDateTime' => 'Date et heure du serveur',
+    'daloVersion' => 'Version de daloRADIUS',
+    'phpRuntime' => 'Environnement PHP',
+    'webServer' => 'Serveur web',
+    'database' => 'Base de données',
+    'dbConnected' => 'Connectée',
+    'dbUnavailable' => 'Indisponible',
+    'dbUptime' => 'temps de fonctionnement',
+    'freeradiusDaemon' => 'Démon FreeRADIUS',
+    'daemonRunningLocal' => 'En cours d\'exécution (local)',
+    'daemonNotDetectedLocal' => 'Non détecté localement',
+    'daemonRemoteHint' => 'FreeRADIUS peut s\'exécuter sur un hôte ou un conteneur distinct.',
+    'loadAverage' => 'Charge moyenne',
+    'memoryBreakdown' => 'Répartition de la mémoire',
+    'memUsed' => 'Utilisée',
+    'memReclaimable' => 'Récupérable / Cache',
+    'memFree' => 'Libre',
+    'memAvailable' => 'Disponible',
+    'memTotal' => 'Total',
+    'swap' => 'Swap',
+    'swapNotConfigured' => 'Non configuré',
+    'storageFilesystems' => 'Stockage et systèmes de fichiers',
+    'mountPoint' => 'Point de montage',
+    'fsType' => 'Type',
+    'usedTotal' => 'Utilisé / Total',
+    'freeSpace' => 'Libre',
+    'usage' => 'Utilisation',
+    'noStorageData' => 'Aucune information sur les systèmes de fichiers disponible.',
+    'networkInterfaces' => 'Interfaces réseau',
+    'showVirtualInterfaces' => 'Afficher les interfaces virtuelles (%d)',
+    'ifaceName' => 'Interface',
+    'ifaceStatus' => 'État',
+    'ifaceIpv4' => 'Adresse IPv4',
+    'ifaceIpv6' => 'Adresse IPv6',
+    'ifaceMac' => 'Adresse MAC',
+    'ifaceTraffic' => 'Trafic (RX / TX)',
+    'ifaceVirtualBadge' => 'virtuelle',
+    'stateUp' => 'UP',
+    'stateDown' => 'DOWN',
+    'stateUnknown' => 'INCONNU',
+    'noNetworkInterfaces' => 'Aucune interface réseau détectée.',
+];
