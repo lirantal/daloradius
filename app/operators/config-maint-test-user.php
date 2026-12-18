@@ -246,7 +246,7 @@
             "name" => "password",
             "caption" => t('all','Password'),
             "type" => "password",
-            "value" => ((isset($password)) ? $password : ""),
+            "value" => "",
             "tooltipText" => "Password for the user being tested. (Required)"
         );
         $input_descriptors0[] = array(
