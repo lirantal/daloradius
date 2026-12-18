@@ -67,16 +67,59 @@ print_spinner() {
     printf "\b"
 }
 
+# Escape a password for a MariaDB option-file value.
+escape_mysql_option_value() {
+    local value="$1"
+    value=${value//\\/\\\\}
+    value=${value//\"/\\\"}
+    value=${value//$'\n'/\\n}
+    printf '%s' "$value"
+}
+
+# Escape a password for a MariaDB SQL string literal.
+escape_mysql_sql_string() {
+    local value="$1"
+    value=${value//\\/\\\\}
+    value=${value//\'/\'\'}
+    printf '%s' "$value"
+}
+
+# Escape a value for a quoted FreeRADIUS configuration string.
+escape_freeradius_string() {
+    local value="$1"
+    local single_quote="'"
+    local escaped_quote="\\'"
+
+    # FreeRADIUS quoted configuration strings cannot contain literal newlines.
+    if [[ "$value" == *$'\n'* || "$value" == *$'\r'* ]]; then
+        return 1
+    fi
+
+    value=${value//\\/\\\\}
+    value=${value//"$single_quote"/"$escaped_quote"}
+
+    printf '%s' "$value"
+}
+
+# Escape characters with special meaning in a sed replacement using / as delimiter.
+escape_sed_replacement() {
+    printf '%s' "$1" | sed -e 's/[\/&\\]/\\&/g'
+}
+
 mariadb_init_conf() {
+    local escaped_db_pass
+
     echo -n "[+] Initializing MariaDB configuration... "
     MARIADB_CLIENT_FILENAME="$(mktemp -qu).conf"
+    escaped_db_pass=$(escape_mysql_option_value "$DB_PASS")
+
     if ! cat << EOF > "${MARIADB_CLIENT_FILENAME}"
 [client]
 database=${DB_SCHEMA}
 host=${DB_HOST}
 port=${DB_PORT}
 user=${DB_USER}
-password=${DB_PASS}
+password="${escaped_db_pass}"
 EOF
     then
         print_red "KO"
@@ -206,10 +249,23 @@ SQL
 
 # Function to initialize MariaDB database and user
 mariadb_db_init() {
+    local escaped_db_pass
+
     echo -n "[+] Initializing MariaDB database and user... "
+    escaped_db_pass=$(escape_mysql_sql_string "$DB_PASS"; printf '\001')
+    escaped_db_pass=${escaped_db_pass%$'\001'}
+
     if ! mariadb -u root <<SQL >/dev/null 2>&1
+SET SESSION sql_mode = TRIM(
+    BOTH ',' FROM
+    REPLACE(
+        CONCAT(',', @@SESSION.sql_mode, ','),
+        ',NO_BACKSLASH_ESCAPES,',
+        ','
+    )
+);
 CREATE DATABASE ${DB_SCHEMA};
-GRANT ALL ON ${DB_SCHEMA}.* TO '${DB_USER}'@'${DB_HOST}' IDENTIFIED BY '${DB_PASS}';
+GRANT ALL ON ${DB_SCHEMA}.* TO '${DB_USER}'@'${DB_HOST}' IDENTIFIED BY '${escaped_db_pass}';
 FLUSH PRIVILEGES;
 SQL
     then
@@ -236,14 +292,25 @@ freeradius_install() {
 
 # Function to set up freeRADIUS SQL module
 freeradius_setup_sql_mod() {
+    local escaped_db_pass
+
     echo -n "[+] Setting up freeRADIUS SQL module... "
+
+    if ! escaped_db_pass=$(escape_freeradius_string "$DB_PASS"); then
+        print_red "KO"
+        echo "[!] Database password contains unsupported newline characters for FreeRADIUS configuration." >&2
+        exit 1
+    fi
+
+    escaped_db_pass=$(escape_sed_replacement "$escaped_db_pass")
+
     if ! sed -Ei '/^[\t\s#]*tls\s+\{/, /[\t\s#]*\}/ s/^/#/' "${FREERADIUS_MODS_AVAIL_PATH}/sql" >/dev/null 2>&1 || \
        ! sed -Ei 's/^[\t\s#]*dialect\s+=\s+.*$/\tdialect = "mysql"/g' "${FREERADIUS_MODS_AVAIL_PATH}/sql" >/dev/null 2>&1 || \
        ! sed -Ei 's/^[\t\s#]*driver\s+=\s+"rlm_sql_null"/\tdriver = "rlm_sql_\${dialect}"/g' "${FREERADIUS_MODS_AVAIL_PATH}/sql" >/dev/null 2>&1 || \
        ! sed -Ei "s/^[\t\s#]*server\s+=\s+\"localhost\"/\tserver = \"${DB_HOST}\"/g" "${FREERADIUS_MODS_AVAIL_PATH}/sql" >/dev/null 2>&1 || \
        ! sed -Ei "s/^[\t\s#]*port\s+=\s+[0-9]+/\tport = ${DB_PORT}/g" "${FREERADIUS_MODS_AVAIL_PATH}/sql" >/dev/null 2>&1 || \
        ! sed -Ei "s/^[\t\s#]*login\s+=\s+\"radius\"/\tlogin = \"${DB_USER}\"/g" "${FREERADIUS_MODS_AVAIL_PATH}/sql" >/dev/null 2>&1 || \
-       ! sed -Ei "s/^[\t\s#]*password\s+=\s+\"radpass\"/\tpassword = \"${DB_PASS}\"/g" "${FREERADIUS_MODS_AVAIL_PATH}/sql" >/dev/null 2>&1 || \
+       ! sed -Ei "s/^[\t\s#]*password\s+=\s+\"radpass\"/\tpassword = '${escaped_db_pass}'/g" "${FREERADIUS_MODS_AVAIL_PATH}/sql" >/dev/null 2>&1 || \
        ! sed -Ei "s/^[\t\s#]*radius_db\s+=\s+\"radius\"/\tradius_db = \"${DB_SCHEMA}\"/g" "${FREERADIUS_MODS_AVAIL_PATH}/sql" >/dev/null 2>&1 || \
        ! sed -Ei 's/^[\t\s#]*read_clients\s+=\s+.*$/\tread_clients = yes/g' "${FREERADIUS_MODS_AVAIL_PATH}/sql" >/dev/null 2>&1 || \
        ! sed -Ei 's/^[\t\s#]*client_table\s+=\s+.*$/\tclient_table = "nas"/g' "${FREERADIUS_MODS_AVAIL_PATH}/sql" >/dev/null 2>&1 || \
@@ -577,13 +644,67 @@ daloradius_setup_required_files() {
     ( sed -Ei "s/^.*CONFIG_DB_HOST'\].*$/\$configValues['CONFIG_DB_HOST'] = '${DB_HOST}';/" "${DALORADIUS_CONF_FILE}" >/dev/null 2>&1 && \
       sed -Ei "s/^.*CONFIG_DB_PORT'\].*$/\$configValues['CONFIG_DB_PORT'] = '${DB_PORT}';/" "${DALORADIUS_CONF_FILE}" >/dev/null 2>&1 && \
       sed -Ei "s/^.*CONFIG_DB_USER'\].*$/\$configValues['CONFIG_DB_USER'] = '${DB_USER}';/" "${DALORADIUS_CONF_FILE}" >/dev/null 2>&1 && \
-      sed -Ei "s/^.*CONFIG_DB_PASS'\].*$/\$configValues['CONFIG_DB_PASS'] = '${DB_PASS}';/" "${DALORADIUS_CONF_FILE}" >/dev/null 2>&1 && \
       sed -Ei "s/^.*CONFIG_DB_NAME'\].*$/\$configValues['CONFIG_DB_NAME'] = '${DB_SCHEMA}';/" "${DALORADIUS_CONF_FILE}" >/dev/null 2>&1 ) &
     print_spinner $!
     wait $!
     if [ $? -ne 0 ]; then
         print_red "KO"
         print_red "[!] Failed to setup daloRADIUS configuration file. Aborting." >&2
+        exit 1
+    fi
+
+    # Generate a valid PHP string literal for the database password.
+    local config_tmp
+    config_tmp=$(mktemp "${DALORADIUS_CONF_FILE}.XXXXXX") || {
+        print_red "KO"
+        print_red "[!] Failed to create temporary configuration file. Aborting." >&2
+        exit 1
+    }
+
+    if ! DALORADIUS_DB_PASS="$DB_PASS" php /dev/stdin "${DALORADIUS_CONF_FILE}" "${config_tmp}" <<'PHP'
+<?php
+$file = $argv[1];
+$output = $argv[2];
+$contents = file_get_contents($file);
+
+if ($contents === false) {
+    exit(1);
+}
+
+$pattern = '~^[ \t]*\$configValues\[\'CONFIG_DB_PASS\'\][ \t]*=.*;[ \t]*$~m';
+$count = 0;
+
+$updated = preg_replace_callback(
+    $pattern,
+    function () {
+        return "\$configValues['CONFIG_DB_PASS'] = "
+            . var_export(getenv("DALORADIUS_DB_PASS"), true) . ";";
+    },
+    $contents,
+    -1,
+    $count
+);
+
+if ($updated === null || $count !== 1) {
+    fwrite(STDERR, "Expected exactly one CONFIG_DB_PASS assignment.\n");
+    exit(1);
+}
+
+if (file_put_contents($output, $updated) === false) {
+    exit(1);
+}
+PHP
+    then
+        rm -f "${config_tmp}"
+        print_red "KO"
+        print_red "[!] Failed to write database password to PHP configuration. Aborting." >&2
+        exit 1
+    fi
+
+    if ! mv "${config_tmp}" "${DALORADIUS_CONF_FILE}"; then
+        rm -f "${config_tmp}"
+        print_red "KO"
+        print_red "[!] Failed to replace daloRADIUS configuration file. Aborting." >&2
         exit 1
     fi
 
