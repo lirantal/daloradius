@@ -40,7 +40,7 @@
     foreach (array('username', 'nas_id', 'packetType', 'customAttributes', 'port',
                    'debug', 'timeout', 'retries', 'count', 'requests', 'simulate',
                    'dictionary', 'radius_addr', 'radius_port', 'secret', 'password',
-                   'password1', 'password2', 'csrf_token') as $control) {
+                   'csrf_token') as $control) {
         foreach (array('_GET', '_POST', '_REQUEST') as $source) {
             if (isset(${$source}[$control]) && !is_string(${$source}[$control])) {
                 $invalidControls = true;
@@ -141,8 +141,7 @@
 
                     $simulate = (isset($_POST['simulate']) && $_POST['simulate'] === "on");
 
-                    $password1 = (isset($_POST['password1']) && !empty(trim($_POST['password1']))) ? trim($_POST['password1']) : "";
-                    $password2 = (isset($_POST['password2']) && !empty(trim($_POST['password2']))) ? trim($_POST['password2']) : "";
+                    $password = (isset($_POST['password']) && !empty(trim($_POST['password']))) ? trim($_POST['password']) : "";
 
                     // this will be passed to RadClient::check_connectivity()
                     $params =  array(
@@ -162,17 +161,11 @@
 
 
                     $error = false;
-                    if (empty($password1)) {
+                    if (empty($password)) {
                         $error = true;
                         $failureMsg = "The provided password is empty or invalid";
-                    } else if (empty($password2)) {
-                        $error = true;
-                        $failureMsg = "The provided password (confirmation) is empty or invalid";
-                    } else if ($password1 !== $password2) {
-                        $error = true;
-                        $failureMsg = "Password and password (confirmation) should match";
                     } else {
-                        $params["password"] = $password1;
+                        $params["password"] = $password;
                         $params["password_type"] = "User-Password";
                     }
 
@@ -250,18 +243,11 @@
             "tooltipText" => "Username to authenticate against the RADIUS server. (Required)"
         );
         $input_descriptors0[] = array(
-            "name" => "password1",
+            "name" => "password",
             "caption" => t('all','Password'),
             "type" => "password",
-            "value" => ((isset($password)) ? $password : ""),
+            "value" => "",
             "tooltipText" => "Password for the user being tested. (Required)"
-        );
-        $input_descriptors0[] = array(
-            "name" => "password2",
-            "caption" => t('all','Password') . " (confirmation)",
-            "type" => "password",
-            "value" => ((isset($password)) ? $password : ""),
-            "tooltipText" => "Re-enter the password to confirm it matches. (Required)"
         );
         $input_descriptors0[] = array(
             "name" => "radius_addr",
