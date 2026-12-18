@@ -71,6 +71,12 @@ if ($detected_category == "mng") {
     } else {
         $detected_subcategory = $tmp[1];
     }
+} else if ($detected_category == "config") {
+    if ($tmp[1] == "operator" && count($tmp) > 2) {
+        $detected_subcategory = "operators";
+    } else {
+        $detected_subcategory = $tmp[1];
+    }
 } else {
     $detected_subcategory = $tmp[1];
 }
