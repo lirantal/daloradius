@@ -12,8 +12,8 @@ include_once implode(DIRECTORY_SEPARATOR, [ __DIR__, '..', 'common', 'includes',
 include implode(DIRECTORY_SEPARATOR, [ $configValues['OPERATORS_LIBRARY'], 'checklogin.php' ]);
 $operator = $_SESSION['operator_user'];
 
-// This page uses the same permission as the NAS list page.
-$operator_perm_file = 'mng_rad_nas_list';
+// This page uses the same permission as adding a NAS/client.
+$operator_perm_file = 'mng_rad_nas_new';
 include implode(DIRECTORY_SEPARATOR, [ $configValues['OPERATORS_LIBRARY'], 'check_operator_perm.php' ]);
 include_once implode(DIRECTORY_SEPARATOR, [ $configValues['OPERATORS_LANG'], 'main.php' ]);
 include implode(DIRECTORY_SEPARATOR, [ $configValues['COMMON_INCLUDES'], 'validation.php' ]);
