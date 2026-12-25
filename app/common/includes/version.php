@@ -17,7 +17,7 @@
  *
  * Description:          daloRADIUS Version File
  *
- * Modification Date:    Thu Oct 8 2026
+ * Modification Date:    Fri Dec 25 2026
  *
  *********************************************************************************************************
  */
@@ -28,5 +28,5 @@ if (strpos($_SERVER['PHP_SELF'], '/common/includes/version.php') !== false) {
     exit;
 }
 
-$configValues['DALORADIUS_VERSION'] = '2.4';
-$configValues['DALORADIUS_DATE'] = '8 October 2026';
+$configValues['DALORADIUS_VERSION'] = '2.5';
+$configValues['DALORADIUS_DATE'] = '25 December 2026';
