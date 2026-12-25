@@ -30,6 +30,8 @@
     include_once("../common/includes/validation.php");
     include("../common/includes/layout.php");
 
+    require_once __DIR__ . '/../common/includes/auth_password_validation.php';
+
     // init logging variables
     $log = "visited page: ";
     $logAction = "";
@@ -107,8 +109,8 @@
             // The legacy page does not mutate or display a message for a blank
             // current password. Keep the same form behavior.
             if ($current_password !== '' && $current_password !== '0') {
-                if ($new_password1 === '' || $new_password1 === '0') {
-                    $failureMsg = "The new password you provided is empty or invalid";
+                if (!dalo_valid_new_auth_password($new_password1)) {
+                    $failureMsg = "Enter a valid new password: it must not be empty, '0', or start with a quote or backtick";
                 } else if ($new_password2 === '' || $new_password2 === '0') {
                     $failureMsg = "The new password (confirmation) you provided is empty or invalid";
                 } else if ($new_password1 !== $new_password2) {
