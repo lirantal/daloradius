@@ -22,16 +22,47 @@ function cleanup_mysql_defaults {
 }
 trap cleanup_mysql_defaults EXIT
 
+function escape_mysql_option_value {
+	local value="$1"
+
+	value=${value//\\/\\\\}
+	value=${value//\"/\\\"}
+	value=${value//$'\n'/\\n}
+
+	printf '%s' "$value"
+}
+
 function create_mysql_defaults_file {
+	local escaped_mysql_password
+
 	MYSQL_DEFAULTS_FILE=$(mktemp)
 	chmod 600 "$MYSQL_DEFAULTS_FILE"
+
+	escaped_mysql_password=$(escape_mysql_option_value "$MYSQL_PASSWORD")
+
 	{
 		printf '[client]\n'
 		printf 'host=%s\n' "$MYSQL_HOST"
 		printf 'port=%s\n' "$MYSQL_PORT"
 		printf 'user=%s\n' "$MYSQL_USER"
-		printf 'password=%s\n' "$MYSQL_PASSWORD"
+		printf 'password="%s"\n' "$escaped_mysql_password"
 	} > "$MYSQL_DEFAULTS_FILE"
+}
+
+function escape_freeradius_string {
+    local value="$1"
+    local single_quote="'"
+    local escaped_quote="\\'"
+
+    # FreeRADIUS quoted configuration strings cannot contain literal newlines.
+    if [[ "$value" == *$'\n'* || "$value" == *$'\r'* ]]; then
+        return 1
+    fi
+
+    value=${value//\\/\\\\}
+    value=${value//"$single_quote"/"$escaped_quote"}
+
+    printf '%s' "$value"
 }
 
 function escape_sed_replacement {
@@ -74,8 +105,21 @@ function tables_exist {
 function sql_config_set {
 	local key="$1"
 	local value
-	value=$(escape_sed_replacement "$2")
-	sed -i "s|^#\s*$key = .*|$key = \"$value\"|" "$RADIUS_PATH/mods-available/sql"
+
+	if ! value=$(escape_freeradius_string "$2"); then
+		echo "Value for FreeRADIUS SQL setting '$key' contains unsupported newline characters." >&2
+		return 1
+	fi
+
+	value=$(escape_sed_replacement "$value")
+	case "$key" in
+		port)
+			sed -i "s|^#\\s*$key = .*|$key = $value|" "$RADIUS_PATH/mods-available/sql"
+			;;
+		*)
+			sed -i "s|^#\\s*$key = .*|$key = '$value'|" "$RADIUS_PATH/mods-available/sql"
+			;;
+	esac
 }
 
 function configure_sql_tls {
