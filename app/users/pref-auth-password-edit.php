@@ -110,7 +110,7 @@
             // current password. Keep the same form behavior.
             if ($current_password !== '' && $current_password !== '0') {
                 if (!dalo_valid_new_auth_password($new_password1)) {
-                    $failureMsg = "Enter a valid new password that does not start with a quote or backtick";
+                    $failureMsg = "Enter a valid new password: it must not be empty, '0', or start with a quote or backtick";
                 } else if ($new_password2 === '' || $new_password2 === '0') {
                     $failureMsg = "The new password (confirmation) you provided is empty or invalid";
                 } else if ($new_password1 !== $new_password2) {
