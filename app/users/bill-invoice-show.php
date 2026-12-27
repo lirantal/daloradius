@@ -213,7 +213,12 @@
                     echo '</tr>' . "\n";
 
                     foreach ($portalInvoice['items'] as $item) {
-                        $row = array($item['planName'], $item['tax_amount'], $item['amount'], $item['notes']);
+                        $row = array(
+                                        htmlspecialchars((string) ($item['planName'] ?? ''), ENT_QUOTES, 'UTF-8'),
+                                        htmlspecialchars((string) ($item['tax_amount'] ?? ''), ENT_QUOTES, 'UTF-8'),
+                                        htmlspecialchars((string) ($item['amount'] ?? ''), ENT_QUOTES, 'UTF-8'),
+                                        htmlspecialchars((string) ($item['notes'] ?? ''), ENT_QUOTES, 'UTF-8'),
+                                     );
                         // print table row
                         print_table_row($row);
                     }
