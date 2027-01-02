@@ -93,6 +93,13 @@ Connect provider, including all `DALORADIUS_OIDC_*` environment variables,
 identity binding, MFA recommendations, and troubleshooting, is documented in
 [`doc/setup/operator-sso-oidc.md`](doc/setup/operator-sso-oidc.md#docker-compose).
 
+## RADIUS over TLS (RadSec)
+
+Plain RADIUS over UDP only obscures passwords with MD5. For NAS devices or VPN
+servers outside a trusted network, the FreeRADIUS container can also accept
+RADIUS over mutually authenticated TLS. It is off by default; setup is documented in
+[`doc/setup/radsec.md`](doc/setup/radsec.md).
+
 ## Database migrations for upgrades
 
 For current releases, use the [upgrade guide](doc/setup/upgrade.md). It covers
