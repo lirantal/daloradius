@@ -12,6 +12,9 @@ MYSQL_PASSWORD=${MYSQL_PASSWORD:-radpass}
 MYSQL_WAIT_INTERVAL=${MYSQL_WAIT_INTERVAL:-5}
 DEFAULT_CLIENT_SECRET=${DEFAULT_CLIENT_SECRET:-testing123}
 FREERADIUS_SQL_TLS=${FREERADIUS_SQL_TLS:-disabled}
+FREERADIUS_RADSEC=${FREERADIUS_RADSEC:-disabled}
+FREERADIUS_RADSEC_CLIENTS=${FREERADIUS_RADSEC_CLIENTS:-}
+FREERADIUS_RADSEC_CERT_DIR=${FREERADIUS_RADSEC_CERT_DIR:-/data/radsec}
 
 MYSQL_DEFAULTS_FILE=""
 
@@ -138,6 +141,100 @@ function configure_sql_tls {
 			exit 1
 			;;
 	esac
+}
+
+function radsec_client_blocks {
+	# Turn "name=ipv4[/prefix],..." into FreeRADIUS client sections. The values end up in
+	# a configuration file, so anything outside the expected format is refused.
+	local entry
+	local -a entries
+
+	IFS=',' read -r -a entries <<< "${1//[[:space:]]/}"
+	if [ "${#entries[@]}" -eq 0 ]; then
+		echo "FREERADIUS_RADSEC_CLIENTS must list at least one client, e.g. 'vpn1=192.0.2.10'." >&2
+		return 1
+	fi
+
+	for entry in "${entries[@]}"; do
+		if ! [[ "$entry" =~ ^([A-Za-z0-9._-]+)=([0-9]{1,3}(\.[0-9]{1,3}){3}(/[0-9]{1,2})?)$ ]]; then
+			echo "Invalid FREERADIUS_RADSEC_CLIENTS entry '$entry'. Use name=ipv4[/prefix]." >&2
+			return 1
+		fi
+
+		# The shared secret is fixed by RFC 6614; the client certificate authenticates.
+		printf '\tclient %s {\n\t\tipaddr = %s\n\t\tproto = tls\n\t\tsecret = radsec\n\t\tshortname = %s\n\t}\n' \
+			"${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[1]}"
+	done
+}
+
+function configure_radsec {
+	local site="$RADIUS_PATH/sites-enabled/radsec"
+	local cert_dir="$RADIUS_PATH/radsec"
+	local client_blocks
+	local file
+
+	case "$FREERADIUS_RADSEC" in
+		disabled)
+			rm -f "$site"
+			return
+			;;
+		enabled)
+			;;
+		*)
+			echo "Invalid FREERADIUS_RADSEC value '$FREERADIUS_RADSEC'. Use 'disabled' or 'enabled'." >&2
+			exit 1
+			;;
+	esac
+
+	client_blocks=$(radsec_client_blocks "$FREERADIUS_RADSEC_CLIENTS") || exit 1
+
+	# Work on copies, so the files on the host can stay readable by root only.
+	install -d -o root -g freerad -m 0750 "$cert_dir"
+	for file in ca.crt server.crt server.key; do
+		if ! [ -s "$FREERADIUS_RADSEC_CERT_DIR/$file" ]; then
+			echo "FREERADIUS_RADSEC is enabled but $FREERADIUS_RADSEC_CERT_DIR/$file is missing." >&2
+			exit 1
+		fi
+		install -o root -g freerad -m 0640 "$FREERADIUS_RADSEC_CERT_DIR/$file" "$cert_dir/$file"
+	done
+
+	# Requests go through the default virtual server, so every daloRADIUS policy applies.
+	cat > "$site" <<EOSITE
+listen {
+	type = auth+acct
+	ipaddr = *
+	port = 2083
+	proto = tcp
+	virtual_server = default
+	clients = radsec
+	limit {
+		max_connections = 64
+		lifetime = 0
+		idle_timeout = 900
+	}
+	tls {
+		private_key_file = $cert_dir/server.key
+		certificate_file = $cert_dir/server.crt
+		ca_file = $cert_dir/ca.crt
+		fragment_size = 8192
+		cipher_list = "ECDHE+AESGCM:ECDHE+CHACHA20"
+		cipher_server_preference = yes
+		tls_min_version = "1.2"
+		tls_max_version = "1.3"
+		cache {
+			enable = no
+		}
+		require_client_cert = yes
+	}
+}
+
+clients radsec {
+$client_blocks
+}
+EOSITE
+	chown root:freerad "$site"
+	chmod 0640 "$site"
+	echo "RADIUS over TLS (RadSec) enabled on TCP port 2083."
 }
 
 function prepare_freeradius_logs {
@@ -388,6 +485,8 @@ if test -L "$RADIUS_PATH/mods-enabled/sql"; then
 	enable_sql_session_tracking
 	enable_group_nas_restrictions
 fi
+
+configure_radsec
 
 DB_LOCK=/data/.db_init_done
 if test -f "$DB_LOCK"; then

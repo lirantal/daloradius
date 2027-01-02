@@ -74,6 +74,9 @@ services:
       - MYSQL_PASSWORD=${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
       - DEFAULT_CLIENT_SECRET=${DEFAULT_CLIENT_SECRET:?Set DEFAULT_CLIENT_SECRET in .env}
       - FREERADIUS_SQL_TLS=${FREERADIUS_SQL_TLS:-disabled}
+      # RADIUS over TLS, see doc/setup/radsec.md. Port 2083/tcp also has to be published.
+      - FREERADIUS_RADSEC=${FREERADIUS_RADSEC:-disabled}
+      - FREERADIUS_RADSEC_CLIENTS=${FREERADIUS_RADSEC_CLIENTS:-}
     volumes:
       - ./data/freeradius:/data
       - radius_logs:/var/log/freeradius

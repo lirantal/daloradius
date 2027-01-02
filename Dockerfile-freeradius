@@ -41,6 +41,7 @@ RUN sed -i 's/\r$//' /app/init-freeradius.sh \
 	&& chmod +x /app/init-freeradius.sh
 
 # Expose FreeRADIUS Ports
-EXPOSE 1812 1813
+# 2083/tcp is RADIUS over TLS, off unless FREERADIUS_RADSEC=enabled
+EXPOSE 1812 1813 2083
 
 ENTRYPOINT ["/app/init-freeradius.sh"]
